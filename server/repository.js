@@ -304,6 +304,8 @@ export function formatMustahikRow(r) {
   if (!r) return null;
   return {
     ...r,
+    file_no: r.registration_code || r.file_no,
+    registration_code: r.registration_code || r.file_no,
     subdistrict: r.subdistrict || r.kecamatan || '',
     village: r.village || r.kelurahan || '',
     family_dependents: r.family_dependents !== null && r.family_dependents !== undefined ? parseInt(r.family_dependents, 10) : 0,
@@ -365,6 +367,12 @@ export async function listMustahik(filters = {}, dbOverride = null) {
     conditions.push(`EXISTS (SELECT 1 FROM applications ppd_application WHERE ppd_application.mustahik_id = mustahik.id AND ppd_application.status IN ('Pengajuan Dana (FPD)', 'Pengajuan Dana (PPD)'))`);
   }
 
+  // Operational staff and PICs only see cases currently assigned to them.
+  if (filters.assigned_user_id != null) {
+    params.push(filters.assigned_user_id);
+    conditions.push(`EXISTS (SELECT 1 FROM mustahik_case_assignments mca WHERE mca.mustahik_id=mustahik.id AND mca.user_id=$${params.length} AND mca.ended_at IS NULL)`);
+  }
+
   if (filters.status) {
     params.push(filters.status);
     conditions.push(`status = $${params.length}`);
@@ -409,7 +417,13 @@ export async function getMustahikById(id, options = {}) {
   const scope = options.ppdOnly
     ? ` AND EXISTS (SELECT 1 FROM applications ppd_application WHERE ppd_application.mustahik_id = mustahik.id AND ppd_application.status IN ('Pengajuan Dana (FPD)', 'Pengajuan Dana (PPD)'))`
     : '';
-  const mustahik = await db.get(`SELECT * FROM mustahik WHERE id = $1${scope}`, [id]);
+  const assignmentScope = options.assignedUserId == null
+    ? ''
+    : ' AND EXISTS (SELECT 1 FROM mustahik_case_assignments mca WHERE mca.mustahik_id=mustahik.id AND mca.user_id=$2 AND mca.ended_at IS NULL)';
+  const mustahikParams = options.assignedUserId == null
+    ? [id]
+    : [id, options.assignedUserId];
+  const mustahik = await db.get(`SELECT * FROM mustahik WHERE id = $1${scope}${assignmentScope}`, mustahikParams);
   if (!mustahik) return null;
 
   const applications = await db.all(`SELECT * FROM applications WHERE mustahik_id = $1${options.ppdOnly ? " AND status IN ('Pengajuan Dana (FPD)', 'Pengajuan Dana (PPD)')" : ''} ORDER BY applied_at DESC`, [id]);
@@ -615,6 +629,39 @@ export async function createPublicApplication(data, files = [], dbOverride = nul
     error.code = 'INVALID_APPLICANT_STATUS';
     throw error;
   }
+  const intakeErrors = {};
+  const applicantType = data.applicant_type || (applicantStatus === 'Lembaga' ? 'Lembaga' : 'Individu');
+  if (!['Individu', 'Lembaga'].includes(applicantType)) intakeErrors.applicant_type = 'ENUM';
+  const normalizeElectricityPower = (value) => {
+    if (value == null || String(value).trim() === '') return value;
+    const normalized = String(value).trim().toLowerCase().replace(/\s+/g, '');
+    if (normalized === '450' || normalized === '450va') return '450';
+    if (normalized === '900' || normalized === '900va') return '900';
+    if (normalized === '1300' || normalized === '1300va') return '1300';
+    if (['>1300', '>1300va', 'lainnya'].includes(normalized)) return 'lainnya';
+    return String(value).trim();
+  };
+  const normalizeBoolean = (value) => {
+    if (value === true || value === 1) return true;
+    if (value === false || value === 0) return false;
+    const normalized = String(value).trim().toLowerCase();
+    if (['true', '1', 'yes', 'ya', 'on'].includes(normalized)) return true;
+    if (['false', '0', 'no', 'tidak', 'off'].includes(normalized)) return false;
+    return null;
+  };
+  const electricityPower = normalizeElectricityPower(data.electricity_power);
+  for (const field of ['beneficiary_nik', 'beneficiary_kk']) if (data[field] && !/^\d{16}$/.test(String(data[field]))) intakeErrors[field] = 'FORMAT';
+  if (data.desil_score != null && String(data.desil_score).trim() !== '' && (!/^([1-9]|10)$/.test(String(data.desil_score).trim()))) intakeErrors.desil_score = 'RANGE';
+  if (data.previous_application_year != null && String(data.previous_application_year).trim() !== '' && (!/^\d{4}$/.test(String(data.previous_application_year).trim()) || Number(data.previous_application_year) < 1900 || Number(data.previous_application_year) > new Date().getFullYear())) intakeErrors.previous_application_year = 'RANGE';
+  if (data.house_ownership && !['kontrak','menumpang rumah keluarga','rumah sendiri','menumpang pada orang lain','lainnya','sendiri'].includes(String(data.house_ownership).trim().toLowerCase())) intakeErrors.house_ownership = 'ENUM';
+  if (electricityPower && !['450','900','1300','lainnya'].includes(electricityPower.toLowerCase())) intakeErrors.electricity_power = 'ENUM';
+  if (data.bank_recipient_type && !['sekolah','kampus','yayasan','masjid','panitia','pribadi','lainnya'].includes(String(data.bank_recipient_type).trim().toLowerCase())) intakeErrors.bank_recipient_type = 'ENUM';
+  if (data.has_previous_application !== undefined && data.has_previous_application != null && String(data.has_previous_application).trim() !== '' && normalizeBoolean(data.has_previous_application) === null) intakeErrors.has_previous_application = 'BOOLEAN';
+  if (Object.keys(intakeErrors).length) {
+    const error = new Error('Data intake tidak valid.');
+    Object.assign(error, { status: 422, code: 'VALIDATION_FAILED', field_errors: intakeErrors });
+    throw error;
+  }
 
   const nik = typeof data.nik === 'string' ? data.nik.trim() : '';
   if ((data.nik != null && typeof data.nik !== 'string') || (nik && !/^\d{16}$/.test(nik))) {
@@ -657,6 +704,20 @@ export async function createPublicApplication(data, files = [], dbOverride = nul
     name: data.name.trim(),
     applicant_status: applicantStatus,
     beneficiary_name: data.beneficiary_name || data.name,
+    applicant_type: applicantType,
+    applicant_name: data.applicant_name || data.name.trim(),
+    applicant_phone: data.applicant_phone || data.phone || '',
+    has_previous_application: data.has_previous_application === undefined ? null : normalizeBoolean(data.has_previous_application),
+    previous_application_year: data.previous_application_year != null && String(data.previous_application_year).trim() !== '' ? Number(data.previous_application_year) : null,
+    beneficiary_nik: data.beneficiary_nik || nik,
+    beneficiary_kk: data.beneficiary_kk || data.kk_number || '',
+    beneficiary_phone: data.beneficiary_phone || '',
+    sub_program: data.sub_program || null,
+    income_notes: data.income_notes || null,
+    economic_condition_description: data.economic_condition_description || null,
+    debt_or_need_amount: data.debt_or_need_amount ? Number(data.debt_or_need_amount) : 0,
+    electricity_power: electricityPower || null,
+    bank_recipient_type: data.bank_recipient_type ? String(data.bank_recipient_type).trim() : null,
     nik: nik,
     kk_number: data.kk_number || '',
     phone: data.phone || '',
@@ -689,7 +750,7 @@ export async function createPublicApplication(data, files = [], dbOverride = nul
     approved_amount: 0,
     distribution_purpose: distributionPurpose || notes || data.request_title || '',
     parent_occupation: data.parent_occupation || '',
-    desil_score: data.desil_score ? parseInt(data.desil_score, 10) : null,
+    desil_score: data.desil_score != null && String(data.desil_score).trim() !== '' ? parseInt(data.desil_score, 10) : null,
     program: data.program || 'Kemanusiaan',
     request_title: data.request_title || 'Permohonan Bantuan',
     status: 'Diajukan',
@@ -701,6 +762,14 @@ export async function createPublicApplication(data, files = [], dbOverride = nul
 
 async function persistPublicApplication(mustahikData, files, transactionDb) {
   const mustahikId = await createMustahik(mustahikData, null, transactionDb);
+  const received = new Date(mustahikData.received_date);
+  const regDate = `${String(received.getFullYear()).slice(-2)}${String(received.getMonth() + 1).padStart(2, '0')}${String(received.getDate()).padStart(2, '0')}`;
+  if (transactionDb.isPg && transactionDb.pool?.constructor?.name !== 'MemPg') await transactionDb.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`public-registration:${regDate}`]);
+  const seq = await transactionDb.get("SELECT COALESCE(MAX(SUBSTRING(registration_code FROM 20 FOR 4)::INTEGER),0)+1 AS next FROM mustahik WHERE registration_code LIKE $1", [`BAZ.KT-2-PK-${regDate}-%`]);
+  const nextRegistrationSequence = Number(seq?.next || 1);
+  if (nextRegistrationSequence > 9999) throw Object.assign(new Error('Nomor registrasi harian habis.'), { code: 'REGISTRATION_SEQUENCE_EXHAUSTED' });
+  const registrationCode = `BAZ.KT-2-PK-${regDate}-${String(nextRegistrationSequence).padStart(4, '0')}`;
+  await transactionDb.run('UPDATE mustahik SET registration_code=$1 WHERE id=$2', [registrationCode, mustahikId]);
 
   // Process uploaded files
   if (files) {
@@ -711,11 +780,17 @@ async function persistPublicApplication(mustahikData, files, transactionDb) {
         if (docType === 'ktp') docType = 'KTP';
         else if (docType === 'kk') docType = 'Kartu Keluarga';
         else if (docType === 'sktm') docType = 'SKTM / Surat RT-RW';
-        else if (docType === 'surat_kelurahan') docType = 'Surat Keterangan Kelurahan (Asli)';
-        else if (docType === 'rekomendasi_upz' || docType === 'rekomendasi') docType = 'Rekomendasi UPZ / Masjid (Asli)';
+        else if (docType === 'surat_kelurahan' || docType === 'surat_keterangan_kelurahan' || docType === 'keterangan_kelurahan') docType = 'Surat Keterangan Kelurahan (Asli)';
+        else if (docType === 'rekomendasi_upz' || docType === 'surat_rekomendasi_upz' || docType === 'rekomendasi') docType = 'Rekomendasi UPZ / Masjid (Asli)';
         else if (docType === 'permohonan' || docType === 'bukti_kebutuhan') docType = 'Rincian Kebutuhan / Bukti Tagihan';
         else if (docType === 'surat_permohonan') docType = 'Surat Permohonan';
         else if (docType === 'proposal') docType = 'Proposal Permohonan';
+        else if (docType === 'rekening_lembaga') docType = 'Bukti Rekening Lembaga';
+        else if (docType === 'rekening_penerima_file' || docType === 'bukti_rekening') docType = 'Bukti Rekening Penerima';
+        else if (docType === 'foto_rumah_depan' || docType === 'foto_depan') docType = 'Foto Rumah Bagian Depan';
+        else if (docType === 'foto_rumah_dalam' || docType === 'foto_dalam') docType = 'Foto Rumah Bagian Dalam';
+        else if (docType === 'foto_rumah_kamar_mandi' || docType === 'foto_kamar_mandi') docType = 'Foto Rumah Kamar Mandi';
+        else if (docType === 'dokumen_pendukung' || docType === 'dokumen_pendukung_2' || docType === 'dokumen_pendukung_3') docType = 'Dokumen Pendukung';
 
         await addDocument(mustahikId, {
           doc_type: docType,
@@ -743,6 +818,8 @@ async function persistPublicApplication(mustahikData, files, transactionDb) {
   return {
     id: mustahikId,
     file_no: mustahikData.file_no,
+    registration_code: registrationCode,
+    kode_registrasi: registrationCode,
     status: 'Diajukan',
     received_date: mustahikData.received_date,
     name: mustahikData.name,
@@ -759,7 +836,7 @@ export async function findTrackedMustahik(db, query) {
   if (!value) return null;
   return db.get(
     `SELECT * FROM mustahik
-     WHERE LOWER(file_no) = LOWER($1) OR nik = $2 OR phone = $3 OR kk_number = $4
+     WHERE LOWER(file_no) = LOWER($1) OR LOWER(COALESCE(registration_code,'')) = LOWER($1) OR nik = $2 OR beneficiary_nik = $2 OR phone = $3 OR kk_number = $4 OR beneficiary_kk = $4
      ORDER BY id DESC
      LIMIT 1`,
     [value, value, value, value]
@@ -1514,10 +1591,20 @@ export async function getDataOverview() {
 export async function findUserByEmail(email) {
   if (!email) return null;
   const db = await getDb();
-  const user = await db.get(
-    'SELECT * FROM users WHERE LOWER(email) = LOWER($1) AND is_active = TRUE',
-    [email.trim()]
-  );
+  const raw = email.trim();
+  const isEmail = raw.includes('@');
+  const user = isEmail
+    ? await db.get(
+        'SELECT * FROM users WHERE LOWER(email) = LOWER($1) AND is_active = TRUE',
+        [raw]
+      )
+    : await db.get(
+        'SELECT * FROM users WHERE (LOWER(email) = LOWER($1) OR LOWER(email) = LOWER($1) || \'@baznas.go.id\' OR LOWER(email) LIKE LOWER($1) || \'@%\') AND is_active = TRUE',
+        [raw]
+      );
+  if (user && typeof user.capabilities === 'string') {
+    try { user.capabilities = JSON.parse(user.capabilities); } catch { user.capabilities = []; }
+  }
   return user || null;
 }
 
@@ -1525,9 +1612,12 @@ export async function findUserById(id) {
   if (!id) return null;
   const db = await getDb();
   const user = await db.get(
-    'SELECT id, name, email, role, division, level, avatar, is_active, last_login, created_at FROM users WHERE id = $1',
+    'SELECT id, name, email, role, division, level, capabilities, avatar, is_active, last_login, created_at FROM users WHERE id = $1',
     [id]
   );
+  if (user && typeof user.capabilities === 'string') {
+    try { user.capabilities = JSON.parse(user.capabilities); } catch { user.capabilities = []; }
+  }
   return user || null;
 }
 
@@ -1539,7 +1629,7 @@ export async function updateUserLastLogin(id) {
 
 export async function updateUserAccess(id, access = {}) {
   const db = await getDb();
-  const allowedLevels = new Set(['staff', 'leader', 'admin']);
+  const allowedLevels = new Set(['staff', 'pic', 'leader', 'manager', 'executor', 'audit', 'pimpinan', 'super_admin', 'admin']);
   const updates = [];
   const values = [];
 
@@ -1562,6 +1652,16 @@ export async function updateUserAccess(id, access = {}) {
     }
     values.push(division);
     updates.push(`division = $${values.length}`);
+  }
+
+  if (access.capabilities !== undefined) {
+    if (!Array.isArray(access.capabilities) || access.capabilities.length > 100 || access.capabilities.some((capability) => typeof capability !== 'string' || !/^[a-z_*]+:[a-z_*]+(?::[a-z_*]+)?$/.test(capability))) {
+      const error = new Error('Daftar capability tidak valid.');
+      error.status = 422;
+      throw error;
+    }
+    values.push(JSON.stringify([...new Set(access.capabilities)]));
+    updates.push(`capabilities = $${values.length}${db.isPg ? '::jsonb' : ''}`);
   }
 
   if (access.is_active !== undefined) {
@@ -1614,7 +1714,7 @@ export async function revokeAuthSession(jti, userId) {
 export async function listUsers() {
   const db = await getDb();
   const users = await db.all(
-    'SELECT id, name, email, role, division, level, avatar, is_active, last_login, created_at FROM users ORDER BY id ASC'
+    'SELECT id, name, email, role, division, level, capabilities, avatar, is_active, last_login, created_at FROM users ORDER BY id ASC'
   );
   return users || [];
 }
@@ -1622,8 +1722,8 @@ export async function listUsers() {
 export async function createUser(userData) {
   const db = await getDb();
   const res = await db.run(
-    `INSERT INTO users (name, email, password_hash, role, division, level, avatar, is_active)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, TRUE) RETURNING id`,
+    `INSERT INTO users (name, email, password_hash, role, division, level, capabilities, avatar, is_active)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id`,
     [
       userData.name,
       userData.email.toLowerCase().trim(),
@@ -1631,10 +1731,74 @@ export async function createUser(userData) {
       userData.role || 'penyaluran',
       userData.division || 'Divisi Penyaluran',
       userData.level || 'staff',
-      userData.avatar || null
+      userData.capabilities ? (typeof userData.capabilities === 'string' ? userData.capabilities : JSON.stringify(userData.capabilities)) : '[]',
+      userData.avatar || null,
+      userData.is_active !== undefined ? Boolean(userData.is_active) : true,
     ]
   );
-  return res.lastID;
+  const id = res.lastID || (res.rows && res.rows[0]?.id) || (await db.get('SELECT id FROM users WHERE LOWER(email) = LOWER($1)', [userData.email.toLowerCase().trim()]))?.id;
+  return findUserById(id);
+}
+
+export async function updateUser(id, userData = {}) {
+  const db = await getDb();
+  const existing = await findUserById(id);
+  if (!existing) return null;
+
+  const updates = [];
+  const values = [];
+
+  if (userData.name !== undefined) {
+    values.push(String(userData.name).trim());
+    updates.push(`name = $${values.length}`);
+  }
+  if (userData.email !== undefined) {
+    values.push(String(userData.email).toLowerCase().trim());
+    updates.push(`email = $${values.length}`);
+  }
+  if (userData.password_hash) {
+    values.push(userData.password_hash);
+    updates.push(`password_hash = $${values.length}`);
+  }
+  if (userData.role !== undefined) {
+    values.push(String(userData.role).toLowerCase().trim());
+    updates.push(`role = $${values.length}`);
+  }
+  if (userData.division !== undefined) {
+    values.push(String(userData.division).trim());
+    updates.push(`division = $${values.length}`);
+  }
+  if (userData.level !== undefined) {
+    values.push(String(userData.level).toLowerCase().trim());
+    updates.push(`level = $${values.length}`);
+  }
+  if (userData.is_active !== undefined) {
+    values.push(Boolean(userData.is_active));
+    updates.push(`is_active = $${values.length}`);
+  }
+  if (userData.capabilities !== undefined) {
+    const caps = Array.isArray(userData.capabilities)
+      ? JSON.stringify(userData.capabilities)
+      : typeof userData.capabilities === 'string'
+      ? userData.capabilities
+      : '[]';
+    values.push(caps);
+    updates.push(`capabilities = $${values.length}`);
+  }
+
+  if (updates.length === 0) return existing;
+
+  values.push(id);
+  await db.run(`UPDATE users SET ${updates.join(', ')} WHERE id = $${values.length}`, values);
+  return findUserById(id);
+}
+
+export async function deleteUser(id) {
+  const db = await getDb();
+  const user = await findUserById(id);
+  if (!user) return null;
+  await db.run('DELETE FROM users WHERE id = $1', [id]);
+  return user;
 }
 
 /**
@@ -1744,10 +1908,13 @@ export async function getPenyaluranOverview(period = '30d', dbOverride = null, n
     percentage: realized.count > 0 ? Math.round((Number(r.count) / realized.count) * 100) : 0,
     color: asnafColorMap[r.name] || '#10b981'
   }));
-  const programImpact = realized.programs.map(r => ({
-    id: r.name, name: r.name, category: r.name, target: 0, color: '#059669', desc: '',
-    realizedAmount: Number(r.amount), beneficiariesCount: Number(r.beneficiaries), percentage: 0,
-  }));
+  const programImpact = realized.programs.map(r => {
+    const cleanName = String(r.name).replace(/^Tangerang\s+/i, '');
+    return {
+      id: cleanName.toLowerCase(), name: cleanName, category: cleanName, target: 0, color: '#059669', desc: '',
+      realizedAmount: Number(r.amount), beneficiariesCount: Number(r.beneficiaries), percentage: 0,
+    };
+  });
 
   // Action Rail / Queue alerts
   const stagesCount = await getMustahikStageCounts(db);
@@ -1877,6 +2044,12 @@ export async function queryPenyaluranTransactions(db, filters = {}) {
   if (filters.status) add('m.status = ?', filters.status);
   if (filters.program) add('m.program = ?', filters.program);
   if (filters.kecamatan) add('m.kecamatan = ?', filters.kecamatan);
+  // PPD rows are linked to cases by ppd.mustahik_id (see schema.sql); never
+  // trust an assignment selector supplied by the HTTP client.
+  if (filters.assigned_user_id != null) {
+    values.push(filters.assigned_user_id);
+    conditions.push(`EXISTS (SELECT 1 FROM mustahik_case_assignments mca WHERE mca.mustahik_id=p.mustahik_id AND mca.user_id=$${values.length} AND mca.ended_at IS NULL)`);
+  }
   if (filters.search) {
     const query = `%${String(filters.search).toLowerCase()}%`;
     values.push(query);
@@ -1970,7 +2143,7 @@ export async function getPilarPrograms() {
     {
       id: 'cerdas',
       pilarNum: '1',
-      name: 'Tangerang Cerdas',
+      name: 'Cerdas (Pendidikan)',
       category: 'Pendidikan & Beasiswa',
       rawAmount: 8_620_000_000,
       rawBudget: 11_800_000_000,
@@ -2019,7 +2192,7 @@ export async function getPilarPrograms() {
     {
       id: 'makmur',
       pilarNum: '2',
-      name: 'Tangerang Makmur',
+      name: 'Makmur (Ekonomi)',
       category: 'Ekonomi & UMKM Mustahik',
       rawAmount: 6_480_000_000,
       rawBudget: 8_500_000_000,
@@ -2068,7 +2241,7 @@ export async function getPilarPrograms() {
     {
       id: 'sehat',
       pilarNum: '3',
-      name: 'Tangerang Sehat',
+      name: 'Sehat (Kesehatan)',
       category: 'Kesehatan & Layanan Medis',
       rawAmount: 5_120_000_000,
       rawBudget: 6_200_000_000,
@@ -2117,7 +2290,7 @@ export async function getPilarPrograms() {
     {
       id: 'peduli',
       pilarNum: '4',
-      name: 'Tangerang Peduli',
+      name: 'Peduli (Kemanusiaan)',
       category: 'Kemanusiaan & Advokasi',
       rawAmount: 6_240_000_000,
       rawBudget: 8_000_000_000,
@@ -2166,7 +2339,7 @@ export async function getPilarPrograms() {
     {
       id: 'takwa',
       pilarNum: '5',
-      name: 'Tangerang Takwa',
+      name: 'Takwa (Dakwah & Advokasi)',
       category: 'Dakwah & Syiar Islam',
       rawAmount: 3_380_000_000,
       rawBudget: 4_500_000_000,
@@ -3894,6 +4067,11 @@ export async function listPenerimaanTransactions(filters = {}, dbOverride = null
 
   if (filters.status) {
     add('status = ?', filters.status);
+  }
+
+  // Staff may only read transactions they entered; managers retain division access.
+  if (filters.created_by_id != null) {
+    add('created_by_id = ?', filters.created_by_id);
   }
 
   if (filters.channel) {

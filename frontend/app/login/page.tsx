@@ -3,30 +3,11 @@
 import React, { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
-import { normalizeAccessActor, type AccessActor } from '@/components/auth/access';
 import { api } from '@/lib/api/client';
 import type { CurrentUser } from '@/lib/api/types';
 import { Lock, Mail, Loader2, AlertCircle, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-
-type Workspace = 'penerimaan' | 'penyaluran';
-type LoginDestination = Workspace | 'public';
-
-const LOGIN_ORIGIN = 'https://baznas.local';
-
-function destinationForPath(pathname: string): LoginDestination | null {
-  if (pathname === '/' || pathname === '/cek-pengajuan' || pathname === '/pengajuan') {
-    return 'public';
-  }
-  if (pathname === '/penerimaan' || pathname.startsWith('/penerimaan/')) {
-    return 'penerimaan';
-  }
-  if (pathname === '/penyaluran' || pathname.startsWith('/penyaluran/')) {
-    return 'penyaluran';
-  }
-  return null;
-}
-
+import { getPortalUrl } from '@/lib/portal';
 import { getPostLoginRedirect } from './redirect';
 
 function LoginForm() {
@@ -101,7 +82,7 @@ function LoginForm() {
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="penyaluran@baznas.go.id"
+              placeholder="penyaluran@baznas.go.id atau penyaluran"
               className="w-full rounded-xl border border-zinc-200 bg-white pl-9 pr-3 py-2 text-xs text-zinc-900 focus:outline-hidden focus:ring-2 focus:ring-emerald-600"
             />
           </div>
@@ -144,10 +125,13 @@ function LoginForm() {
         </button>
       </form>
 
-      <div className="text-center">
-        <Link href="/" className="text-[11px] font-semibold text-emerald-700 hover:underline">
-          ← Kembali ke Portal Publik Mustahik
+      <div className="pt-2 text-center border-t border-zinc-100 flex flex-col items-center gap-1.5">
+        <Link href={getPortalUrl()} className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-950 hover:underline">
+          ← Kembali ke Beranda Portal Publik Mustahik
         </Link>
+        <span className="text-[10px] text-zinc-400">
+          Akses langsung: portal.agentivesolution.id atau /portal
+        </span>
       </div>
     </div>
   );

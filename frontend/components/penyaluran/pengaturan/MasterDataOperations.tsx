@@ -9,6 +9,7 @@ import { normalizeAccessActor } from '@/components/auth/access';
 
 const CATEGORIES = [
   { id: 'program', label: 'Program 5 Pilar', icon: Layers3, description: 'Layanan bantuan yang tersedia untuk pemohon.' },
+  { id: 'layanan', label: '7 Program Layanan BAZNAS', icon: WalletCards, description: 'Program permohonan bantuan resmi BAZNAS Kota Tangerang.' },
   { id: 'asnaf', label: 'Kategori Asnaf', icon: CheckCircle2, description: 'Kelompok penerima manfaat sesuai ketentuan zakat.' },
   { id: 'dokumen', label: 'Dokumen wajib', icon: FileCheck2, description: 'Berkas yang diperiksa dalam proses verifikasi.' },
   { id: 'pencairan', label: 'Metode pencairan', icon: WalletCards, description: 'Pilihan penyaluran dana yang dapat digunakan.' },

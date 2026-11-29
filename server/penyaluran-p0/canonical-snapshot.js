@@ -9,11 +9,19 @@ const SOURCE_FIELDS = Object.freeze([
   'child_occupation', 'child_monthly_support', 'assistance_request', 'applied_to_baznas_before',
   'previous_application_year',
 ]);
+export const F_BPP_04_FIELDS = Object.freeze([
+  'surveyor_name', 'surveyor_phone', 'survey_day', 'survey_date', 'survey_method', 'assistance_type',
+  'incident_date', 'mustahik_address', 'mustahik_name', 'family_narrative', 'income_narrative',
+  'request_narrative', 'survey_conclusion', 'survey_photos', 'had_kifayah',
+]);
+const F_BPP_04_PHOTO_FIELDS = Object.freeze(['front_house', 'interior', 'interview', 'had_kifayah']);
+const F_BPP_04_HAD_KIFAYAH_FIELDS = Object.freeze(['house_index', 'asset_index', 'income_index', 'spiritual', 'overall_percentage', 'priority']);
+const F_BPP_04_SPIRITUAL_FIELDS = Object.freeze(['shalat', 'puasa', 'zakat_infaq', 'family_environment']);
 
 const SCHEMA = (fields, extra = {}) => Object.freeze({ fields: Object.freeze(fields), ...extra });
 
 export const SNAPSHOT_SCHEMAS = Object.freeze({
-  assessment: SCHEMA([...COMMON, 'template_code', 'template_version', 'source', ...SOURCE_FIELDS], {
+  assessment: SCHEMA([...COMMON, 'template_code', 'template_version', 'source', ...SOURCE_FIELDS, 'f_bpp_04'], {
     source_fields: SOURCE_FIELDS,
   }),
   mpzis: SCHEMA([
@@ -161,6 +169,15 @@ function normalizeField(value, field) {
   }
   if (DATE_KEYS.has(field) && value instanceof Date) return value.toISOString();
   if (field === 'address_snapshot') return sanitizeNested(value, ADDRESS_FIELDS);
+  if (field === 'f_bpp_04') {
+    const normalized = sanitizeNested(value, F_BPP_04_FIELDS);
+    if (normalized?.survey_photos) normalized.survey_photos = sanitizeNested(normalized.survey_photos, F_BPP_04_PHOTO_FIELDS);
+    if (normalized?.had_kifayah) {
+      normalized.had_kifayah = sanitizeNested(normalized.had_kifayah, F_BPP_04_HAD_KIFAYAH_FIELDS);
+      if (normalized.had_kifayah?.spiritual) normalized.had_kifayah.spiritual = sanitizeNested(normalized.had_kifayah.spiritual, F_BPP_04_SPIRITUAL_FIELDS);
+    }
+    return normalized;
+  }
   if (field === 'rab_lines') return Array.isArray(value) ? value.map((line) => {
     const normalized = sanitizeNested(line, RAB_FIELDS);
     if (normalized) for (const nestedField of RAB_FIELDS) normalized[nestedField] = normalizeField(normalized[nestedField], nestedField);

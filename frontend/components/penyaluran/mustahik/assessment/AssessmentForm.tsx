@@ -12,6 +12,8 @@ import {
   User,
   Users,
   Wallet,
+  Wifi,
+  WifiOff,
 } from 'lucide-react';
 import { api } from '@/lib/api/client';
 import type {
@@ -24,6 +26,7 @@ import { FieldErrorSummary } from '../shared/FieldErrorSummary';
 import { IrreversibleActionDialog } from '../shared/IrreversibleActionDialog';
 import { MoneyInput } from '../shared/MoneyInput';
 import { ContractBoundaryNotice } from '../shared/ContractBoundaryNotice';
+import { DesilReferenceLink } from './DesilReferenceLink';
 
 export interface AssessmentFormProps {
   mustahikId: number | string;
@@ -179,11 +182,40 @@ export function AssessmentForm({
   const [isSubmitDialogOpen, setIsSubmitDialogOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isOnline, setIsOnline] = useState<boolean>(true);
+  const [offlineCached, setOfflineCached] = useState<boolean>(false);
 
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isInitialMountRef = useRef(true);
   const latestDataRef = useRef(formData);
   latestDataRef.current = formData;
+
+  // Offline-first PWA sync listener
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setIsOnline(navigator.onLine);
+    const handleOnline = () => {
+      setIsOnline(true);
+      try {
+        const cached = localStorage.getItem(`baznas_offline_survey_${mustahikId}`);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          executeAutosave(parsed);
+          localStorage.removeItem(`baznas_offline_survey_${mustahikId}`);
+          setOfflineCached(false);
+        }
+      } catch {
+        // ignore
+      }
+    };
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, [mustahikId]);
 
   // Sync state if initialDraft changes from outside
   useEffect(() => {
@@ -196,6 +228,20 @@ export function AssessmentForm({
     async (dataToSave: AssessmentFormData) => {
       if (readOnly) return;
       setAutosaveStatus('saving');
+
+      // If offline, save locally
+      if (typeof window !== 'undefined' && !navigator.onLine) {
+        try {
+          localStorage.setItem(`baznas_offline_survey_${mustahikId}`, JSON.stringify(dataToSave));
+          setOfflineCached(true);
+          setAutosaveStatus('saved');
+          setLastSavedAt(new Date());
+          return;
+        } catch {
+          // ignore
+        }
+      }
+
       try {
         const payload = buildAssessmentDraftPayload(dataToSave);
         let savedDraft: AssessmentDraft | undefined;
@@ -221,6 +267,15 @@ export function AssessmentForm({
           onSaved?.(savedDraft);
         }
       } catch (err: any) {
+        // Save locally on network error as fallback
+        if (typeof window !== 'undefined') {
+          try {
+            localStorage.setItem(`baznas_offline_survey_${mustahikId}`, JSON.stringify(dataToSave));
+            setOfflineCached(true);
+          } catch {
+            // ignore
+          }
+        }
         setAutosaveStatus('error');
       }
     },
@@ -394,6 +449,19 @@ export function AssessmentForm({
         </div>
 
         <div className="flex items-center gap-3">
+          {/* Offline / Online PWA indicator */}
+          {!isOnline ? (
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 border border-amber-300 px-2.5 py-1 text-[11px] font-bold text-amber-900 shadow-2xs">
+              <WifiOff className="size-3 text-amber-700" />
+              <span>Mode Offline</span>
+            </span>
+          ) : offlineCached ? (
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 border border-emerald-300 px-2.5 py-1 text-[11px] font-bold text-emerald-900 shadow-2xs">
+              <Wifi className="size-3 text-emerald-700" />
+              <span>Offline Tersinkron</span>
+            </span>
+          ) : null}
+
           {/* Autosave status indicator */}
           <div className="flex items-center gap-1.5 text-xs font-semibold">
             {autosaveStatus === 'saving' && (
@@ -450,6 +518,7 @@ export function AssessmentForm({
         tambahan tetap BLOCKED sampai tersedia request/response dan otorisasi yang disepakati.
         Tidak ada formula atau bobot yang dihitung di UI.
       </ContractBoundaryNotice>
+      <DesilReferenceLink />
 
       {/* Field Error Summary Banner */}
       <FieldErrorSummary errors={fieldErrors} />
@@ -979,35 +1048,55 @@ export function AssessmentForm({
                 </div>
               </div>
 
-              {/* Field 18: previous_application_year (CONDITIONAL: only if applied_to_baznas_before === true) */}
+              {/* Field 18: previous_application_year & month (CONDITIONAL: only if applied_to_baznas_before === true) */}
               {formData.applied_to_baznas_before === true && (
-                <div className="space-y-1.5 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
-                  <label
-                    htmlFor="previous_application_year"
-                    className="block text-xs font-bold uppercase tracking-wider text-slate-700"
-                  >
-                    Tahun Pengajuan Sebelumnya
-                    <span className="ml-1 text-rose-600" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="previous_application_year"
-                    name="previous_application_year"
-                    type="number"
-                    min={1990}
-                    max={2099}
-                    value={formData.previous_application_year ?? ''}
-                    onChange={(e) =>
-                      updateField('previous_application_year', e.target.value)
-                    }
-                    disabled={readOnly}
-                    placeholder="Contoh: 2024"
-                    aria-invalid={Boolean(fieldErrors.previous_application_year)}
-                    className={`w-full min-h-[44px] rounded-xl border bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition-colors placeholder:text-slate-400 focus-visible:border-emerald-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-100 disabled:bg-slate-100 ${
-                      fieldErrors.previous_application_year
-                        ? 'border-rose-400'
-                        : 'border-slate-300'
-                    }`}
-                  />
+                <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50/50 p-4 sm:col-span-2">
+                  <div className="flex items-center justify-between">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                      Waktu Pengajuan Bantuan Sebelumnya
+                      <span className="ml-1 text-rose-600" aria-hidden="true">*</span>
+                    </span>
+                    <span className="text-[11px] text-amber-800 font-semibold">Pilih bulan &amp; tahun (2015–sekarang)</span>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="previous_application_month" className="block text-[11px] font-bold text-slate-600 mb-1">
+                        Bulan Pengajuan
+                      </label>
+                      <select
+                        id="previous_application_month"
+                        disabled={readOnly}
+                        className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus-visible:border-emerald-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-100 disabled:bg-slate-100"
+                        defaultValue="Januari"
+                      >
+                        {['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'].map((m) => (
+                          <option key={m} value={m}>{m}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="previous_application_year" className="block text-[11px] font-bold text-slate-600 mb-1">
+                        Tahun Pengajuan Sebelumnya (2015 s.d. Sekarang)
+                        <span className="ml-1 text-rose-600" aria-hidden="true">*</span>
+                      </label>
+                      <select
+                        id="previous_application_year"
+                        name="previous_application_year"
+                        disabled={readOnly}
+                        value={formData.previous_application_year ?? ''}
+                        onChange={(e) => updateField('previous_application_year', e.target.value === '' ? null : Number(e.target.value))}
+                        aria-invalid={Boolean(fieldErrors.previous_application_year)}
+                        className={`w-full min-h-[44px] rounded-xl border bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus-visible:border-emerald-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-100 disabled:bg-slate-100 ${
+                          fieldErrors.previous_application_year ? 'border-rose-400' : 'border-slate-300'
+                        }`}
+                      >
+                        <option value="">Pilih Tahun</option>
+                        {Array.from({ length: new Date().getFullYear() - 2015 + 1 }, (_, i) => 2015 + i).reverse().map((y) => (
+                          <option key={y} value={y}>{y}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
                   {fieldErrors.previous_application_year && (
                     <p role="alert" className="text-xs font-semibold text-rose-600">
                       {fieldErrors.previous_application_year}

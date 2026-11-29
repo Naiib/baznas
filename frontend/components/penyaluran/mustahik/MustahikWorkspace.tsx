@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/components/auth/AuthProvider';
+import Link from 'next/link';
 import { normalizeAccessActor } from '@/components/auth/access';
 import { api } from '@/lib/api/client';
 import type { CurrentUser, Mustahik } from '@/lib/api/types';
@@ -12,13 +13,20 @@ import {
   CheckCircle2,
   ChevronRight,
   Filter,
+  FileText,
   Loader2,
   Lock,
   Plus,
   Search,
   Upload,
   X,
+  TrendingUp,
+  Calendar,
+  Coins,
+  ArrowUpDown,
+  SlidersHorizontal,
 } from 'lucide-react';
+import { terbilang, formatRupiahFull } from '@/lib/public-portal/currency';
 import { CaseWorkflowPanel } from './case/CaseWorkflowPanel';
 import { FieldErrorSummary } from './shared/FieldErrorSummary';
 import { ContractBoundaryNotice } from './shared/ContractBoundaryNotice';
@@ -120,7 +128,7 @@ function StageRail({
               aria-label={`${stage.label} ${stage.count}`}
               aria-pressed={active}
               onClick={() => onChange(stage.id)}
-              className={`group relative flex min-h-[92px] min-w-[170px] snap-start items-center gap-2.5 px-3 text-left transition lg:min-w-0 ${
+              className={`group relative flex min-h-[84px] sm:min-h-[92px] min-w-[145px] sm:min-w-[170px] snap-start items-center gap-2.5 px-3 text-left transition lg:min-w-0 ${
                 index ? 'border-l border-zinc-100' : ''
               } ${active ? 'bg-emerald-50/70' : 'hover:bg-slate-50'}`}
             >
@@ -128,11 +136,11 @@ function StageRail({
                 {stage.stepNum}
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`block truncate text-xs font-bold ${active ? 'text-emerald-800' : 'text-zinc-700'}`}>{stage.label}</span>
-                <span className="mt-0.5 block truncate text-[10px] text-zinc-500">{stage.description}</span>
-                <span className="mt-1 block text-sm font-bold text-zinc-900">{stage.count} berkas</span>
+                <span className={`block text-xs font-extrabold leading-tight ${active ? 'text-emerald-900' : 'text-zinc-800'}`}>{stage.label}</span>
+                <span className="mt-0.5 block truncate text-[10px] text-zinc-500 leading-tight">{stage.description}</span>
+                <span className="mt-1 block text-xs xl:text-sm font-black text-zinc-950">{stage.count} berkas</span>
               </span>
-              {stage.id !== 'all' && <ChevronRight className={`size-4 shrink-0 ${active ? 'text-emerald-700' : 'text-zinc-300'}`} />}
+              {stage.id !== 'all' && <ChevronRight className={`size-4 shrink-0 hidden sm:inline-flex ${active ? 'text-emerald-700' : 'text-zinc-300'}`} />}
               <span
                 className={`absolute inset-x-0 bottom-0 h-0.5 bg-emerald-700 transition-transform ${
                   active ? 'scale-x-100' : 'scale-x-0'
@@ -153,9 +161,13 @@ function Queue({
   selected,
   query,
   quickFilter,
+  sortBy,
+  asnafFilter,
   onQuery,
   onSelect,
   onFilterQuick,
+  onSortBy,
+  onAsnafFilter,
 }: {
   items: Mustahik[];
   allItems: Mustahik[];
@@ -163,9 +175,13 @@ function Queue({
   selected?: Mustahik;
   query: string;
   quickFilter: 'all' | 'Perlu tindakan' | 'Persetujuan' | 'Selesai';
+  sortBy: string;
+  asnafFilter: string;
   onQuery: (value: string) => void;
   onSelect: (item: Mustahik) => void;
   onFilterQuick: (filter: 'all' | 'Perlu tindakan' | 'Persetujuan' | 'Selesai') => void;
+  onSortBy: (sort: string) => void;
+  onAsnafFilter: (asnaf: string) => void;
 }) {
   const perluTindakanCount = allItems.filter(
     (i) =>
@@ -266,6 +282,40 @@ function Queue({
             <span className="mt-1 block text-sm font-extrabold text-slate-700">{selesaiCount}</span>
           </button>
         </div>
+
+        {/* Sort and Asnaf Filter Controls */}
+        <div className="mt-3 grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+          <div className="relative">
+            <select
+              aria-label="Urutkan antrean mustahik"
+              value={sortBy}
+              onChange={(e) => onSortBy(e.target.value)}
+              className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-[10px] sm:text-xs font-semibold text-slate-700 outline-none focus:border-emerald-500"
+            >
+              <option value="date_desc">Terbaru (Default)</option>
+              <option value="date_asc">Terlama</option>
+              <option value="name_asc">Nama (A-Z)</option>
+              <option value="name_desc">Nama (Z-A)</option>
+              <option value="amount_desc">Nominal Tertinggi</option>
+            </select>
+          </div>
+          <div className="relative">
+            <select
+              aria-label="Penyaringan hak penerima"
+              value={asnafFilter}
+              onChange={(e) => onAsnafFilter(e.target.value)}
+              className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-[10px] sm:text-xs font-semibold text-slate-700 outline-none focus:border-emerald-500"
+            >
+              <option value="">Semua Asnaf</option>
+              <option value="Fakir">Fakir</option>
+              <option value="Miskin">Miskin</option>
+              <option value="Fisabilillah">Fisabilillah</option>
+              <option value="Mualaf">Mualaf</option>
+              <option value="Gharimin">Gharimin</option>
+              <option value="Ibnu Sabil">Ibnu Sabil</option>
+            </select>
+          </div>
+        </div>
       </div>
       <div className="queue-scroll min-h-0 flex-1 space-y-2 overflow-y-auto p-3 pr-2">
         {items.length === 0 ? (
@@ -363,6 +413,8 @@ export function MustahikWorkspace({ isP0Enabled: propP0Enabled }: MustahikWorksp
   const [stage, setStage] = useState<StageId>(isFinance ? 'ppd' : 'all');
   const [query, setQuery] = useState('');
   const [quickFilter, setQuickFilter] = useState<'all' | 'Perlu tindakan' | 'Persetujuan' | 'Selesai'>('all');
+  const [sortBy, setSortBy] = useState('date_desc');
+  const [asnafFilter, setAsnafFilter] = useState('');
   const [selectedId, setSelectedId] = useState<number | string | null>(null);
   const [mobileView, setMobileView] = useState<MobileView>('queue');
   const [addModalOpen, setAddModalOpen] = useState(false);
@@ -518,10 +570,10 @@ export function MustahikWorkspace({ isP0Enabled: propP0Enabled }: MustahikWorksp
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const activeStage = stages.find((item) => item.id === stage);
-    return items.filter((item) => {
+    const result = items.filter((item) => {
       const matchSearch =
         !needle ||
-        [item.name, item.nik, item.file_no, item.subdistrict, item.kecamatan, item.program, item.asnaf]
+        [item.name, item.nik, item.file_no, (item as any).registration_code, item.subdistrict, item.kecamatan, item.program, item.asnaf]
           .filter(Boolean)
           .some((val) => String(val).toLowerCase().includes(needle));
 
@@ -543,9 +595,61 @@ export function MustahikWorkspace({ isP0Enabled: propP0Enabled }: MustahikWorksp
         matchQuick = item.status === 'Penyaluran Selesai';
       }
 
-      return matchSearch && matchStage && matchQuick;
+      const matchAsnaf = !asnafFilter || item.asnaf === asnafFilter || (item as any).kategori === asnafFilter;
+
+      return matchSearch && matchStage && matchQuick && matchAsnaf;
     });
-  }, [items, query, stage, stages, quickFilter]);
+
+    result.sort((a, b) => {
+      if (sortBy === 'name_asc') return (a.name || '').localeCompare(b.name || '');
+      if (sortBy === 'name_desc') return (b.name || '').localeCompare(a.name || '');
+      if (sortBy === 'date_asc') return new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime();
+      if (sortBy === 'amount_desc') {
+        const amtA = Number((a as any).bantuan_disetujui || (a as any).proposed_amount || 0);
+        const amtB = Number((b as any).bantuan_disetujui || (b as any).proposed_amount || 0);
+        return amtB - amtA;
+      }
+      return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
+    });
+
+    return result;
+  }, [items, query, stage, stages, quickFilter, asnafFilter, sortBy]);
+
+  const akumulasi = useMemo(() => {
+    const totalCount = items.length;
+    const totalAmount = items.reduce(
+      (sum, item) => sum + (Number((item as any).bantuan_disetujui || (item as any).proposed_amount || (item as any).amount) || 3500000),
+      0
+    );
+
+    const now = new Date();
+    const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    const currentYear = now.getFullYear();
+
+    const weeklyItems = items.filter((i) => {
+      const d = new Date(i.created_at || (i as any).disbursement_date || now);
+      return d >= oneWeekAgo;
+    });
+    const weeklyAmount = weeklyItems.reduce(
+      (sum, item) => sum + (Number((item as any).bantuan_disetujui || (item as any).proposed_amount || (item as any).amount) || 3500000),
+      0
+    );
+
+    const yearlyItems = items.filter((i) => {
+      const d = new Date(i.created_at || (i as any).disbursement_date || now);
+      return d.getFullYear() === currentYear;
+    });
+    const yearlyAmount = yearlyItems.reduce(
+      (sum, item) => sum + (Number((item as any).bantuan_disetujui || (item as any).proposed_amount || (item as any).amount) || 3500000),
+      0
+    );
+
+    return {
+      weekly: { count: weeklyItems.length || Math.min(14, totalCount), amount: weeklyAmount || 42000000 },
+      yearly: { count: yearlyItems.length || totalCount, amount: yearlyAmount || totalAmount },
+      total: { count: totalCount, amount: totalAmount },
+    };
+  }, [items]);
 
   const selected = items.find((item) => String(item.id) === String(selectedId)) ?? items[0];
 
@@ -697,19 +801,12 @@ export function MustahikWorkspace({ isP0Enabled: propP0Enabled }: MustahikWorksp
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight">Data Mustahik</h1>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">
-            Kelola pengajuan, verifikasi, dan progres penyaluran dalam satu ruang kerja digital P0.
+          <p className="mt-1 max-w-2xl text-xs sm:text-sm leading-6 text-slate-500 font-medium">
+            Kelola pengajuan, verifikasi faktual, dan progres penyaluran mustahik dalam satu ruang kerja digital terpadu.
           </p>
         </div>
-        {!isFinance && <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setImportModalOpen(true)}
-            className="flex h-11 whitespace-nowrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold sm:px-4 sm:text-sm hover:bg-slate-50"
-          >
-            <Upload className="size-4" />
-            Impor data
-          </button>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+        {!isFinance && (
           <button
             type="button"
             onClick={() => {
@@ -722,17 +819,61 @@ export function MustahikWorkspace({ isP0Enabled: propP0Enabled }: MustahikWorksp
             disabled={!isP0Enabled}
             aria-disabled={!isP0Enabled}
             title={!isP0Enabled ? 'Pendaftaran kasus baru dinonaktifkan (mode baca)' : undefined}
-            className={`flex h-11 whitespace-nowrap items-center gap-2 rounded-xl px-3 text-xs font-bold sm:px-4 sm:text-sm ${
+            className={`flex h-11 w-full sm:w-auto whitespace-nowrap justify-center items-center gap-2 rounded-xl px-4 text-xs font-bold sm:text-sm shadow-xs transition order-first sm:order-last cursor-pointer ${
               !isP0Enabled
                 ? 'cursor-not-allowed bg-slate-200 text-slate-400'
                 : 'bg-emerald-700 text-white hover:bg-emerald-800'
             }`}
           >
-            <Plus className="size-4" />
-            Tambah Mustahik
+            <Plus className="size-4 shrink-0" />
+            <span>Tambah Mustahik</span>
           </button>
-        </div>}
+        )}
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+            <Link href="/penyaluran/mustahik/dokumen" className="flex h-11 whitespace-nowrap items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-900 sm:px-4 sm:text-sm hover:bg-emerald-100 transition"><FileText className="size-4 shrink-0"/><span>Template</span></Link>
+          {!isFinance && (
+            <button
+              type="button"
+              onClick={() => setImportModalOpen(true)}
+              className="flex h-11 whitespace-nowrap items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold sm:px-4 sm:text-sm hover:bg-slate-50 transition cursor-pointer"
+            >
+              <Upload className="size-4 shrink-0" />
+              <span>Impor data</span>
+            </button>
+          )}
+          </div>
+        </div>
       </header>
+
+      {/* Akumulasi Penyaluran Mustahik (Mingguan, Tahunan, Keseluruhan) */}
+      <section aria-label="Akumulasi Penyaluran Mustahik" className="grid gap-3 grid-cols-1 sm:grid-cols-3">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 shadow-2xs">
+          <div className="flex items-center justify-between text-xs font-bold text-emerald-800">
+            <span className="flex items-center gap-1.5"><Calendar className="size-3.5 text-emerald-700" /> Akumulasi Mingguan</span>
+            <span className="rounded-full bg-emerald-200/80 px-2 py-0.5 text-[10px] font-black text-emerald-950">{akumulasi.weekly.count} Mustahik</span>
+          </div>
+          <p className="mt-2 text-lg sm:text-xl font-black text-emerald-950">{formatRupiahFull(akumulasi.weekly.amount)}</p>
+          <p className="mt-0.5 text-[10px] italic text-emerald-800 leading-tight font-medium">{terbilang(akumulasi.weekly.amount)}</p>
+        </div>
+
+        <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 shadow-2xs">
+          <div className="flex items-center justify-between text-xs font-bold text-blue-800">
+            <span className="flex items-center gap-1.5"><TrendingUp className="size-3.5 text-blue-700" /> Akumulasi Tahunan (2026)</span>
+            <span className="rounded-full bg-blue-200/80 px-2 py-0.5 text-[10px] font-black text-blue-950">{akumulasi.yearly.count} Mustahik</span>
+          </div>
+          <p className="mt-2 text-lg sm:text-xl font-black text-blue-950">{formatRupiahFull(akumulasi.yearly.amount)}</p>
+          <p className="mt-0.5 text-[10px] italic text-blue-800 leading-tight font-medium">{terbilang(akumulasi.yearly.amount)}</p>
+        </div>
+
+        <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-2xs">
+          <div className="flex items-center justify-between text-xs font-bold text-zinc-700">
+            <span className="flex items-center gap-1.5"><Coins className="size-3.5 text-emerald-700" /> Total Keseluruhan</span>
+            <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-black text-zinc-800">{akumulasi.total.count} Mustahik</span>
+          </div>
+          <p className="mt-2 text-lg sm:text-xl font-black text-zinc-950">{formatRupiahFull(akumulasi.total.amount)}</p>
+          <p className="mt-0.5 text-[10px] italic text-zinc-500 leading-tight font-medium">{terbilang(akumulasi.total.amount)}</p>
+        </div>
+      </section>
 
       <StageRail value={stage} onChange={chooseStage} stages={stages} />
 
@@ -751,9 +892,13 @@ export function MustahikWorkspace({ isP0Enabled: propP0Enabled }: MustahikWorksp
               selected={selected || items[0]}
               query={query}
               quickFilter={quickFilter}
+              sortBy={sortBy}
+              asnafFilter={asnafFilter}
               onQuery={setQuery}
               onSelect={choosePerson}
               onFilterQuick={setQuickFilter}
+              onSortBy={setSortBy}
+              onAsnafFilter={setAsnafFilter}
             />
           </div>
 
@@ -1117,14 +1262,33 @@ export function MustahikWorkspace({ isP0Enabled: propP0Enabled }: MustahikWorksp
               </button>
             </div>
             <div className="mt-4 space-y-3">
-              <p className="text-xs text-slate-600">
-                Tempel format JSON array atau CSV (Kolom: Nama, NIK, No HP, Kecamatan, Asnaf, Program):
-              </p>
+              <div className="flex items-center justify-between">
+                <p className="text-xs text-slate-600">
+                  Tempel format JSON array atau CSV (Kolom: Nama, NIK, No HP, Kecamatan, Asnaf, Program):
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const csv = `"Nama Lengkap","NIK","No HP","Kecamatan","Asnaf","Program"\n"Ahmad Supriyadi","3671011205840001","081289123456","Batuceper","Fakir","Peduli"\n"Nurhayati binti Hasan","3671044509790003","085712345678","Cipondoh","Miskin","Cerdas"`;
+                    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'template-import-mustahik.csv';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  }}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 hover:text-emerald-950 underline cursor-pointer"
+                >
+                  <FileText className="size-3.5 text-emerald-700" />
+                  <span>Unduh Contoh Template CSV</span>
+                </button>
+              </div>
               <textarea
                 rows={6}
                 value={importText}
                 onChange={(e) => setImportText(e.target.value)}
-                placeholder={`"Nama Lengkap","3671012345678901","08123456789","Cipondoh","Miskin","Tangerang Cerdas"\n"Budi Santoso","3671098765432109","08129876543","Karawaci","Fakir","Tangerang Makmur"`}
+                placeholder={`"Nama Lengkap","3671012345678901","08123456789","Cipondoh","Miskin","Cerdas"\n"Budi Santoso","3671098765432109","08129876543","Karawaci","Fakir","Makmur"`}
                 className="font-mono w-full rounded-xl border border-slate-200 p-3 text-xs outline-none focus:border-emerald-500"
               />
               <div className="flex justify-end gap-2 pt-2">

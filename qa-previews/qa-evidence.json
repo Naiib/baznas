@@ -1,0 +1,157 @@
+{
+  "timestamp": "2026-10-22T03:22:15.693Z",
+  "environment": {
+    "type": "disposable_staging",
+    "database": "baznas_staging_qa_test",
+    "backendUrl": "http://127.0.0.1:3099",
+    "frontendUrl": "http://127.0.0.1:3400"
+  },
+  "scenarios": {
+    "portal_publik": {
+      "status": "PASS",
+      "httpStatus": 200,
+      "header": "Layanan Bantuan Mustahik & Transparansi Penyaluran ZIS",
+      "mobileOverflow": false,
+      "screenshot": "/home/multica-agent/multica_workspaces/mika-c6e0b364a73d/mka-136-c00a13576d73/worktree/qa-previews/01-portal-publik.png"
+    },
+    "live_tracking": {
+      "status": "PASS",
+      "httpStatus": 200,
+      "positiveQuery": "MST-202608-0001",
+      "negativeQueryHandled": true,
+      "screenshot": "/home/multica-agent/multica_workspaces/mika-c6e0b364a73d/mka-136-c00a13576d73/worktree/qa-previews/02-live-tracking.png"
+    },
+    "submit_pengajuan": {
+      "status": "PASS",
+      "registrationNumber": "MST-202610-0002",
+      "baselineCounts": {
+        "mustahik": 2,
+        "applications": 1,
+        "documents": 2
+      },
+      "createdRecord": {
+        "id": "272",
+        "fileNo": "MST-202610-0002"
+      },
+      "postCleanupVerification": {
+        "mustahik": "0",
+        "applications": "0",
+        "documents": "0",
+        "activityLogs": "0",
+        "allZero": true
+      },
+      "screenshot": "/home/multica-agent/multica_workspaces/mika-c6e0b364a73d/mka-136-c00a13576d73/worktree/qa-previews/03-submit-pengajuan-success.png"
+    },
+    "unauthenticated_guards": {
+      "status": "PASS",
+      "penyaluranRedirectUrl": "http://127.0.0.1:3400/login?next=%2Fpenyaluran",
+      "penerimaanRedirectUrl": "http://127.0.0.1:3400/login?next=%2Fpenerimaan"
+    },
+    "login_penyaluran": {
+      "status": "PASS",
+      "finalUrl": "http://127.0.0.1:3400/penyaluran",
+      "account": "penyaluran@baznas.go.id",
+      "screenshot": "/home/multica-agent/multica_workspaces/mika-c6e0b364a73d/mka-136-c00a13576d73/worktree/qa-previews/04-penyaluran-dashboard.png"
+    },
+    "segregasi_penyaluran_ke_penerimaan": {
+      "status": "PASS",
+      "attemptedUrl": "http://127.0.0.1:3400/penerimaan",
+      "renderedDeniedHeader": true,
+      "dataLeaked": false,
+      "screenshot": "/home/multica-agent/multica_workspaces/mika-c6e0b364a73d/mka-136-c00a13576d73/worktree/qa-previews/05-penyaluran-denied-penerimaan.png"
+    },
+    "login_penerimaan": {
+      "status": "PASS",
+      "finalUrl": "http://127.0.0.1:3400/penerimaan",
+      "account": "penerimaan@baznas.go.id",
+      "screenshot": "/home/multica-agent/multica_workspaces/mika-c6e0b364a73d/mka-136-c00a13576d73/worktree/qa-previews/06-penerimaan-dashboard.png"
+    },
+    "segregasi_penerimaan_ke_penyaluran": {
+      "status": "PASS",
+      "attemptedUrl": "http://127.0.0.1:3400/penyaluran",
+      "renderedDeniedHeader": true,
+      "dataLeaked": false,
+      "screenshot": "/home/multica-agent/multica_workspaces/mika-c6e0b364a73d/mka-136-c00a13576d73/worktree/qa-previews/07-penerimaan-denied-penyaluran.png"
+    },
+    "operational_sweep": {
+      "status": "PASS",
+      "totalRoutesTested": 13,
+      "allHttp200": true,
+      "sweepResults": [
+        {
+          "route": "/penerimaan",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penerimaan/transaksi",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penerimaan/muzakki",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penerimaan/rekonsiliasi",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penerimaan/laporan",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penerimaan/pengaturan",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penyaluran",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penyaluran/mustahik",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penyaluran/program",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penyaluran/laporan",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penyaluran/peta",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penyaluran/transaksi",
+          "status": 200,
+          "isErrorPage": false
+        },
+        {
+          "route": "/penyaluran/tugas",
+          "status": 200,
+          "isErrorPage": false
+        }
+      ],
+      "pageErrors": [],
+      "networkErrors": []
+    }
+  },
+  "summary": {
+    "totalScenarios": 9,
+    "passedScenarios": 9,
+    "failedScenarios": 0,
+    "status": "PASS"
+  }
+}

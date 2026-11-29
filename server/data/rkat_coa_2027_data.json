@@ -1,0 +1,5099 @@
+{
+  "rkat": [
+    {
+      "code": "P-001",
+      "name": "Zakat Maal Badan (Pengumpulan Zakat Mal Perusahaan)",
+      "fiscal_year": 2027,
+      "budget_amount": 500000000,
+      "division": "penerimaan",
+      "raw_kode": "1.1.##.01",
+      "raw_kkeu": "4.1.01.01.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-002",
+      "name": "Zakat Maal Pendapatan dan Jasa",
+      "fiscal_year": 2027,
+      "budget_amount": 1000000000,
+      "division": "penerimaan",
+      "raw_kode": "1.1.##.01",
+      "raw_kkeu": "4.1.02.02.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-003",
+      "name": "Zakat Maal Uang dan Surat Berharga Lainnya",
+      "fiscal_year": 2027,
+      "budget_amount": 20000000,
+      "division": "penerimaan",
+      "raw_kode": "1.1.##.01",
+      "raw_kkeu": "4.1.02.02.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-004",
+      "name": "Zakat Maal Emas, Perak, dan Logam Mulia Lainnya",
+      "fiscal_year": 2027,
+      "budget_amount": 20000000,
+      "division": "penerimaan",
+      "raw_kode": "1.1.##.01",
+      "raw_kkeu": "4.1.02.02.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-005",
+      "name": "Zakat Maal Pertanian, Perkebunan, dan Kehutanan",
+      "fiscal_year": 2027,
+      "budget_amount": 60000000,
+      "division": "penerimaan",
+      "raw_kode": "1.1.##.01",
+      "raw_kkeu": "4.1.02.02.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-006",
+      "name": "Zakat Maal Peternakan dan Perikanan",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "penerimaan",
+      "raw_kode": "1.1.##.01",
+      "raw_kkeu": "4.1.02.02.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-007",
+      "name": "Zakat Maal Perorangan via UPZ Pengumpulan",
+      "fiscal_year": 2027,
+      "budget_amount": 2700000000,
+      "division": "penerimaan",
+      "raw_kode": "1.3.##.01",
+      "raw_kkeu": "4.1.02.02.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-008",
+      "name": "Zakat Maal Perorangan via UPZ Penyaluran",
+      "fiscal_year": 2027,
+      "budget_amount": 3000000000,
+      "division": "penerimaan",
+      "raw_kode": "1.4.##.01",
+      "raw_kkeu": "4.1.02.02.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-009",
+      "name": "Zakat Fitrah",
+      "fiscal_year": 2027,
+      "budget_amount": 5000000000,
+      "division": "penerimaan",
+      "raw_kode": "1.1.##.01",
+      "raw_kkeu": "4.1.02.01.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-010",
+      "name": "Zakat Fitrah via UPZ Pengumpulan",
+      "fiscal_year": 2027,
+      "budget_amount": 500000000,
+      "division": "penerimaan",
+      "raw_kode": "1.3.##.01",
+      "raw_kkeu": "4.1.02.01.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-011",
+      "name": "Zakat Fitrah via UPZ Penyaluran",
+      "fiscal_year": 2027,
+      "budget_amount": 2500000000,
+      "division": "penerimaan",
+      "raw_kode": "1.4.##.01",
+      "raw_kkeu": "4.1.02.01.01",
+      "kelompok": "Zakat",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-012",
+      "name": "Infak/Sedekah Tidak Terikat",
+      "fiscal_year": 2027,
+      "budget_amount": 150000000,
+      "division": "penerimaan",
+      "raw_kode": "1.1.##.01",
+      "raw_kkeu": "4.2.02.01.01",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-013",
+      "name": "Infak/Sedekah Tidak Terikat via UPZ Pengumpulan",
+      "fiscal_year": 2027,
+      "budget_amount": 1000000000,
+      "division": "penerimaan",
+      "raw_kode": "1.3.##.01",
+      "raw_kkeu": "4.2.02.01.01",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-014",
+      "name": "Infak/Sedekah Tidak Terikat via UPZ Penyaluran",
+      "fiscal_year": 2027,
+      "budget_amount": 1730000000,
+      "division": "penerimaan",
+      "raw_kode": "1.4.##.01",
+      "raw_kkeu": "4.2.02.01.01",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-015",
+      "name": "Infak/Sedekah Terikat-Program Natura",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.01.02",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-016",
+      "name": "Infak/Sedekah Terikat-Program Palestina",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.01.14",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-017",
+      "name": "Infak/Sedekah Terikat via UPZ Pengumpulan",
+      "fiscal_year": 2027,
+      "budget_amount": 800000000,
+      "division": "penerimaan",
+      "raw_kode": "1.3.##.01",
+      "raw_kkeu": "4.2.01.01.01",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-018",
+      "name": "Infak/Sedekah Terikat via UPZ Penyaluran",
+      "fiscal_year": 2027,
+      "budget_amount": 1500000000,
+      "division": "penerimaan",
+      "raw_kode": "1.4.##.01",
+      "raw_kkeu": "4.2.01.01.01",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-019",
+      "name": "Infak/Sedekah Terikat-Program Kemanusiaan dan Bencana (RLHB dan Kebencanaan)",
+      "fiscal_year": 2027,
+      "budget_amount": 300000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.01.10",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-020",
+      "name": "Infak/Sedekah Terikat-Program Dakwah (Program Dakwah)",
+      "fiscal_year": 2027,
+      "budget_amount": 200000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.01.06",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-021",
+      "name": "Infak/Sedekah Terikat-Program Kesehatan (Program Kesehatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 150000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.01.07",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-022",
+      "name": "Infak/Sedekah Terikat-Program Pendidikan (Program Pendidikan)",
+      "fiscal_year": 2027,
+      "budget_amount": 200000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.01.08",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-023",
+      "name": "Infak/Sedekah Terikat-Program Ekonomi (Program Ekonomi)",
+      "fiscal_year": 2027,
+      "budget_amount": 200000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.01.09",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-024",
+      "name": "Infak/Sedekah Terikat Operasional",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "penerimaan",
+      "raw_kode": "1.5.##.01",
+      "raw_kkeu": "4.2.01.03.01",
+      "kelompok": "Infak/Sedekah",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-025",
+      "name": "Kurban (Kurban Berkah BAZNAS)",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.05.01",
+      "kelompok": "DSKL",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-026",
+      "name": "Kurban via UPZ Penyaluran (Kurban Berkah BAZNAS)",
+      "fiscal_year": 2027,
+      "budget_amount": 2000000000,
+      "division": "penerimaan",
+      "raw_kode": "1.4.##.01",
+      "raw_kkeu": "4.2.01.05.01",
+      "kelompok": "DSKL",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-027",
+      "name": "Dam",
+      "fiscal_year": 2027,
+      "budget_amount": 40000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.08.01",
+      "kelompok": "DSKL",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-028",
+      "name": "Fidyah via UPZ Penyaluran",
+      "fiscal_year": 2027,
+      "budget_amount": 25000000,
+      "division": "penerimaan",
+      "raw_kode": "1.4.##.01",
+      "raw_kkeu": "4.2.01.06.01",
+      "kelompok": "DSKL",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-029",
+      "name": "Fidyah",
+      "fiscal_year": 2027,
+      "budget_amount": 15000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.06.01",
+      "kelompok": "DSKL",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-030",
+      "name": "DSKL",
+      "fiscal_year": 2027,
+      "budget_amount": 5000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.99.01",
+      "kelompok": "DSKL",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-031",
+      "name": "Corporate Social Responsibility",
+      "fiscal_year": 2027,
+      "budget_amount": 200000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.04.01",
+      "kelompok": "CSR/TJSL",
+      "segmen": "LK1"
+    },
+    {
+      "code": "P-032",
+      "name": "Corporate Social Responsibility - Natura",
+      "fiscal_year": 2027,
+      "budget_amount": 70000000,
+      "division": "penerimaan",
+      "raw_kode": "1.2.##.01",
+      "raw_kkeu": "4.2.01.04.02",
+      "kelompok": "CSR/TJSL",
+      "segmen": "LK1"
+    },
+    {
+      "code": "S-001",
+      "name": "Bantuan Makanan Asnaf Fakir (Program Sigap Pangan (Pangan dan Santunan))",
+      "fiscal_year": 2027,
+      "budget_amount": 39000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.1.02.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-002",
+      "name": "Bantuan Makanan Asnaf Fakir (UPZ) (Program Sigap Pangan (Pangan dan Santunan))",
+      "fiscal_year": 2027,
+      "budget_amount": 39000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.1.02.02.04",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-003",
+      "name": "Bantuan Pelunasan Utang Asnaf Gharimin (Bantuan Hutang Listrik & Air)",
+      "fiscal_year": 2027,
+      "budget_amount": 13000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.13",
+      "raw_kkeu": "5.1.05.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-004",
+      "name": "Bantuan Makanan Asnaf Ibnu Sabil (Bantuan Ongkos & Makan Perjalanan)",
+      "fiscal_year": 2027,
+      "budget_amount": 16800000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.1.08.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-005",
+      "name": "Bantuan Makanan Asnaf Ibnu Sabil (UPZ) (Bantuan Ongkos & Makan Perjalanan)",
+      "fiscal_year": 2027,
+      "budget_amount": 9250000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.1.08.02.04",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-006",
+      "name": "Bantuan Penyaluran Fitrah Asnaf Miskin (UPZ) (Penyaluran Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 350000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.03",
+      "raw_kkeu": "5.1.03.01.04",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-007",
+      "name": "Bantuan Makanan | Fidyah (Bantuan Makanan Siap Saji)",
+      "fiscal_year": 2027,
+      "budget_amount": 12000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.2.03.06.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-008",
+      "name": "Bantuan Makanan | DSKL (Bantuan Makanan Siap Saji)",
+      "fiscal_year": 2027,
+      "budget_amount": 4000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.2.03.99.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-009",
+      "name": "Bantuan Makanan | Infak/Sedekah Tidak Terikat (Dapur I'tkaf)",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-010",
+      "name": "Pemulasaran Jenazah | Infak/Sedekah Tidak Terikat (Bantuan Pemakaman)",
+      "fiscal_year": 2027,
+      "budget_amount": 7500000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.11",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-011",
+      "name": "Bantuan Penyaluran Fitrah Asnaf Fakir (Penyaluran Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 2112500000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.03",
+      "raw_kkeu": "5.1.02.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-012",
+      "name": "Bantuan Penyaluran Fitrah Asnaf Miskin (Penyaluran Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 4012500000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.03",
+      "raw_kkeu": "5.1.03.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-013",
+      "name": "Bantuan Penyaluran Fitrah Asnaf Fakir (UPZ) (Penyaluran Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 525000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.03",
+      "raw_kkeu": "5.1.02.01.04",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-014",
+      "name": "Penyaluran Tidak Langsung – Pelayanan Jasa Asnaf Miskin (Kemanusiaan) (Pendampingan Layanan Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 240000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.94",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-015",
+      "name": "Program Membasuh Luka Palestina | Infak/Sedekah Terikat Kas Program Palestina (Bantuan Untuk Palestina)",
+      "fiscal_year": 2027,
+      "budget_amount": 47500000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.15",
+      "raw_kkeu": "5.2.03.01.14",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-016",
+      "name": "Bantuan Penyaluran Kurban (Bantuan Paket Daging Kurban)",
+      "fiscal_year": 2027,
+      "budget_amount": 47500000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.04",
+      "raw_kkeu": "5.2.03.05.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-017",
+      "name": "Bantuan Penyaluran Kurban (UPZ) (Bantuan Paket Daging Kurban)",
+      "fiscal_year": 2027,
+      "budget_amount": 2000000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.04",
+      "raw_kkeu": "5.2.03.05.04",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-018",
+      "name": "Penyaluran Tidak Langsung – Penilaian Kondisi Asnaf Miskin (Kemanusiaan) (Operasional Petugas Layanan & Asessment Mustahik)",
+      "fiscal_year": 2027,
+      "budget_amount": 91000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.91",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-019",
+      "name": "Khitanan Masal Asnaf Mualaf (Bantuan Khitan Bagi Muallaf)",
+      "fiscal_year": 2027,
+      "budget_amount": 25000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.12",
+      "raw_kkeu": "5.1.06.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-020",
+      "name": "Rumah Layak Huni Asnaf Fakir (RLHB)",
+      "fiscal_year": 2027,
+      "budget_amount": 325000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.06",
+      "raw_kkeu": "5.1.02.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-021",
+      "name": "Rumah Layak Huni | Infak/Sedekah Terikat Kas (RLHB)",
+      "fiscal_year": 2027,
+      "budget_amount": 325000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.06",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-022",
+      "name": "Rumah Layak Huni | Infak/Sedekah Terikat Natura (Bantuan Bahan Material Bangunan)",
+      "fiscal_year": 2027,
+      "budget_amount": 0,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.06",
+      "raw_kkeu": "5.2.03.01.02",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-023",
+      "name": "Pembentukan BAZNAS Tanggap Bencana (BTB) | Infak/Sedekah Tidak Terikat (Relawan Kebencanaan)",
+      "fiscal_year": 2027,
+      "budget_amount": 27000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.17",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-024",
+      "name": "Pengurangan Risiko Bencana | Infak/Sedekah Tidak Terikat (Kampung Siaga Bencana)",
+      "fiscal_year": 2027,
+      "budget_amount": 25000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.08",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-025",
+      "name": "Respon Darurat Bencana | Infak/Sedekah Tidak Terikat (Bantuan Logistik Korban Bencana)",
+      "fiscal_year": 2027,
+      "budget_amount": 37500000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.09",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-026",
+      "name": "Respon Darurat Bencana | Infak/Sedekah Terikat Kas Program Kemanusiaan dan Bencana (Bantuan Logistik Korban Bencana)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.09",
+      "raw_kkeu": "5.2.03.01.10",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-027",
+      "name": "Pemulihan Pascabencana | Infak/Sedekah Terikat Kas Program Kemanusiaan dan Bencana (Bantuan Rehabilitasi dan Rekonstruksi Lokasi Bencana)",
+      "fiscal_year": 2027,
+      "budget_amount": 140000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.10",
+      "raw_kkeu": "5.2.03.01.10",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-028",
+      "name": "Bantuan Pelunasan Utang Asnaf Gharimin (Bantuan Hutang Riba dan u/ Kebutuhan Pokok)",
+      "fiscal_year": 2027,
+      "budget_amount": 110000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.13",
+      "raw_kkeu": "5.1.05.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-029",
+      "name": "Bantuan Jaminan Sosial Tenaga Kerja Asnaf Miskin (Bantuan Iuran BPJS Ketenagakerjaan)",
+      "fiscal_year": 2027,
+      "budget_amount": 40320000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.18",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-030",
+      "name": "Bantuan Jaminan Sosial Tenaga Kerja | Dana Hibah Perusahaan/TJSL/CSR Kas (Bantuan Iuran BPJS Ketenagakerjaan)",
+      "fiscal_year": 2027,
+      "budget_amount": 24000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.18",
+      "raw_kkeu": "5.2.03.04.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-031",
+      "name": "Respon Darurat Bencana | Dana Hibah Perusahaan/TJSL/CSR Natura (Bantuan Logistik Korban Bencana)",
+      "fiscal_year": 2027,
+      "budget_amount": 30000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.09",
+      "raw_kkeu": "5.2.03.04.02",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-032",
+      "name": "Rumah Terang BAZNAS | Infak/Sedekah Tidak Terikat (Pemasangan Daya Listrik / Sedekah Token)",
+      "fiscal_year": 2027,
+      "budget_amount": 75000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.20",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-033",
+      "name": "Respon Darurat Bencana | Infak/Sedekah Tidak Terikat (Atap Roboh)",
+      "fiscal_year": 2027,
+      "budget_amount": 130000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.09",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-034",
+      "name": "Bantuan Makanan | Dana Hibah Perusahaan/TJSL/CSR Natura (Bantuan Pangan Keluarga)",
+      "fiscal_year": 2027,
+      "budget_amount": 20000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.2.03.04.02",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-035",
+      "name": "Khitanan Masal Asnaf Fakir (Khitanan Masal)",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.12",
+      "raw_kkeu": "5.1.02.02.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-036",
+      "name": "Bantuan Makanan | Infak/Sedekah Terikat Kas (PLK HUT Kota Tangerang)",
+      "fiscal_year": 2027,
+      "budget_amount": 76000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-037",
+      "name": "Bantuan Penyaluran Dam (Bantuan Makanan Bergizi)",
+      "fiscal_year": 2027,
+      "budget_amount": 40000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.16",
+      "raw_kkeu": "5.2.03.08.01",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-038",
+      "name": "Bantuan Makanan | Fidyah (UPZ) (Bantuan Makanan Siap Saji)",
+      "fiscal_year": 2027,
+      "budget_amount": 25000000,
+      "division": "penyaluran",
+      "raw_kode": "2.1.01.01",
+      "raw_kkeu": "5.2.03.06.04",
+      "kelompok": "Pendistribusian · Kemanusiaan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-039",
+      "name": "Bantuan Pengobatan Asnaf Fakir (Bantuan Biaya Pengobatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 48000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.01",
+      "raw_kkeu": "5.1.02.02.01",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-040",
+      "name": "Bantuan Pengobatan Asnaf Fakir (UPZ) (Bantuan Biaya Pengobatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 38500000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.01",
+      "raw_kkeu": "5.1.02.02.04",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-041",
+      "name": "Bantuan Pengobatan Asnaf Miskin (Bantuan Biaya Pengobatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 45000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.01",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-042",
+      "name": "Bantuan Pengobatan Asnaf Miskin (UPZ) (Bantuan Biaya Pengobatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 85500000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.01",
+      "raw_kkeu": "5.1.03.02.04",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-043",
+      "name": "Bantuan Iuran BPJS Kesehatan Asnaf Gharimin (Bantuan Hutang BPJS Kesehatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 88800000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.02",
+      "raw_kkeu": "5.1.05.02.01",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-044",
+      "name": "Bantuan Transportasi dan/atau Akomodasi Pasien Asnaf Fakir (UPZ) (Bantuan Ongkos / Operasional Pengobatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 26800000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.03",
+      "raw_kkeu": "5.1.02.02.04",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-045",
+      "name": "Bantuan Iuran BPJS Kesehatan Asnaf Fakir (Bantuan Hutang BPJS Kesehatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 50050000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.02",
+      "raw_kkeu": "5.1.02.02.01",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-046",
+      "name": "Bantuan Transportasi dan/atau Akomodasi Pasien Asnaf Miskin (UPZ) (Bantuan Ongkos / Operasional Pengobatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 48000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.03",
+      "raw_kkeu": "5.1.03.02.04",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-047",
+      "name": "Bantuan Iuran BPJS Kesehatan | Infak/Sedekah Terikat (UPZ) (Bantuan Hutang BPJS Kesehatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 114449600,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.02",
+      "raw_kkeu": "5.2.03.01.04",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-048",
+      "name": "Penyaluran Tidak Langsung – Pelayanan Jasa Asnaf Miskin (Kesehatan) (Layanan Cek Kesehatan Gratis)",
+      "fiscal_year": 2027,
+      "budget_amount": 0,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.94",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-049",
+      "name": "Bantuan Pengobatan | Infak/Sedekah Terikat Kas Program Kesehatan (Bantuan Biaya Pengobatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 36000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.01",
+      "raw_kkeu": "5.2.03.01.07",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-050",
+      "name": "Bantuan Pengobatan | Infak/Sedekah Tidak Terikat (Bantuan Alat Kesehatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 75000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.01",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-051",
+      "name": "Bantuan Pengobatan | Infak/Sedekah Terikat Kas (Bantuan Alat Kesehatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 75000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.01",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-052",
+      "name": "Bantuan Iuran BPJS Kesehatan | Infak/Sedekah Tidak Terikat (UPZ) (Bantuan Hutang BPJS Kesehatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 93600000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.02",
+      "raw_kkeu": "5.2.04.01.04",
+      "kelompok": "Pendistribusian · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-053",
+      "name": "Beasiswa Pendidikan Dasar dan Menengah | Infak/Sedekah Terikat Kas Program Pendidikan (Bantuan Sekolah Paket)",
+      "fiscal_year": 2027,
+      "budget_amount": 70000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.08",
+      "raw_kkeu": "5.2.03.01.08",
+      "kelompok": "Pendistribusian · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-054",
+      "name": "Bantuan Pendidikan Dasar dan Menengah Asnaf Fakir (Bantuan Sekolah Paket)",
+      "fiscal_year": 2027,
+      "budget_amount": 150000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.01",
+      "raw_kkeu": "5.1.02.02.01",
+      "kelompok": "Pendistribusian · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-055",
+      "name": "Bantuan Pendidikan Dasar dan Menengah Asnaf Miskin (UPZ) (Bantuan SPP dan Tebus Ijazah)",
+      "fiscal_year": 2027,
+      "budget_amount": 65000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.01",
+      "raw_kkeu": "5.1.03.02.04",
+      "kelompok": "Pendistribusian · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-056",
+      "name": "Bantuan Pendidikan Dasar dan Menengah | Infak/Sedekah Terikat Kas Program Pendidikan (Bantuan Perlengkapan Sekolah Bagi Yatim Dhuafa)",
+      "fiscal_year": 2027,
+      "budget_amount": 70000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.01",
+      "raw_kkeu": "5.2.03.01.08",
+      "kelompok": "Pendistribusian · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-057",
+      "name": "Bantuan Pendidikan Dasar dan Menengah | Infak/Sedekah Terikat (UPZ) (Bantuan Perlengkapan Sekolah Bagi Yatim Dhuafa)",
+      "fiscal_year": 2027,
+      "budget_amount": 365550400,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.01",
+      "raw_kkeu": "5.2.03.01.04",
+      "kelompok": "Pendistribusian · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-058",
+      "name": "Bantuan Pendidikan Dasar dan Menengah Asnaf Gharimin (Bantuan Hutang SPP/Tebus Ijazah)",
+      "fiscal_year": 2027,
+      "budget_amount": 176000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.01",
+      "raw_kkeu": "5.1.05.02.01",
+      "kelompok": "Pendistribusian · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-059",
+      "name": "Beasiswa Pendidikan Dasar dan Menengah | Infak/Sedekah Terikat Kas (Bantuan Perlengkapan Sekolah Bagi Yatim Dhuafa)",
+      "fiscal_year": 2027,
+      "budget_amount": 50315000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.08",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendistribusian · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-060",
+      "name": "Bantuan Kafalah/Mukafaah Dai Asnaf Miskin (Bantuan Guru Ngaji)",
+      "fiscal_year": 2027,
+      "budget_amount": 18200000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.01",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-061",
+      "name": "Bantuan Kafalah/Mukafaah Dai Asnaf Sabilillah (UPZ) (Pembinaan Pengajian Pegawai UPZ)",
+      "fiscal_year": 2027,
+      "budget_amount": 234000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.01",
+      "raw_kkeu": "5.1.07.02.04",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-062",
+      "name": "Bantuan Renovasi/Operasional pada Masjid/Mushola/Yayasan Asnaf Sabilillah (Bantuan Ramadhan Masjid (Tarling))",
+      "fiscal_year": 2027,
+      "budget_amount": 195000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.12",
+      "raw_kkeu": "5.1.07.02.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-063",
+      "name": "Bantuan Syiar Dakwah Asnaf Sabilillah (Bantuan Proposal PHBI)",
+      "fiscal_year": 2027,
+      "budget_amount": 60000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.03",
+      "raw_kkeu": "5.1.07.02.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-064",
+      "name": "Bantuan Syiar Dakwah | Infak/Sedekah Tidak Terikat (Bantuan Proposal Muharram Festival Al Azom)",
+      "fiscal_year": 2027,
+      "budget_amount": 30000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.03",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-065",
+      "name": "Bantuan Syiar Dakwah Asnaf Sabilillah (UPZ) (Bantuan Proposal PHBI)",
+      "fiscal_year": 2027,
+      "budget_amount": 185450000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.03",
+      "raw_kkeu": "5.1.07.02.04",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-066",
+      "name": "Mualaf Center Asnaf Mualaf (Bantuan Kebutuhan Dasar Muallaf)",
+      "fiscal_year": 2027,
+      "budget_amount": 125000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.15",
+      "raw_kkeu": "5.1.06.02.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-067",
+      "name": "Program Pembinaan, Pendampingan, dan Advokasi Mualaf Asnaf Mualaf (Bantuan Pembinaan Agama)",
+      "fiscal_year": 2027,
+      "budget_amount": 200000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.05",
+      "raw_kkeu": "5.1.06.02.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-068",
+      "name": "Bantuan Kafalah/Mukafaah Dai Asnaf Sabilillah (UPZ) (Bantuan Pembinaan Kafalah MTQ)",
+      "fiscal_year": 2027,
+      "budget_amount": 26000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.01",
+      "raw_kkeu": "5.1.07.02.04",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-069",
+      "name": "Bantuan Renovasi/Operasional pada Masjid/Mushola/Yayasan | Infak/Sedekah Terikat Kas Program Dakwah (Bantuan Renovasi Masjid/Mushola)",
+      "fiscal_year": 2027,
+      "budget_amount": 160000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.12",
+      "raw_kkeu": "5.2.03.01.06",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-070",
+      "name": "Program Advokasi Riqab Asnaf Riqab (Bantuan Advokasi TPPO)",
+      "fiscal_year": 2027,
+      "budget_amount": 35000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.06",
+      "raw_kkeu": "5.1.04.02.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-071",
+      "name": "Bantuan Sarana Dakwah | Infak/Sedekah Terikat Kas (Masjid Resik)",
+      "fiscal_year": 2027,
+      "budget_amount": 0,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.04",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-072",
+      "name": "Bantuan Renovasi/Operasional pada Masjid/Mushola/Yayasan Asnaf Sabilillah (UPZ) (Bantuan Ramadhan Masjid (Tarling))",
+      "fiscal_year": 2027,
+      "budget_amount": 26000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.12",
+      "raw_kkeu": "5.1.07.02.04",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-073",
+      "name": "Bantuan Renovasi/Operasional pada Masjid/Mushola/Yayasan | Infak/Sedekah Tidak Terikat (Bantuan Operasional Masjid untuk Kurban 1448 H)",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.12",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-074",
+      "name": "Program Advokasi Kaum Marjinal | Infak/Sedekah Tidak Terikat (Bantuan Kegiatan Pembinaan Kaun Marjinal)",
+      "fiscal_year": 2027,
+      "budget_amount": 70000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.07",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-075",
+      "name": "Penyaluran Tidak Langsung – Pelayanan Jasa Asnaf Miskin (Dakwah dan Advokasi) (Pendampingan Layanan Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 72000000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.94",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-076",
+      "name": "Bantuan Kafalah/Mukafaah Dai | Infak/Sedekah Tidak Terikat (UPZ) (Bantuan Pembinaan Kafalah MTQ)",
+      "fiscal_year": 2027,
+      "budget_amount": 33500000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.01",
+      "raw_kkeu": "5.2.04.01.04",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-077",
+      "name": "Bantuan Syiar Dakwah | Infak/Sedekah Tidak Terikat (UPZ) (Biaya Kajian Rutin UPZ Kecamatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 181500000,
+      "division": "penyaluran",
+      "raw_kode": "2.5.01.03",
+      "raw_kkeu": "5.2.04.01.04",
+      "kelompok": "Pendistribusian · Dakwah-Advokasi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-078",
+      "name": "Bantuan Modal Usaha Asnaf Miskin (Bantuan Modal Usaha)",
+      "fiscal_year": 2027,
+      "budget_amount": 250000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.01",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-079",
+      "name": "Program Pemberdayaan Retail Pangan (Z-Chicken) Asnaf Miskin (Program Z-Chicken)",
+      "fiscal_year": 2027,
+      "budget_amount": 85000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.10",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-080",
+      "name": "Program Pemberdayaan Retail (Z-Mart) Asnaf Miskin (Program Z-Mart)",
+      "fiscal_year": 2027,
+      "budget_amount": 200000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.09",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-081",
+      "name": "Bantuan Modal Usaha Asnaf Miskin (Dapur Sehat (Cathering))",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.01",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-082",
+      "name": "Program Pemberdayaan Retail Bengkel (Z-Auto) Asnaf Miskin (Program Z-Auto)",
+      "fiscal_year": 2027,
+      "budget_amount": 160000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.11",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-083",
+      "name": "Bantuan Keterampilan Kerja Asnaf Miskin (Pelatihan & Penempatan Kerja)",
+      "fiscal_year": 2027,
+      "budget_amount": 75000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.04",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-084",
+      "name": "Program Pemberdayaan Peternak (Balai Ternak) Asnaf Miskin (Balai Ternak BAZNAS)",
+      "fiscal_year": 2027,
+      "budget_amount": 150000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.07",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-085",
+      "name": "Program Pemberdayaan Petani (Lumbung Pangan) Asnaf Miskin (Kebun Tani Hidroponik)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.08",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-086",
+      "name": "Program Pemberdayaan Petani (Lumbung Pangan) | Infak/Sedekah Terikat Kas Program Ekonomi (Rumah Pangan BAZNAS)",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.08",
+      "raw_kkeu": "5.2.03.01.09",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-087",
+      "name": "Bantuan Keterampilan Kerja Asnaf Miskin (Pelatihan Spa Pijat Syariah)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.04",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-088",
+      "name": "Penyaluran Tidak Langsung – Pengembangan Kapasitas Asnaf Miskin (Ekonomi) (Pelatihan dan Pengembangan Karakter Pengusaha)",
+      "fiscal_year": 2027,
+      "budget_amount": 45000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.93",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-089",
+      "name": "Bantuan Permodalan BAZNAS Berbasis Masjid dan Majelis Taklim Asnaf Miskin (BMM)",
+      "fiscal_year": 2027,
+      "budget_amount": 200000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.17",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-090",
+      "name": "Bantuan Modal Usaha | Infak/Sedekah Terikat Kas Program Ekonomi (Bantuan Modal Usaha)",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.01",
+      "raw_kkeu": "5.2.03.01.09",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-091",
+      "name": "Penyaluran Tidak Langsung – Pendampingan Mustahik Asnaf Miskin (Ekonomi) (Operasional Pendampingan Program)",
+      "fiscal_year": 2027,
+      "budget_amount": 227500000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.95",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-092",
+      "name": "Bantuan Pengembangan Pemasaran Usaha | Infak/Sedekah Tidak Terikat (Pelatihan Branding, Promosi dan Marketing Produk)",
+      "fiscal_year": 2027,
+      "budget_amount": 250000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.03",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-093",
+      "name": "Bank Sampah BAZNAS | Infak/Sedekah Tidak Terikat (Bank Sampah BAZNAS Berbasis Masjid)",
+      "fiscal_year": 2027,
+      "budget_amount": 150000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.18",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-094",
+      "name": "Bantuan Pengembangan Usaha | Infak/Sedekah Tidak Terikat (Bantuan Alat Usaha)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.02",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-095",
+      "name": "Bantuan Modal Usaha Asnaf Miskin (UPZ) (Bantuan Modal Usaha UMKM Kecamatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 136500000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.01",
+      "raw_kkeu": "5.1.03.02.04",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-096",
+      "name": "Bantuan Pengembangan Pemasaran Usaha Asnaf Miskin (UPZ) (Bantuan Pemasaran Produk)",
+      "fiscal_year": 2027,
+      "budget_amount": 130000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.03",
+      "raw_kkeu": "5.1.03.02.04",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-097",
+      "name": "Program Zakat Community Development | Infak/Sedekah Tidak Terikat (UPZ) (Pelatihan dan Pengembangan Karakter Pengusaha)",
+      "fiscal_year": 2027,
+      "budget_amount": 65000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.06",
+      "raw_kkeu": "5.2.04.01.04",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-098",
+      "name": "Program Santripreneur | Infak/Sedekah Terikat Kas Program Ekonomi (Bantuan Pelatihan Alat Usaha Santri)",
+      "fiscal_year": 2027,
+      "budget_amount": 60000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.15",
+      "raw_kkeu": "5.2.03.01.09",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-099",
+      "name": "Program Pemberdayaan Berbasis Komunitas (Kampung Zakat) | Infak/Sedekah Terikat Kas (Kampung Zakat)",
+      "fiscal_year": 2027,
+      "budget_amount": 284000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.16",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-100",
+      "name": "Bantuan Infrastruktur Pelatihan Keterampilan Kerja/Usaha | Infak/Sedekah Tidak Terikat (Pembangunan, Pelatihan dan Permodalan Dapur Sehat BAZNAS KT)",
+      "fiscal_year": 2027,
+      "budget_amount": 400000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.05",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-101",
+      "name": "Bantuan Pengembangan Pemasaran Usaha | Infak/Sedekah Terikat Kas (Bantuan Alat Usaha)",
+      "fiscal_year": 2027,
+      "budget_amount": 187500000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.03",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-102",
+      "name": "Bantuan Keterampilan Kerja Asnaf Miskin (Bantuan Keterampilan)",
+      "fiscal_year": 2027,
+      "budget_amount": 26000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.04",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-103",
+      "name": "Bantuan Modal Usaha | Infak/Sedekah Terikat Kas (Bantuan Modal Usaha dan Sertifikasi Tukang)",
+      "fiscal_year": 2027,
+      "budget_amount": 52000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.01",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-104",
+      "name": "Bantuan Modal Usaha Asnaf Miskin (Z-Corner Goes to Campus)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.01",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-105",
+      "name": "Program Pemberdayaan Petani (Lumbung Pangan) | Infak/Sedekah Tidak Terikat (Rumah Pangan BAZNAS)",
+      "fiscal_year": 2027,
+      "budget_amount": 35900000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.08",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-106",
+      "name": "Bantuan Modal Usaha | Infak/Sedekah Terikat Natura (Bantuan Difabel)",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.01",
+      "raw_kkeu": "5.2.03.01.02",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-107",
+      "name": "Bantuan Modal Usaha | Infak/Sedekah Terikat Kas (Pelatihan Service AC)",
+      "fiscal_year": 2027,
+      "budget_amount": 32500000,
+      "division": "penyaluran",
+      "raw_kode": "2.4.01.01",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendayagunaan · Ekonomi",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-108",
+      "name": "Bantuan Sanitasi Asnaf Fakir (Bantuan Pembangunan MCK)",
+      "fiscal_year": 2027,
+      "budget_amount": 45000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.04",
+      "raw_kkeu": "5.1.02.02.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-109",
+      "name": "Bantuan Sumur Air | Infak/Sedekah Tidak Terikat (Bantuan Air Bersih)",
+      "fiscal_year": 2027,
+      "budget_amount": 25000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.05",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-110",
+      "name": "Bantuan Pencegahan dan Penanggulangan Stunting Asnaf Miskin (Bantuan PMT Stunting)",
+      "fiscal_year": 2027,
+      "budget_amount": 250000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.10",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-111",
+      "name": "Pembangunan Rumah Sehat BAZNAS (RSB) Asnaf Miskin (Program RSB Penangan TB)",
+      "fiscal_year": 2027,
+      "budget_amount": 200000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.11",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-112",
+      "name": "Bantuan Edukasi/Promosi Kesehatan | Infak/Sedekah Tidak Terikat (Bantuan Penanganan ATM (AIDS, Tuberkulosis & Malaria ))",
+      "fiscal_year": 2027,
+      "budget_amount": 50000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.08",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-113",
+      "name": "Bantuan Air Bersih | Infak/Sedekah Terikat Kas Program Kesehatan (Bantuan Air Bersih)",
+      "fiscal_year": 2027,
+      "budget_amount": 25000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.09",
+      "raw_kkeu": "5.2.03.01.07",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-114",
+      "name": "Bantuan Pencegahan dan Penanggulangan Stunting | Infak/Sedekah Terikat Kas Program Kesehatan (Bantuan PMT Stunting)",
+      "fiscal_year": 2027,
+      "budget_amount": 59000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.10",
+      "raw_kkeu": "5.2.03.01.07",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-115",
+      "name": "Bantuan Air Bersih | Infak/Sedekah Tidak Terikat (UPZ) (Bantuan Air Bersih)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.09",
+      "raw_kkeu": "5.2.04.01.04",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-116",
+      "name": "Bantuan Air Bersih | Infak/Sedekah Terikat Kas (Bantuan Air Bersih)",
+      "fiscal_year": 2027,
+      "budget_amount": 40000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.09",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-117",
+      "name": "Bantuan Infrastruktur Fasilitas Kesehatan | Infak/Sedekah Tidak Terikat (Bantuan Operasional Ambulance)",
+      "fiscal_year": 2027,
+      "budget_amount": 90000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.07",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-118",
+      "name": "Bantuan Infrastruktur Fasilitas Kesehatan Asnaf Miskin (Bantuan Operasional Penangan Pasein RC BADAK)",
+      "fiscal_year": 2027,
+      "budget_amount": 96000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.07",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-119",
+      "name": "Bantuan Infrastruktur Fasilitas Kesehatan | Infak/Sedekah Terikat Kas (Bantuan Operasional RC BADAK)",
+      "fiscal_year": 2027,
+      "budget_amount": 45000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.07",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-120",
+      "name": "Bantuan Edukasi/Promosi Kesehatan | Infak/Sedekah Tidak Terikat (Bantuan Kegiatan Seminar/Workshop Kesehatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 52500000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.08",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-121",
+      "name": "Bantuan Pencegahan dan Penanggulangan Stunting | Dana Hibah Perusahaan/TJSL/CSR Kas (Bantuan PMT Stunting)",
+      "fiscal_year": 2027,
+      "budget_amount": 36000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.10",
+      "raw_kkeu": "5.2.03.04.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-122",
+      "name": "Bantuan Pencegahan dan Penanggulangan Stunting | Infak/Sedekah Terikat Kas (Bantuan PMT Stunting)",
+      "fiscal_year": 2027,
+      "budget_amount": 192685000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.10",
+      "raw_kkeu": "5.2.03.01.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-123",
+      "name": "Bantuan Operasional Fasilitas Kesehatan Asnaf Miskin (Pos Kesehatan Masjid / Teras Sehat)",
+      "fiscal_year": 2027,
+      "budget_amount": 70000000,
+      "division": "penyaluran",
+      "raw_kode": "2.2.01.06",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Kesehatan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-124",
+      "name": "Beasiswa Cendekia BAZNAS Asnaf Miskin (Beasiswa Cendikia BAZNAS)",
+      "fiscal_year": 2027,
+      "budget_amount": 300000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.11",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-125",
+      "name": "Beasiswa Cendekia BAZNAS Asnaf Miskin (Uang Saku)",
+      "fiscal_year": 2027,
+      "budget_amount": 300000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.11",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-126",
+      "name": "Bantuan Pendidikan Tinggi Dalam Negeri Asnaf Miskin (Bantuan Beasiswa Insidental S1)",
+      "fiscal_year": 2027,
+      "budget_amount": 105000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.02",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-127",
+      "name": "Madrasah dan Pesantren Nyaman Belajar BAZNAS | Infak/Sedekah Terikat Kas Program Pendidikan (Bantuan Rehabilitasi Sarana Sekolah/Pesantren)",
+      "fiscal_year": 2027,
+      "budget_amount": 20000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.12",
+      "raw_kkeu": "5.2.03.01.08",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-128",
+      "name": "Bantuan Pendidikan Tinggi Dalam Negeri | Infak/Sedekah Tidak Terikat (Beasiswa Riset S1/S2)",
+      "fiscal_year": 2027,
+      "budget_amount": 20000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.02",
+      "raw_kkeu": "5.2.04.01.01",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-129",
+      "name": "Bantuan Pendidikan Tinggi Luar Negeri Asnaf Miskin (Bantuan Transportasi/ Biaya UKT/ Living Cost)",
+      "fiscal_year": 2027,
+      "budget_amount": 90000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.03",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-130",
+      "name": "Program Pembinaan dan Pengembangan Karakter dan Kompetensi | Dana Hibah Perusahaan/TJSL/CSR Natura (Bantuan Rehabilitasi Sarana Sekolah/Pesantren)",
+      "fiscal_year": 2027,
+      "budget_amount": 20000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.06",
+      "raw_kkeu": "5.2.03.04.02",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-131",
+      "name": "Penyaluran Tidak Langsung – Pelayanan Jasa Asnaf Sabilillah (Pendidikan) (Biaya Jasa Mentor Profesional)",
+      "fiscal_year": 2027,
+      "budget_amount": 12500000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.94",
+      "raw_kkeu": "5.1.07.02.01",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-132",
+      "name": "Madrasah dan Pesantren Nyaman Belajar BAZNAS | Infak/Sedekah Tidak Terikat (UPZ) (Bantuan Rehabilitasi Sarana Sekolah/Pesantren)",
+      "fiscal_year": 2027,
+      "budget_amount": 80000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.12",
+      "raw_kkeu": "5.2.04.01.04",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-133",
+      "name": "Beasiswa Cendekia BAZNAS Asnaf Miskin (Pendampingan dan Pelatihan Mahasiswa BCB)",
+      "fiscal_year": 2027,
+      "budget_amount": 90000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.11",
+      "raw_kkeu": "5.1.03.02.01",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "S-134",
+      "name": "Madrasah dan Pesantren Nyaman Belajar BAZNAS | Dana Hibah Perusahaan/TJSL/CSR Kas (Bantuan Rehabilitasi Sarana Sekolah/Pesantren)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "penyaluran",
+      "raw_kode": "2.3.01.12",
+      "raw_kkeu": "5.2.03.04.01",
+      "kelompok": "Pendayagunaan · Pendidikan",
+      "segmen": "LK2"
+    },
+    {
+      "code": "O-001",
+      "name": "Hak Keuangan Pimpinan | Gaji | APBD Kabupaten/Kota (Hak Keuangan Pimpinan periode 2022-2027)",
+      "fiscal_year": 2027,
+      "budget_amount": 309600000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.6.01.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-002",
+      "name": "Hak Keuangan Pimpinan | Gaji | APBD Kabupaten/Kota (Hak Keuangan Pimpinan periode 2027-2031 (Ketua))",
+      "fiscal_year": 2027,
+      "budget_amount": 128000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.6.01.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-003",
+      "name": "Hak Keuangan Pimpinan | Gaji | APBD Kabupaten/Kota (Hak Keuangan Pimpinan periode 2027-2031 (Wk Ketua))",
+      "fiscal_year": 2027,
+      "budget_amount": 480000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.6.01.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-004",
+      "name": "Gaji/Tunjangan Amil | Gaji Amil Tetap | Hak Amil (Gaji Pokok Amil Tetap)",
+      "fiscal_year": 2027,
+      "budget_amount": 622188996,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-005",
+      "name": "Gaji/Tunjangan Amil | Gaji Amil Kontrak | Hak Amil (Gaji Pokok Amil PKWT)",
+      "fiscal_year": 2027,
+      "budget_amount": 287164152,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-006",
+      "name": "Hak Keuangan Pimpinan | Tunjangan BPJS Ketenagakerjaan | Hak Amil (BPJS Ketenagakerjaan)",
+      "fiscal_year": 2027,
+      "budget_amount": 84024840,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.02.08",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-007",
+      "name": "Gaji/Tunjangan Amil | Tunjangan Jabatan | Hak Amil (Tunjangan Jabatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 63600000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.02.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-008",
+      "name": "Gaji/Tunjangan Amil | Tunjangan Kompetensi | Hak Amil (Tunjangan Kompetensi)",
+      "fiscal_year": 2027,
+      "budget_amount": 78000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.02.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-009",
+      "name": "Gaji/Tunjangan Amil | Tunjangan Keluarga | Hak Amil (Tunjangan Keluarga)",
+      "fiscal_year": 2027,
+      "budget_amount": 62218884,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.02.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-010",
+      "name": "Gaji/Tunjangan Amil | Insentif Kinerja | Hak Amil (Tunjangan Kinerja)",
+      "fiscal_year": 2027,
+      "budget_amount": 165240048,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.03.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-011",
+      "name": "Gaji/Tunjangan Amil | Tunjangan Cost of Living Adjustment | Hak Amil (Tunjangan Makan)",
+      "fiscal_year": 2027,
+      "budget_amount": 140760000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.02.06",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-012",
+      "name": "Gaji/Tunjangan Amil | Tunjangan BPJS Kesehatan | Hak Amil (BPJS Kesehatan)",
+      "fiscal_year": 2027,
+      "budget_amount": 58313520,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.02.09",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-013",
+      "name": "Gaji/Tunjangan Amil | Insentif Lembur | Hak Amil (Insentif Lembur)",
+      "fiscal_year": 2027,
+      "budget_amount": 36000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.03.04",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-014",
+      "name": "Gaji/Tunjangan Amil | Tunjangan Fungsional | Hak Amil (Tunjangan Ramadhan)",
+      "fiscal_year": 2027,
+      "budget_amount": 32000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.02.04",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-015",
+      "name": "Gaji/Tunjangan Amil | Tunjangan Hari Raya | Hak Amil (Tunjangan Hari Raya Amil)",
+      "fiscal_year": 2027,
+      "budget_amount": 140000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.02.07",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-016",
+      "name": "Hak Keuangan Pimpinan | Insentif Kinerja | Hak Amil (Tunjangan / Insentif Kinerja)",
+      "fiscal_year": 2027,
+      "budget_amount": 84000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.01.03.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-017",
+      "name": "Penetapan Mustahik | Jasa Pihak Ketiga | Outsourcing/Alih Daya | Hak Amil (Pramubakti)",
+      "fiscal_year": 2027,
+      "budget_amount": 128700000,
+      "division": "keuangan",
+      "raw_kode": "4.1.02.01",
+      "raw_kkeu": "5.3.07.01.04",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-018",
+      "name": "Gaji/Tunjangan Amil | Bantuan Kematian Amil | Hak Amil (Bantuan Ta'ziah)",
+      "fiscal_year": 2027,
+      "budget_amount": 5000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.02.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-019",
+      "name": "Gaji/Tunjangan Amil | Bantuan Persalinan Amil | Hak Amil (Bantuan Persalinan)",
+      "fiscal_year": 2027,
+      "budget_amount": 4000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.02.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-020",
+      "name": "Gaji/Tunjangan Amil | Bantuan Pernikahan Amil | Hak Amil (Bantuan Pernikahan)",
+      "fiscal_year": 2027,
+      "budget_amount": 4000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.02.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-021",
+      "name": "Gaji/Tunjangan Amil | Bantuan Kesehatan dan Asuransi Amil | Hak Amil (Bantuan Klaim Pengobatan Amil)",
+      "fiscal_year": 2027,
+      "budget_amount": 12000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.02.04",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-022",
+      "name": "Pengembangan SDM | Pelatihan dan Sertifikasi Amil | Hak Amil (Sertifikasi Pimpinan)",
+      "fiscal_year": 2027,
+      "budget_amount": 16000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-023",
+      "name": "Pengembangan SDM | Pelatihan dan Sertifikasi Amil | Hak Amil (Pelatihan Pimpinan)",
+      "fiscal_year": 2027,
+      "budget_amount": 8000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-024",
+      "name": "Pengembangan SDM | Pelatihan dan Sertifikasi Amil | Hak Amil (Pelatihan Amil Pelaksana)",
+      "fiscal_year": 2027,
+      "budget_amount": 13800000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-025",
+      "name": "Pengembangan SDM | Pelatihan dan Sertifikasi Amil | Hak Amil (Pendaftaran Kegiatan Pimpinan dan Pelaksana)",
+      "fiscal_year": 2027,
+      "budget_amount": 24000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-026",
+      "name": "Pengembangan SDM | Kegiatan Ekstrakurikuler Amil | Hak Amil (Kegiatan Ekstrakulikuler)",
+      "fiscal_year": 2027,
+      "budget_amount": 5500000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.01.04",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-027",
+      "name": "Sosialisasi dan Edukasi ZIS-DSKL | Jasa Pihak Ketiga | Pengisi Acara & Informan | Hak Amil (Study Banding)",
+      "fiscal_year": 2027,
+      "budget_amount": 55000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.01",
+      "raw_kkeu": "5.3.07.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-028",
+      "name": "Pengelolaan Hubungan Masyarakat | Komunikasi Publik - Publikasi/Media | Hak Amil (Biaya Publikasi Media)",
+      "fiscal_year": 2027,
+      "budget_amount": 16250000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.09",
+      "raw_kkeu": "5.3.02.03.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-029",
+      "name": "Pengembangan SDM | Pelatihan dan Sertifikasi Amil | Hak Amil (Pelatihan Audit)",
+      "fiscal_year": 2027,
+      "budget_amount": 3000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.01",
+      "raw_kkeu": "5.3.02.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-030",
+      "name": "Pengelolaan Tata Usaha dan Protokoler | Perjalanan Dinas - Luar Kota | Hak Amil (Pedin Luar Kota Pimpinan)",
+      "fiscal_year": 2027,
+      "budget_amount": 42000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.07",
+      "raw_kkeu": "5.3.03.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-031",
+      "name": "Pengelolaan Tata Usaha dan Protokoler | Perjalanan Dinas - Luar Kota | Hak Amil (Perdin Luar Kota Pelaksana)",
+      "fiscal_year": 2027,
+      "budget_amount": 36000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.07",
+      "raw_kkeu": "5.3.03.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-032",
+      "name": "Pengelolaan Tata Usaha dan Protokoler | Perjalanan Dinas - Dalam Kota | Hak Amil (Perdin Dalam Kota Pimpinan)",
+      "fiscal_year": 2027,
+      "budget_amount": 18000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.07",
+      "raw_kkeu": "5.3.03.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-033",
+      "name": "Pengelolaan Tata Usaha dan Protokoler | Perjalanan Dinas - Dalam Kota | Hak Amil (Perdin Dalam Kota Pelaksana)",
+      "fiscal_year": 2027,
+      "budget_amount": 12000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.07",
+      "raw_kkeu": "5.3.03.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-034",
+      "name": "Pengelolaan Tata Usaha dan Protokoler | Perjalanan Dinas - Luar Kota | Hak Amil (Biaya Makan Perdin)",
+      "fiscal_year": 2027,
+      "budget_amount": 9000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.07",
+      "raw_kkeu": "5.3.03.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-035",
+      "name": "Pengelolaan Tata Usaha dan Protokoler | Perjalanan Dinas - Luar Kota | Hak Amil (BBM & E-Toll Jabodetabek)",
+      "fiscal_year": 2027,
+      "budget_amount": 7500000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.07",
+      "raw_kkeu": "5.3.03.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-036",
+      "name": "Pengelolaan Tata Usaha dan Protokoler | Perjalanan Dinas - Dalam Kota | Hak Amil (BBM & E-TOLL Luar Jabodetabek)",
+      "fiscal_year": 2027,
+      "budget_amount": 10000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.07",
+      "raw_kkeu": "5.3.03.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-037",
+      "name": "Administrasi Umum dan Rumah Tangga | APBD Kabupaten/Kota (Belanja ATK)",
+      "fiscal_year": 2027,
+      "budget_amount": 13600000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.6.04.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-038",
+      "name": "Administrasi Umum dan Rumah Tangga | Rumah Tangga | Hak Amil (URT)",
+      "fiscal_year": 2027,
+      "budget_amount": 18000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.02.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-039",
+      "name": "Teknologi Informasi | Data Internet | Hak Amil (Beban Air)",
+      "fiscal_year": 2027,
+      "budget_amount": 7200000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.03",
+      "raw_kkeu": "5.3.04.04.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-040",
+      "name": "Administrasi Umum dan Rumah Tangga | Listrik | Hak Amil (Beban Listrik)",
+      "fiscal_year": 2027,
+      "budget_amount": 57600000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-041",
+      "name": "Teknologi Informasi | Data Internet | Hak Amil (Beban Internet)",
+      "fiscal_year": 2027,
+      "budget_amount": 10800000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.03",
+      "raw_kkeu": "5.3.04.04.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-042",
+      "name": "Administrasi Umum dan Rumah Tangga | Telepon/Pulsa | Hak Amil (Beban Telepon)",
+      "fiscal_year": 2027,
+      "budget_amount": 3600000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.01.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-043",
+      "name": "Pengelolaan Aset | Pajak Kendaraan | Hak Amil (Roda Empat)",
+      "fiscal_year": 2027,
+      "budget_amount": 3000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.07.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-044",
+      "name": "Pengelolaan Aset | Pajak Kendaraan | Hak Amil (Honda Revo)",
+      "fiscal_year": 2027,
+      "budget_amount": 300000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.07.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-045",
+      "name": "Pengelolaan Aset | Pajak Kendaraan | Hak Amil (Honda Beat)",
+      "fiscal_year": 2027,
+      "budget_amount": 300000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.07.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-046",
+      "name": "Pengelolaan Aset | Pemeliharaan Tempat dan Ruang (Tanah, Bangunan, Gedung/Kantor) | Hak Amil (Pemeliharaan Gedung)",
+      "fiscal_year": 2027,
+      "budget_amount": 12500000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.06.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-047",
+      "name": "Pengelolaan Aset | Pemeliharaan Kendaraan | Hak Amil (Kendaraan Roda Empat)",
+      "fiscal_year": 2027,
+      "budget_amount": 6000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.06.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-048",
+      "name": "Pengelolaan Aset | Pemeliharaan Kendaraan | Hak Amil (Kendaraan Roda Dua)",
+      "fiscal_year": 2027,
+      "budget_amount": 8400000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.06.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-049",
+      "name": "Pengelolaan Aset | Pemeliharaan Peralatan | Hak Amil (Pemeliharaan AC)",
+      "fiscal_year": 2027,
+      "budget_amount": 4950000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.06.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-050",
+      "name": "Pengelolaan Aset | Pemeliharaan Peralatan | Hak Amil (Service Alat Elektronik)",
+      "fiscal_year": 2027,
+      "budget_amount": 2100000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.06.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-051",
+      "name": "Pengelolaan Aset | Pemeliharaan Peralatan | Hak Amil (Service Meubelair)",
+      "fiscal_year": 2027,
+      "budget_amount": 1800000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.06.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-052",
+      "name": "Pengelolaan Aset | Pemeliharaan Peralatan | Hak Amil (Laundry Alat Sholat)",
+      "fiscal_year": 2027,
+      "budget_amount": 1200000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.04.06.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-053",
+      "name": "Administrasi Umum dan Rumah Tangga | Seragam | Hak Amil (Seragam Kerja)",
+      "fiscal_year": 2027,
+      "budget_amount": 6000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.01.06",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-054",
+      "name": "Administrasi Umum dan Rumah Tangga | Makan & Minum - Sarapan/Makan Siang/Makan Malam | Hak Amil (Konsumsi Doa Pagi)",
+      "fiscal_year": 2027,
+      "budget_amount": 12000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.03.04",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-055",
+      "name": "Administrasi Umum dan Rumah Tangga | Makan & Minum - Rapat/Kegiatan | Hak Amil (Buka Puasa Bersama)",
+      "fiscal_year": 2027,
+      "budget_amount": 4800000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.03.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-056",
+      "name": "Administrasi Umum dan Rumah Tangga | Makan & Minum - Rapat/Kegiatan | Hak Amil (Konsumsi Rapat)",
+      "fiscal_year": 2027,
+      "budget_amount": 7200000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.03.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-057",
+      "name": "Administrasi Umum dan Rumah Tangga | Makan & Minum - Tamu | Hak Amil (Makan/Minum Tamu)",
+      "fiscal_year": 2027,
+      "budget_amount": 28800000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.03.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-058",
+      "name": "Teknologi Informasi | Lisensi Perangkat Lunak | Hak Amil (Domain, Workspace, Canva, Apk)",
+      "fiscal_year": 2027,
+      "budget_amount": 10879855,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.03",
+      "raw_kkeu": "5.3.04.04.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-059",
+      "name": "Beban Pengadaan | Aset Tetap | APBD Kabupaten/Kota (HP Conten Creator)",
+      "fiscal_year": 2027,
+      "budget_amount": 10000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.6.05.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-060",
+      "name": "Beban Pengadaan | Aset Tetap - Peralatan | Hak Amil (Camera dan Kebutuhan Markom)",
+      "fiscal_year": 2027,
+      "budget_amount": 10000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.05.01.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-061",
+      "name": "Beban Pengadaan | Aset Tetap - Peralatan | Hak Amil (Motor Vario 150)",
+      "fiscal_year": 2027,
+      "budget_amount": 28000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.05.01.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-062",
+      "name": "Monitoring, Evaluasi, dan Pelaporan | Jasa Pihak Ketiga | Auditor, Konsultan, & Manajemen Proyek | Hak Amil (Audit ISO)",
+      "fiscal_year": 2027,
+      "budget_amount": 35000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.02.05",
+      "raw_kkeu": "5.3.07.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-063",
+      "name": "Monitoring, Evaluasi, dan Pelaporan | Jasa Pihak Ketiga | Auditor, Konsultan, & Manajemen Proyek | Hak Amil (Audit KAP)",
+      "fiscal_year": 2027,
+      "budget_amount": 27500000,
+      "division": "keuangan",
+      "raw_kode": "4.1.02.05",
+      "raw_kkeu": "5.3.07.01.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-064",
+      "name": "Sosialisasi dan Edukasi ZIS-DSKL | APBD Kabupaten/Kota (Kupon Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 20000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.01",
+      "raw_kkeu": "5.6.02.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-065",
+      "name": "Sosialisasi dan Edukasi ZIS-DSKL | APBD Kabupaten/Kota (Brosur Zakat)",
+      "fiscal_year": 2027,
+      "budget_amount": 7000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.01",
+      "raw_kkeu": "5.6.02.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-066",
+      "name": "Sosialisasi dan Edukasi ZIS-DSKL | APBD Kabupaten/Kota (Brosur Kurban)",
+      "fiscal_year": 2027,
+      "budget_amount": 1500000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.01",
+      "raw_kkeu": "5.6.02.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-067",
+      "name": "Sosialisasi dan Edukasi ZIS-DSKL | APBD Kabupaten/Kota (Brosur Sedekah)",
+      "fiscal_year": 2027,
+      "budget_amount": 1500000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.01",
+      "raw_kkeu": "5.6.02.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-068",
+      "name": "Sosialisasi dan Edukasi ZIS-DSKL | APBD Kabupaten/Kota (Cetak Spanduk)",
+      "fiscal_year": 2027,
+      "budget_amount": 6300000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.01",
+      "raw_kkeu": "5.6.02.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-069",
+      "name": "Beban Pengadaan | Aset Tetap - Kendaraan | Hak Amil (Mobil Pickup)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.06",
+      "raw_kkeu": "5.3.05.01.04",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-070",
+      "name": "Operasional UPZ | Hak Amil (Hak Amil UPZ Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 235203855,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.04",
+      "raw_kkeu": "5.3.08.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-071",
+      "name": "Operasional UPZ | Hak Amil (Hak Amil UPZ 40%)",
+      "fiscal_year": 2027,
+      "budget_amount": 249796145,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.04",
+      "raw_kkeu": "5.3.08.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-072",
+      "name": "Operasional Penyaluran | Jasa Pihak Ketiga | Relawan | Hak Amil (Hak Amil Kelurahan Zakat FItrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 344264963,
+      "division": "keuangan",
+      "raw_kode": "4.1.02.03",
+      "raw_kkeu": "5.3.07.01.06",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-073",
+      "name": "Administrasi Umum dan Rumah Tangga | Makan & Minum - Tamu | Hak Amil (Makan/Minum Audit KAP & ISO)",
+      "fiscal_year": 2027,
+      "budget_amount": 1840000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.03.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-074",
+      "name": "Operasional Pengumpulan | Perjalanan Dinas - Dalam Kota | Hak Amil (Perjalanan Dinas)",
+      "fiscal_year": 2027,
+      "budget_amount": 6000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.03",
+      "raw_kkeu": "5.3.03.01.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-075",
+      "name": "Operasional Pengumpulan | Komunikasi Publik - Publikasi/Media | Hak Amil (Media Cetak & Online)",
+      "fiscal_year": 2027,
+      "budget_amount": 7200000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.03",
+      "raw_kkeu": "5.3.02.03.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-076",
+      "name": "Operasional Pengumpulan | Marketing Komunikasi - Produksi Marketing Tools | Hak Amil (Booth)",
+      "fiscal_year": 2027,
+      "budget_amount": 8000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.03",
+      "raw_kkeu": "5.3.02.04.01",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-077",
+      "name": "Operasional Pengumpulan | Marketing Komunikasi - Sewa Iklan | Hak Amil (Ads IG)",
+      "fiscal_year": 2027,
+      "budget_amount": 13000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.03",
+      "raw_kkeu": "5.3.02.04.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-078",
+      "name": "Operasional Pengumpulan | Marketing Komunikasi - Sewa Iklan | Hak Amil (Ads TikTok)",
+      "fiscal_year": 2027,
+      "budget_amount": 13000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.03",
+      "raw_kkeu": "5.3.02.04.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-079",
+      "name": "Sosialisasi dan Edukasi ZIS-DSKL | Sewa Peralatan | Hak Amil (Billboard)",
+      "fiscal_year": 2027,
+      "budget_amount": 32970000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.01",
+      "raw_kkeu": "5.3.04.05.02",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-080",
+      "name": "Operasional Pengumpulan | Marketing Komunikasi - Sewa Pameran dan Panggung | Hak Amil (Sewa Konter Bergerak)",
+      "fiscal_year": 2027,
+      "budget_amount": 20000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.03",
+      "raw_kkeu": "5.3.02.04.05",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-081",
+      "name": "Operasional Pengumpulan | Marketing Komunikasi - Sewa Pameran dan Panggung | Hak Amil (Set Up Gerai)",
+      "fiscal_year": 2027,
+      "budget_amount": 9000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.03",
+      "raw_kkeu": "5.3.02.04.05",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-082",
+      "name": "Operasional Pengumpulan | Jasa Pihak Ketiga | Relawan | Hak Amil (Relawan Ramadhan)",
+      "fiscal_year": 2027,
+      "budget_amount": 75600000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.03",
+      "raw_kkeu": "5.3.07.01.06",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-083",
+      "name": "Operasional Pengumpulan | Jasa Pihak Ketiga | Relawan | Hak Amil (Relawan Event)",
+      "fiscal_year": 2027,
+      "budget_amount": 15000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.01.03",
+      "raw_kkeu": "5.3.07.01.06",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-084",
+      "name": "Administrasi Umum dan Rumah Tangga | Makan & Minum - Tamu | Hak Amil (Makan/Minum Tamu PHP)",
+      "fiscal_year": 2027,
+      "budget_amount": 12000000,
+      "division": "keuangan",
+      "raw_kode": "4.1.03.05",
+      "raw_kkeu": "5.3.04.03.03",
+      "kelompok": "Fungsi Operasional",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-085",
+      "name": "Rapat Koordinasi Daerah | Cetak & Penggandaan | Hak Amil (Backdrop Rakor Kurban Berkah BAZNAS KT)",
+      "fiscal_year": 2027,
+      "budget_amount": 400000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.03",
+      "raw_kkeu": "5.3.04.02.05",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-086",
+      "name": "Rapat Koordinasi Daerah | Cetak & Penggandaan | Hak Amil (Cetak Spanduk Rapat Koordinasi Program Kurban Berkah)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.03",
+      "raw_kkeu": "5.3.04.02.05",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-087",
+      "name": "Rapat Koordinasi Nasional | Makan & Minum - Rapat/Kegiatan | Hak Amil (Pembelian Snack)",
+      "fiscal_year": 2027,
+      "budget_amount": 2600000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.03",
+      "raw_kkeu": "5.3.04.03.02",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-088",
+      "name": "Rapat Koordinasi Nasional | Makan & Minum - Rapat/Kegiatan | Hak Amil (Snack Tamu)",
+      "fiscal_year": 2027,
+      "budget_amount": 400000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.03",
+      "raw_kkeu": "5.3.04.03.02",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-089",
+      "name": "Rapat Koordinasi Nasional | Makan & Minum - Rapat/Kegiatan | Hak Amil (Snack Rapat Penetapan Besaran Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 400000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.03",
+      "raw_kkeu": "5.3.04.03.02",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-090",
+      "name": "Rapat Koordinasi Daerah | Makan & Minum - Rapat/Kegiatan | Hak Amil (Makan Rapat Penetapan Besaran Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 600000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.03",
+      "raw_kkeu": "5.3.04.03.02",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-091",
+      "name": "Rapat Koordinasi Nasional | Cetak & Penggandaan | Hak Amil (Spanduk Rapat Besaran Zakat Fitrah)",
+      "fiscal_year": 2027,
+      "budget_amount": 100000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.03",
+      "raw_kkeu": "5.3.04.02.05",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-092",
+      "name": "Rapat Koordinasi Daerah | Jasa Pihak Ketiga - Pengisi Acara & Informan | Hak Amil (Honor Transport Peserta Rapat)",
+      "fiscal_year": 2027,
+      "budget_amount": 3000000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.03",
+      "raw_kkeu": "5.3.07.01.01",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-093",
+      "name": "Bimtek Perencanaan | Belanja Administrasi Umum | APBD Kabupaten/Kota (Sosialisasi UPZ Masjid dalam Optimalisasi ZIS)",
+      "fiscal_year": 2027,
+      "budget_amount": 22500000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.02",
+      "raw_kkeu": "5.6.04.01.01",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-094",
+      "name": "Bimtek Perencanaan | Makan & Minum - Rapat/Kegiatan | Hak Amil (Bimtek UPZ OPD/Instansi dalam Optimalisasi ZIS (RKAT))",
+      "fiscal_year": 2027,
+      "budget_amount": 25000000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.02",
+      "raw_kkeu": "5.3.04.03.02",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-095",
+      "name": "Rapat Koordinasi Daerah | Makan & Minum - Rapat/Kegiatan | Hak Amil (Rakorda dan BAZNAS Kota Tangerang Award)",
+      "fiscal_year": 2027,
+      "budget_amount": 70000000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.03",
+      "raw_kkeu": "5.3.04.03.02",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-096",
+      "name": "Koordinasi Stakeholders | Perjalanan Dinas - Luar Kota | Hak Amil (Koordinasi Tahunan SAI)",
+      "fiscal_year": 2027,
+      "budget_amount": 3000000,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.05",
+      "raw_kkeu": "5.3.03.01.02",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    },
+    {
+      "code": "O-097",
+      "name": "Bimtek Perencanaan | Sewa Tempat dan Ruang (Tanah, Bangunan, Gedung/Kantor) | Hak Amil (Bimtek RKAT)",
+      "fiscal_year": 2027,
+      "budget_amount": 32529797,
+      "division": "keuangan",
+      "raw_kode": "3.1.01.02",
+      "raw_kkeu": "5.3.04.05.01",
+      "kelompok": "Fungsi Koordinasi",
+      "segmen": "LK3"
+    }
+  ],
+  "coa": [
+    {
+      "code": "41010101",
+      "name": "Penerimaan | Zakat | Entitas | Maal | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "41021001",
+      "name": "Penerimaan Zakat Maal Pendapatan dan Jasa Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "41020201",
+      "name": "Penerimaan | Zakat | Individual | Maal | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "41020101",
+      "name": "Penerimaan | Zakat | Individual | Fitrah | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42020101",
+      "name": "Penerimaan | Infak dan Sedekah | Tidak Terikat | Tidak Terikat | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010102",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Program | Natura",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010109",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Program | Kas Program Solidaritas Dunia Islam",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010101",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Program | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010108",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Program | Kas Program Kemanusiaan dan Bencana",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010104",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Program | Kas Program Dakwah",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010105",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Program | Kas Program Kesehatan",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010106",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Program | Kas Program Pendidikan",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010107",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Program | Kas Program Ekonomi",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010301",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Operasional Amil | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010501",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Kurban | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42019901",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | DSK Lainnya | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010601",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Fidyah | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010401",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Hibah Perusahaan/TJSL/CSR | Kas",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "42010402",
+      "name": "Penerimaan | Infak dan Sedekah | Terikat | Hibah Perusahaan/TJSL/CSR | Natura",
+      "category": "Penerimaan ZIS",
+      "division": "PKP",
+      "normal_balance": "credit"
+    },
+    {
+      "code": "51020201",
+      "name": "Penyaluran | Zakat | Fakir | Zakat Maal | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51020204",
+      "name": "Penyaluran | Zakat | Fakir | Zakat Maal | Kas UPZ/Mitra",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51050201",
+      "name": "Penyaluran | Zakat | Gharimin | Zakat Maal | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51080201",
+      "name": "Penyaluran | Zakat | Ibnu Sabil | Zakat Maal | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51080204",
+      "name": "Penyaluran | Zakat | Ibnu Sabil | Zakat Maal | Kas UPZ/Mitra",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51030104",
+      "name": "Penyaluran | Zakat | Miskin | Zakat Fitrah | Kas UPZ/Mitra",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030601",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Fidyah | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52039901",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | DSK Lainnya | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52040101",
+      "name": "Penyaluran | Infak dan Sedekah | Tidak Terikat | Tidak Terikat | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51020101",
+      "name": "Penyaluran | Zakat | Fakir | Zakat Fitrah | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51030101",
+      "name": "Penyaluran | Zakat | Miskin | Zakat Fitrah | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51020104",
+      "name": "Penyaluran | Zakat | Fakir | Zakat Fitrah | Kas UPZ/Mitra",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51030201",
+      "name": "Penyaluran | Zakat | Miskin | Zakat Maal | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030109",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Terikat | Kas Program Solidaritas Dunia Islam",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030501",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Kurban | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030504",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Kurban | Kas UPZ/Mitra",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51060201",
+      "name": "Penyaluran | Zakat | Muallaf | Zakat Maal | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030101",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Terikat | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030102",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Terikat | Natura",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030108",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Terikat | Kas Program Kemanusiaan dan Bencana",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030401",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Dana Hibah Perusahaan/TJSL/CSR | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030402",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Dana Hibah Perusahaan/TJSL/CSR | Natura",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030604",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Fidyah | Kas UPZ/Mitra",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51030204",
+      "name": "Penyaluran | Zakat | Miskin | Zakat Maal | Kas UPZ/Mitra",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030105",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Terikat | Kas Program Kesehatan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52040104",
+      "name": "Penyaluran | Infak dan Sedekah | Tidak Terikat | Tidak Terikat | Kas UPZ/Mitra",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030106",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Terikat | Kas Program Pendidikan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51070204",
+      "name": "Penyaluran | Zakat | Sabilillah | Zakat Maal | Kas UPZ/Mitra",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51070201",
+      "name": "Penyaluran | Zakat | Sabilillah | Zakat Maal | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030104",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Terikat | Kas Program Dakwah",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "51040201",
+      "name": "Penyaluran | Zakat | Riqab | Zakat Maal | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "52030107",
+      "name": "Penyaluran | Infak dan Sedekah | Terikat | Terikat | Kas Program Ekonomi",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "56010101",
+      "name": "Penggunaan | APBD Kab/Kota | Belanja Pegawai | Hibah Operasional | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010101",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Gaji | Amil Tetap",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010102",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Gaji | Amil Kontrak",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010208",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Tunjangan | BPJS Ketenagakerjaan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010202",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Tunjangan | Jabatan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010201",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Tunjangan | Kompetensi",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010203",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Tunjangan | Keluarga",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010303",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Insentif | Kinerja",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010206",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Tunjangan | Makan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010209",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Tunjangan | BPJS Kesehatan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010304",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Insentif | Lembur",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010204",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Tunjangan | Fungsional",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53010207",
+      "name": "Penyaluran | Amil | Belanja Pegawai | Tunjangan | Hari Raya",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53070104",
+      "name": "Penyaluran | Amil | Belanja Jasa Pihak Ketiga | Jasa Pihak Ketiga | Outsourcing/Alih Daya",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020203",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Bantuan Amil | Kematian",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020202",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Bantuan Amil | Persalinan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020201",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Bantuan Amil | Pernikahan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020204",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Bantuan Amil | Kesehatan dan Asuransi",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020102",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Pengelolaan Amil | Pelatihan dan Sertifikasi",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020104",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Pengelolaan Amil | Kegiatan Ekstrakurikuler",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020301",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Komunikasi Publik | Publikasi/Media",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53030102",
+      "name": "Penyaluran | Amil | Perjalanan Dinas | Perjalanan Dinas | Luar Kota",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53030101",
+      "name": "Penyaluran | Amil | Perjalanan Dinas | Perjalanan Dinas | Dalam Kota",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "56040101",
+      "name": "Penggunaan | APBD Kab/Kota | Belanja Administrasi Umum | Hibah Operasional | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040203",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Barang Habis Pakai | Rumah Tangga",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040101",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Kantor | Listrik",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040401",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Teknologi Informasi | Data Internet",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040103",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Kantor | Pulsa Telepon",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040703",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Pajak & Asuransi | Pajak Kendaraan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040601",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Pemeliharaan | Tempat dan Ruang (Tanah, Bangunan, dan Gedung)",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040603",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Pemeliharaan | Kendaraan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040602",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Pemeliharaan | Peralatan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040106",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Kantor | Seragam",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040302",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Makan & Minum | Rapat/Kegiatan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040303",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Makan & Minum | Tamu",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040403",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Teknologi Informasi | Lisensi Perangkat Lunak",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53050103",
+      "name": "Penyaluran | Amil | Beban Pengadaan | Aset Tetap | Peralatan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53070102",
+      "name": "Penyaluran | Amil | Belanja Jasa Pihak Ketiga | Jasa Pihak Ketiga | Auditor, Konsultan, & Manajemen Proyek",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "56020101",
+      "name": "Penggunaan | APBD Kab/Kota | Belanja Kegiatan | Hibah Operasional | Kas",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53080101",
+      "name": "Penyaluran | Amil | Operasional UPZ | Hak Amil UPZ | Hak Amil UPZ",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020401",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Marketing Komunikasi | Produksi Marketing Tools",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020403",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Marketing Komunikasi | Sewa Iklan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53020405",
+      "name": "Penyaluran | Amil | Belanja Kegiatan | Marketing Komunikasi | Sewa Pameran & Panggung",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53070106",
+      "name": "Penyaluran | Amil | Belanja Jasa Pihak Ketiga | Jasa Pihak Ketiga | Relawan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040205",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Barang Habis Pakai | Cetak & Penggandaan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53070101",
+      "name": "Penyaluran | Amil | Belanja Jasa Pihak Ketiga | Jasa Pihak Ketiga | Pengisi Acara & Informan",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    },
+    {
+      "code": "53040501",
+      "name": "Penyaluran | Amil | Belanja Administrasi Umum | Sewa | Tempat dan Ruang (Tanah, Bangunan, dan Gedung)",
+      "category": "Penyaluran Asnaf",
+      "division": "PKP",
+      "normal_balance": "debit"
+    }
+  ],
+  "mappings": [
+    {
+      "rkat_code": "P-001",
+      "coa_code": "41010101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-002",
+      "coa_code": "41021001",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 punya akun spesifik Zakat Maal Pendapatan dan Jasa Kas (41021001)."
+    },
+    {
+      "rkat_code": "P-003",
+      "coa_code": "41020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-004",
+      "coa_code": "41020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-005",
+      "coa_code": "41020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-006",
+      "coa_code": "41020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-007",
+      "coa_code": "41020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-008",
+      "coa_code": "41020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-009",
+      "coa_code": "41020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-010",
+      "coa_code": "41020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-011",
+      "coa_code": "41020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-012",
+      "coa_code": "42020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-013",
+      "coa_code": "42020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-014",
+      "coa_code": "42020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-015",
+      "coa_code": "42010102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-016",
+      "coa_code": "42010109",
+      "allocation_percentage": 100,
+      "notes": "DISETUJUI: Disetujui: pakai akun terdekat. Program Palestina → COA Kas Program Solidaritas Dunia Islam 42010109 (tidak ada akun Palestina khusus)."
+    },
+    {
+      "rkat_code": "P-017",
+      "coa_code": "42010101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-018",
+      "coa_code": "42010101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-019",
+      "coa_code": "42010108",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .10 dipetakan ke akun Kemanusiaan & Bencana 42010108."
+    },
+    {
+      "rkat_code": "P-020",
+      "coa_code": "42010104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .06 dipetakan ke akun COA 42010104."
+    },
+    {
+      "rkat_code": "P-021",
+      "coa_code": "42010105",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .07 dipetakan ke akun COA 42010105."
+    },
+    {
+      "rkat_code": "P-022",
+      "coa_code": "42010106",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .08 dipetakan ke akun COA 42010106."
+    },
+    {
+      "rkat_code": "P-023",
+      "coa_code": "42010107",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .09 dipetakan ke akun COA 42010107."
+    },
+    {
+      "rkat_code": "P-024",
+      "coa_code": "42010301",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-025",
+      "coa_code": "42010501",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-026",
+      "coa_code": "42010501",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-027",
+      "coa_code": "42019901",
+      "allocation_percentage": 100,
+      "notes": "DISETUJUI: Disetujui: pakai akun terdekat. Dam tidak punya COA khusus; dipakai DSK Lainnya Kas 42019901 + ID RKAT. Buat COA Dam bila diwajibkan."
+    },
+    {
+      "rkat_code": "P-028",
+      "coa_code": "42010601",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "P-029",
+      "coa_code": "42010601",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-030",
+      "coa_code": "42019901",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-031",
+      "coa_code": "42010401",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "P-032",
+      "coa_code": "42010402",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-001",
+      "coa_code": "51020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-002",
+      "coa_code": "51020204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-003",
+      "coa_code": "51050201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-004",
+      "coa_code": "51080201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-005",
+      "coa_code": "51080204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-006",
+      "coa_code": "51030104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-007",
+      "coa_code": "52030601",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-008",
+      "coa_code": "52039901",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-009",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-010",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-011",
+      "coa_code": "51020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-012",
+      "coa_code": "51030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-013",
+      "coa_code": "51020104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-014",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-015",
+      "coa_code": "52030109",
+      "allocation_percentage": 100,
+      "notes": "DISETUJUI: Disetujui: pakai akun terdekat. Program Palestina → COA Kas Program Solidaritas Dunia Islam 52030109 (tidak ada akun Palestina khusus)."
+    },
+    {
+      "rkat_code": "S-016",
+      "coa_code": "52030501",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-017",
+      "coa_code": "52030504",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-018",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-019",
+      "coa_code": "51060201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-020",
+      "coa_code": "51020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-021",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-022",
+      "coa_code": "52030102",
+      "allocation_percentage": 100,
+      "notes": "TANPA ANGGARAN: Pos ada di RKAT tetapi tanpa nilai anggaran 2027."
+    },
+    {
+      "rkat_code": "S-023",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-024",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-025",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-026",
+      "coa_code": "52030108",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .10 dipetakan ke akun Kemanusiaan & Bencana 52030108."
+    },
+    {
+      "rkat_code": "S-027",
+      "coa_code": "52030108",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .10 dipetakan ke akun Kemanusiaan & Bencana 52030108."
+    },
+    {
+      "rkat_code": "S-028",
+      "coa_code": "51050201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-029",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-030",
+      "coa_code": "52030401",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-031",
+      "coa_code": "52030402",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-032",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-033",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-034",
+      "coa_code": "52030402",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-035",
+      "coa_code": "51020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-036",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-037",
+      "coa_code": "52039901",
+      "allocation_percentage": 100,
+      "notes": "DISETUJUI: Disetujui: pakai akun terdekat. Dam tidak punya COA khusus; dipakai DSK Lainnya Kas 52039901 + ID RKAT. Buat COA Dam bila diwajibkan."
+    },
+    {
+      "rkat_code": "S-038",
+      "coa_code": "52030604",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-039",
+      "coa_code": "51020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-040",
+      "coa_code": "51020204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-041",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-042",
+      "coa_code": "51030204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-043",
+      "coa_code": "51050201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-044",
+      "coa_code": "51020204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-045",
+      "coa_code": "51020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-046",
+      "coa_code": "51030204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-048",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "TANPA ANGGARAN: Pos ada di RKAT tetapi tanpa nilai anggaran 2027."
+    },
+    {
+      "rkat_code": "S-049",
+      "coa_code": "52030105",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .07 dipetakan ke akun COA 52030105."
+    },
+    {
+      "rkat_code": "S-050",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-051",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-052",
+      "coa_code": "52040104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-053",
+      "coa_code": "52030106",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .08 dipetakan ke akun COA 52030106."
+    },
+    {
+      "rkat_code": "S-054",
+      "coa_code": "51020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-055",
+      "coa_code": "51030204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-056",
+      "coa_code": "52030106",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .08 dipetakan ke akun COA 52030106."
+    },
+    {
+      "rkat_code": "S-057",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "PERLU PERSETUJUAN: RKAT .04 = Kas UPZ/Mitra; COA 2026 tidak punya akun UPZ untuk infak terikat, dipakai 52030101 + ID RKAT. COA 2026 tidak punya akun UPZ untuk pos ini; dipakai akun umum + ID RKAT."
+    },
+    {
+      "rkat_code": "S-058",
+      "coa_code": "51050201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-059",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-060",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-061",
+      "coa_code": "51070204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-062",
+      "coa_code": "51070201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-063",
+      "coa_code": "51070201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-064",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-065",
+      "coa_code": "51070204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-066",
+      "coa_code": "51060201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-067",
+      "coa_code": "51060201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-068",
+      "coa_code": "51070204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-069",
+      "coa_code": "52030104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .06 dipetakan ke akun COA 52030104."
+    },
+    {
+      "rkat_code": "S-070",
+      "coa_code": "51040201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-071",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "TANPA ANGGARAN: Pos ada di RKAT tetapi tanpa nilai anggaran 2027."
+    },
+    {
+      "rkat_code": "S-072",
+      "coa_code": "51070204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-073",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-074",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-075",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-076",
+      "coa_code": "52040104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-077",
+      "coa_code": "52040104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-078",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-079",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-080",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-081",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-082",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-083",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-084",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-085",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-086",
+      "coa_code": "52030107",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .09 dipetakan ke akun COA 52030107."
+    },
+    {
+      "rkat_code": "S-087",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-088",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-089",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-090",
+      "coa_code": "52030107",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .09 dipetakan ke akun COA 52030107."
+    },
+    {
+      "rkat_code": "S-091",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-092",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-093",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-094",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-095",
+      "coa_code": "51030204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-096",
+      "coa_code": "51030204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-097",
+      "coa_code": "52040104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-098",
+      "coa_code": "52030107",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .09 dipetakan ke akun COA 52030107."
+    },
+    {
+      "rkat_code": "S-099",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-100",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-101",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-102",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-103",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-104",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-105",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-106",
+      "coa_code": "52030102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-107",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-108",
+      "coa_code": "51020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-109",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-110",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-111",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-112",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-113",
+      "coa_code": "52030105",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .07 dipetakan ke akun COA 52030105."
+    },
+    {
+      "rkat_code": "S-114",
+      "coa_code": "52030105",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .07 dipetakan ke akun COA 52030105."
+    },
+    {
+      "rkat_code": "S-115",
+      "coa_code": "52040104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-116",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-117",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-118",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-119",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-120",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-121",
+      "coa_code": "52030401",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-122",
+      "coa_code": "52030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-123",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-124",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-125",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-126",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-127",
+      "coa_code": "52030106",
+      "allocation_percentage": 100,
+      "notes": "SESUAI: Kode program RKAT .08 dipetakan ke akun COA 52030106."
+    },
+    {
+      "rkat_code": "S-128",
+      "coa_code": "52040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-129",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-130",
+      "coa_code": "52030402",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-131",
+      "coa_code": "51070201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-132",
+      "coa_code": "52040104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-133",
+      "coa_code": "51030201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "S-134",
+      "coa_code": "52030401",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-001",
+      "coa_code": "56010101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-002",
+      "coa_code": "56010101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-003",
+      "coa_code": "56010101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-004",
+      "coa_code": "53010101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-005",
+      "coa_code": "53010102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-006",
+      "coa_code": "53010208",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-007",
+      "coa_code": "53010202",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-008",
+      "coa_code": "53010201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-009",
+      "coa_code": "53010203",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-010",
+      "coa_code": "53010303",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-011",
+      "coa_code": "53010206",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-012",
+      "coa_code": "53010209",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-013",
+      "coa_code": "53010304",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-014",
+      "coa_code": "53010204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-015",
+      "coa_code": "53010207",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-016",
+      "coa_code": "53010303",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-017",
+      "coa_code": "53070104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-018",
+      "coa_code": "53020203",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-019",
+      "coa_code": "53020202",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-020",
+      "coa_code": "53020201",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-021",
+      "coa_code": "53020204",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-022",
+      "coa_code": "53020102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-023",
+      "coa_code": "53020102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-024",
+      "coa_code": "53020102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-025",
+      "coa_code": "53020102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-026",
+      "coa_code": "53020104",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-028",
+      "coa_code": "53020301",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-029",
+      "coa_code": "53020102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-030",
+      "coa_code": "53030102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-031",
+      "coa_code": "53030102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-032",
+      "coa_code": "53030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-033",
+      "coa_code": "53030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-034",
+      "coa_code": "53030102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-037",
+      "coa_code": "56040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-038",
+      "coa_code": "53040203",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-040",
+      "coa_code": "53040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-041",
+      "coa_code": "53040401",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-042",
+      "coa_code": "53040103",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-043",
+      "coa_code": "53040703",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-044",
+      "coa_code": "53040703",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-045",
+      "coa_code": "53040703",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-046",
+      "coa_code": "53040601",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-047",
+      "coa_code": "53040603",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-048",
+      "coa_code": "53040603",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-049",
+      "coa_code": "53040602",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-050",
+      "coa_code": "53040602",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-051",
+      "coa_code": "53040602",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-052",
+      "coa_code": "53040602",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-053",
+      "coa_code": "53040106",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-055",
+      "coa_code": "53040302",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-056",
+      "coa_code": "53040302",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-057",
+      "coa_code": "53040303",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-058",
+      "coa_code": "53040403",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-060",
+      "coa_code": "53050103",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-062",
+      "coa_code": "53070102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-063",
+      "coa_code": "53070102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-064",
+      "coa_code": "56020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-065",
+      "coa_code": "56020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-066",
+      "coa_code": "56020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-067",
+      "coa_code": "56020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-068",
+      "coa_code": "56020101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-070",
+      "coa_code": "53080101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-071",
+      "coa_code": "53080101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-073",
+      "coa_code": "53040303",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-074",
+      "coa_code": "53030101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-075",
+      "coa_code": "53020301",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-076",
+      "coa_code": "53020401",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-077",
+      "coa_code": "53020403",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-078",
+      "coa_code": "53020403",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-080",
+      "coa_code": "53020405",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-081",
+      "coa_code": "53020405",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-082",
+      "coa_code": "53070106",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-083",
+      "coa_code": "53070106",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-084",
+      "coa_code": "53040303",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-085",
+      "coa_code": "53040205",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-086",
+      "coa_code": "53040205",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-087",
+      "coa_code": "53040302",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-088",
+      "coa_code": "53040302",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-089",
+      "coa_code": "53040302",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-090",
+      "coa_code": "53040302",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-091",
+      "coa_code": "53040205",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-092",
+      "coa_code": "53070101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-093",
+      "coa_code": "56040101",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-094",
+      "coa_code": "53040302",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-095",
+      "coa_code": "53040302",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-096",
+      "coa_code": "53030102",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    },
+    {
+      "rkat_code": "O-097",
+      "coa_code": "53040501",
+      "allocation_percentage": 100,
+      "notes": "SESUAI"
+    }
+  ]
+}

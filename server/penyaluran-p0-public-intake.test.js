@@ -28,15 +28,10 @@ async function database() {
       }
       const result = await originalQuery(text, params);
       if (command === 'ROLLBACK' && snapshot) {
-        for (const table of [...tableNames].reverse()) {
-          const ids = snapshot[table].map((row) => row.id);
-          if (ids.length) await pool.query(`DELETE FROM ${table} WHERE id NOT IN (${ids.map((_, i) => `$${i + 1}`).join(',')})`, ids);
-          else await pool.query(`DELETE FROM ${table}`);
-          for (const row of snapshot[table]) {
-            const columns = Object.keys(row);
-            const present = await pool.query(`SELECT id FROM ${table} WHERE id=$1`, [row.id]);
-            if (!present.rows.length) await pool.query(`INSERT INTO ${table} (${columns.join(',')}) VALUES (${columns.map((_, i) => `$${i + 1}`).join(',')})`, columns.map((column) => row[column]));
-          }
+        for (const table of [...tableNames].reverse()) await pool.query(`DELETE FROM ${table}`);
+        for (const table of tableNames) for (const row of snapshot[table]) {
+          const columns = Object.keys(row);
+          await pool.query(`INSERT INTO ${table} (${columns.join(',')}) VALUES (${columns.map((_, i) => `$${i + 1}`).join(',')})`, columns.map((column) => row[column]));
         }
         snapshot = null;
       }
@@ -109,7 +104,7 @@ test('public form remains active after cutover and creates a trackable P0 case w
   app.locals.publicP0UploadDir = uploadDir;
   app.locals.dataAccessRepository.createPublicApplication = async () => { legacyCalls += 1; throw new Error('legacy writer must not run'); };
   app.locals.dataAccessRepository.trackApplication = async (query) => {
-    const mustahik = await db.get('SELECT * FROM mustahik WHERE LOWER(file_no)=LOWER($1)', [query]);
+    const mustahik = await db.get('SELECT * FROM mustahik WHERE LOWER(file_no)=LOWER($1) OR LOWER(COALESCE(registration_code,\'\'))=LOWER($1)', [query]);
     return mustahik ? { mustahik, status: mustahik.status, timeline: [] } : null;
   };
   const server = app.listen(0, '127.0.0.1');
@@ -139,6 +134,7 @@ test('public form remains active after cutover and creates a trackable P0 case w
   assert.equal(response.status, 201);
   const first = await response.json();
   assert.equal(first.data.workflow_mode, 'p0'); assert.equal(first.data.status, 'Diajukan');
+  assert.match(first.data.registration_code, /^BAZ\.KT-2-PK-\d{6}-\d{4}$/);
   assert.match(first.data.file_no, /^MST-\d{6}-\d{4}$/); assert.notEqual(first.data.file_no, 'CLIENT-FILE-NUMBER');
   const replay = await submit(); assert.equal(replay.status, 200);
   assert.equal((await replay.json()).data.file_no, first.data.file_no);
@@ -154,6 +150,43 @@ test('public form remains active after cutover and creates a trackable P0 case w
   assert.equal(persisted.distribution_purpose, persisted.notes);
   const tracked = await fetch(base + '/api/public/lacak/' + encodeURIComponent(first.data.file_no));
   assert.equal(tracked.status, 200); assert.equal((await tracked.json()).data.mustahik.file_no, first.data.file_no);
+  const regTracked = await fetch(base + '/api/public/lacak/' + encodeURIComponent(first.data.registration_code));
+  assert.equal(regTracked.status, 200);
+  const completion = await fetch(base + '/api/public/permohonan/status-kelengkapan/' + encodeURIComponent(first.data.registration_code));
+  assert.equal(completion.status, 200);
+  assert.equal((await completion.json()).data.complete, false);
+  const update = await fetch(base + '/api/public/permohonan/update/' + encodeURIComponent(first.data.registration_code), {
+    method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ income_notes: 'Revisi melalui endpoint susulan' }),
+  });
+  assert.equal(update.status, 200);
+  assert.equal((await db.get('SELECT income_notes FROM mustahik WHERE id=$1', [first.data.id])).income_notes, 'Revisi melalui endpoint susulan');
+  const forgedUpdate = await fetch(base + '/api/public/permohonan/update/' + encodeURIComponent(first.data.registration_code), {
+    method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ status: 'Disetujui' }),
+  });
+  assert.equal(forgedUpdate.status, 422);
+
+  const originalConnect = db.pool.connect.bind(db.pool);
+  db.pool.connect = async () => {
+    const client = await originalConnect();
+    const query = client.query.bind(client);
+    let documentInserts = 0;
+    client.query = async (sql, params) => {
+      if (/INSERT INTO documents/i.test(String(sql)) && ++documentInserts === 2) throw new Error('injected second document insert failure');
+      return query(sql, params);
+    };
+    return client;
+  };
+  const rollbackBody = new FormData();
+  rollbackBody.set('applicant_name', 'must roll back');
+  for (const [field, filename] of [['surat_permohonan','one.pdf'],['dokumen_pendukung','two.pdf']]) {
+    rollbackBody.append(field, new Blob(['%PDF-1.4\nrollback proof\n%%EOF\n'], { type: 'application/pdf' }), filename);
+  }
+  const beforeFiles = await fs.readdir(uploadDir);
+  const failedPatch = await fetch(base + '/api/public/permohonan/update/' + encodeURIComponent(first.data.registration_code), { method: 'PATCH', body: rollbackBody });
+  assert.equal(failedPatch.status, 500);
+  assert.equal((await db.get('SELECT applicant_name FROM mustahik WHERE id=$1', [first.data.id])).applicant_name, 'Siti Aminah');
+  assert.equal(Number((await db.get('SELECT COUNT(*) AS count FROM documents WHERE mustahik_id=$1', [first.data.id])).count), 1);
+  assert.deepEqual((await fs.readdir(uploadDir)).sort(), beforeFiles.sort());
 });
 
 async function publicServer(t, p0) {
@@ -201,6 +234,23 @@ function sizedPdf(size, name = 'dokumen.pdf') {
 }
 
 for (const p0 of [false, true]) {
+  test(`public ${p0 ? 'P0' : 'legacy'} registration numbers preserve 999/1000 and reject sequence exhaustion`, async (t) => {
+    const { db, submit } = await publicServer(t, p0);
+    const today = new Date();
+    const day = `${String(today.getFullYear()).slice(-2)}${String(today.getMonth()+1).padStart(2,'0')}${String(today.getDate()).padStart(2,'0')}`;
+    const seed = async (sequence) => db.run('INSERT INTO mustahik (file_no,name,status,registration_code,workflow_version,workflow_mode) VALUES ($1,$2,$3,$4,0,$5)', [`seed-${sequence}`,`Seed ${sequence}`,'Diajukan',`BAZ.KT-2-PK-${day}-${String(sequence).padStart(4,'0')}`,'legacy']);
+    await seed(998);
+    const at999 = await submit({ name: 'Boundary 999' });
+    assert.equal(at999.status, 201);
+    assert.equal((await at999.json()).data.registration_code, `BAZ.KT-2-PK-${day}-0999`);
+    const at1000 = await submit({ name: 'Boundary 1000' });
+    assert.equal(at1000.status, 201);
+    assert.equal((await at1000.json()).data.registration_code, `BAZ.KT-2-PK-${day}-1000`);
+    await seed(9999);
+    const exhausted = await submit({ name: 'Exhausted sequence' });
+    assert.equal(exhausted.status, p0 ? 503 : 500);
+  });
+
   test(`public ${p0 ? 'P0' : 'legacy'} persists institution/contact, proposal, description and NULL asnaf`, async (t) => {
     const { db, submit } = await publicServer(t, p0);
     const response = await submit({ applicant_status: 'Lembaga', name: 'Lembaga Sintetis', beneficiary_name: 'Lembaga Sintetis', pic_name: 'Kontak Sintetis', pic_phone: '081200000000', nik: '3273010101010001', notes: 'Ekonomi sintetis', proposed_amount: 500000, asnaf: 'Amil' });
@@ -214,6 +264,48 @@ for (const p0 of [false, true]) {
     assert.equal(row.notes, 'Ekonomi sintetis'); assert.equal(row.distribution_purpose, row.notes);
     const withoutNik = await submit({ applicant_status: 'Lembaga', name: 'Lembaga tanpa NIK' });
     assert.equal(withoutNik.status, 201);
+  });
+
+  test(`public ${p0 ? 'P0' : 'legacy'} accepts 10 institution attachments and coerces FormData intake values`, async (t) => {
+    const { db, submit } = await publicServer(t, p0);
+    const documentFields = [
+      'ktp','kk','surat_rekomendasi_upz','surat_keterangan_kelurahan','surat_permohonan',
+      'foto_rumah_depan','foto_rumah_dalam','foto_rumah_kamar_mandi','rekening_penerima_file','dokumen_pendukung',
+    ];
+    const files = documentFields.map((fieldname, index) => ({ ...sizedPdf(64, `document-${index}.pdf`), fieldname }));
+    const response = await submit({
+      applicant_status: 'Lembaga', applicant_type: 'Lembaga', name: 'Lembaga FormData',
+      has_previous_application: 'yes', previous_application_year: '', desil_score: '',
+      house_ownership: 'Sendiri', electricity_power: '450 VA', bank_recipient_type: 'yAyAsAn',
+    }, files);
+    assert.equal(response.status, 201, JSON.stringify(await response.clone().json()));
+    const result = await response.json();
+    assert.match(result.data.registration_code, /^BAZ\.KT-2-PK-\d{6}-\d{4}$/);
+    const row = await db.get('SELECT * FROM mustahik WHERE id=$1', [result.data.id]);
+    assert.equal(row.applicant_status, 'Lembaga');
+    assert.equal(row.applicant_type, 'Lembaga');
+    assert.equal(row.has_previous_application, true);
+    assert.equal(row.previous_application_year, null);
+    assert.equal(row.desil_score, null);
+    assert.equal(row.house_ownership, 'Sendiri');
+    assert.equal(row.electricity_power, '450');
+    assert.equal(row.bank_recipient_type, p0 ? 'Yayasan' : 'yAyAsAn');
+    assert.equal(Number((await db.get('SELECT COUNT(*) AS count FROM documents WHERE mustahik_id=$1', [result.data.id])).count), 10);
+  });
+
+  test(`public ${p0 ? 'P0' : 'legacy'} electricity labels normalize to stored values and validation errors include fields`, async (t) => {
+    const { db, submit } = await publicServer(t, p0);
+    for (const [input, expected] of [['450va','450'],['900 VA','900'],['1300 VA','1300'],['>1300 VA','lainnya']]) {
+      const response = await submit({ electricity_power: input });
+      assert.equal(response.status, 201, JSON.stringify(await response.clone().json()));
+      const result = await response.json();
+      assert.equal((await db.get('SELECT electricity_power FROM mustahik WHERE id=$1', [result.data.id])).electricity_power, expected);
+    }
+    const invalid = await submit({ electricity_power: '1400 kVA' });
+    assert.equal(invalid.status, 422);
+    const error = await invalid.json();
+    assert.equal(error.code, 'VALIDATION_FAILED');
+    assert.equal(error.field_errors.electricity_power, 'ENUM');
   });
 
   test(`public ${p0 ? 'P0' : 'legacy'} invalid input writes no records`, async (t) => {

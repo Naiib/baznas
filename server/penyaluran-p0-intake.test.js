@@ -53,7 +53,13 @@ async function database() {
   await db.exec(`
     CREATE TABLE mustahik (
       id SERIAL PRIMARY KEY, file_no TEXT UNIQUE, received_date TEXT, name TEXT NOT NULL,
-      applicant_status TEXT, beneficiary_name TEXT, nik TEXT, phone TEXT, address TEXT,
+      applicant_status TEXT, applicant_type TEXT, applicant_name TEXT, applicant_phone TEXT, has_previous_application BOOLEAN,
+      previous_application_year INTEGER, desil_score INTEGER, beneficiary_name TEXT, beneficiary_nik TEXT, beneficiary_kk TEXT,
+      beneficiary_phone TEXT, sub_program TEXT, income_notes TEXT, economic_condition_description TEXT, debt_or_need_amount NUMERIC,
+      electricity_power TEXT, bank_recipient_type TEXT, bank_account TEXT, registration_code TEXT UNIQUE,
+      phone_verification_status TEXT DEFAULT 'pending', phone_verified_at TIMESTAMPTZ,
+      field_assessment_status TEXT DEFAULT 'pending', field_assessed_at TIMESTAMPTZ, had_kifayah_status TEXT DEFAULT 'pending',
+      nik TEXT, phone TEXT, address TEXT,
       monthly_income NUMERIC DEFAULT 0, monthly_expense NUMERIC DEFAULT 0, remaining_income NUMERIC DEFAULT 0,
       family_dependents INTEGER DEFAULT 0, beneficiary_count INTEGER DEFAULT 1,
       marital_status TEXT, pob TEXT, occupation TEXT, work_place TEXT, education_level TEXT,
@@ -246,9 +252,26 @@ test('concurrent distinct idempotency keys create distinct server file numbers',
   ]);
   assert.equal(new Set(outcomes.map((result) => result.data.id)).size, 2);
   assert.equal(new Set(outcomes.map((result) => result.data.file_no)).size, 2);
+  assert.equal(new Set(outcomes.map((result) => result.data.registration_code)).size, 2);
+  assert.deepEqual(outcomes.map((result) => result.data.registration_code.split('-').at(-1)).sort(), ['0001','0002']);
   assert.equal(Number((await db.get('SELECT COUNT(*) AS count FROM mustahik')).count), 2);
   assert.equal(Number((await db.get('SELECT COUNT(*) AS count FROM applications')).count), 2);
   assert.equal(Number((await db.get('SELECT COUNT(*) AS count FROM activity_logs')).count), 2);
+});
+
+test('registration allocator advances across 999/1000 and rejects an exhausted four digit sequence', async (t) => {
+  const db = await database();
+  t.after(() => db.pool.end());
+  const d = new Date();
+  const day = `${String(d.getFullYear()).slice(-2)}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const seed = async (sequence) => db.run('INSERT INTO mustahik (file_no,name,registration_code,status,workflow_version,workflow_mode) VALUES ($1,$2,$3,$4,0,$5)', [`seed-${sequence}`, `Seed ${sequence}`, `BAZ.KT-2-PK-${day}-${String(sequence).padStart(4,'0')}`, 'Diajukan', 'legacy']);
+  await seed(998);
+  const at999 = await createP0Mustahik(payload(), { db, actor }, meta('boundary-999'));
+  assert.equal(at999.data.registration_code, `BAZ.KT-2-PK-${day}-0999`);
+  const at1000 = await createP0Mustahik(payload(), { db, actor }, meta('boundary-1000'));
+  assert.equal(at1000.data.registration_code, `BAZ.KT-2-PK-${day}-1000`);
+  await seed(9999);
+  await assert.rejects(createP0Mustahik(payload(), { db, actor }, meta('sequence-full')), (error) => error.code === 'REGISTRATION_SEQUENCE_EXHAUSTED');
 });
 
 test('legacy file suffix collision allocates the next free canonical number', async (t) => {

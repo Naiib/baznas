@@ -273,6 +273,7 @@ CREATE TABLE IF NOT EXISTS users (
     role VARCHAR(50) NOT NULL DEFAULT 'penyaluran', -- 'admin', 'penyaluran', 'penerimaan', 'surveyor'
     division VARCHAR(100) DEFAULT 'Divisi Penyaluran',
     level VARCHAR(20) NOT NULL DEFAULT 'staff', -- 'staff' | 'leader' | 'admin'
+    capabilities JSONB NOT NULL DEFAULT '[]'::jsonb,
     avatar VARCHAR(255),
     is_active BOOLEAN DEFAULT TRUE,
     last_login TIMESTAMPTZ,

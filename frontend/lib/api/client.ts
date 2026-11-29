@@ -14,6 +14,7 @@ import type {
   ActivityLogItem,
   PublicApplicationResult,
   PublicTrackingResult,
+  PublicCompletenessResult,
   SuratPermohonanPayload,
   PenyaluranTransaction,
   MasterDataRecord,
@@ -36,6 +37,7 @@ import type {
   ArchiveCasePayload,
   ArchiveCaseResponse,
   RestoreCaseResponse,
+  MustahikChangeHistoryResponse,
 } from './types';
 import { penerimaanApi } from './penerimaan';
 export { penerimaanApi };
@@ -300,6 +302,18 @@ function sanitizePpdDraft(draft?: Partial<PpdDraft>): Record<string, unknown> {
 
 // Typed API services
 export const api = {
+  async getNotifications(): Promise<ApiEnvelope<Array<{
+    id: number;
+    entity_type: string;
+    entity_id: number;
+    event_type: string;
+    is_read?: boolean;
+    payload: string | { title?: string; status?: string; message?: string };
+    created_at: string;
+  }>>> {
+    return apiFetch('/api/notifications');
+  },
+
   // Auth
   async getMe(): Promise<{ success: boolean; user: CurrentUser }> {
     const res = await apiFetch<CurrentUser | { user?: CurrentUser }>('/api/auth/me');
@@ -332,6 +346,36 @@ export const api = {
 
   async getUsers(): Promise<ApiEnvelope<OperationalUser[]>> {
     return apiFetch<OperationalUser[]>('/api/auth/users');
+  },
+
+  async createUser(data: {
+    name: string;
+    email: string;
+    password?: string;
+    role?: string;
+    division?: string;
+    level?: string;
+  }): Promise<ApiEnvelope<OperationalUser>> {
+    return apiFetch<OperationalUser>('/api/auth/users', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
+  async updateUser(
+    id: string | number,
+    data: Partial<OperationalUser> & { password?: string }
+  ): Promise<ApiEnvelope<OperationalUser>> {
+    return apiFetch<OperationalUser>(`/api/auth/users/${encodeURIComponent(String(id))}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  },
+
+  async deleteUser(id: string | number): Promise<ApiEnvelope<{ id: string | number }>> {
+    return apiFetch<{ id: string | number }>(`/api/auth/users/${encodeURIComponent(String(id))}`, {
+      method: 'DELETE',
+    });
   },
 
   async updateUserAccess(id: string | number, data: Pick<OperationalUser, 'level'>): Promise<ApiEnvelope<OperationalUser>> {
@@ -390,6 +434,21 @@ export const api = {
     return apiFetch<Mustahik>(`/api/mustahik/${id}`);
   },
 
+  async getMustahikChanges(id: string | number, limit = 100, offset = 0): Promise<MustahikChangeHistoryResponse> {
+    const params = new URLSearchParams({ limit: String(limit), offset: String(offset) });
+    return apiFetch<MustahikChangeHistoryResponse['data']>(
+      `/api/mustahik/${encodeURIComponent(String(id))}/changes?${params.toString()}`
+    ) as Promise<MustahikChangeHistoryResponse>;
+  },
+
+  async getMustahikApplicationHistory(id: string | number): Promise<ApiEnvelope<any[]>> {
+    return apiFetch<any[]>(`/api/mustahik/${encodeURIComponent(String(id))}/application-history`);
+  },
+
+  async getDesilReference(): Promise<ApiEnvelope<{ min: number; max: number; verification_url: string }>> {
+    return apiFetch<{ min: number; max: number; verification_url: string }>('/api/desil/reference');
+  },
+
   async createMustahik(data: Partial<Mustahik>): Promise<ApiEnvelope<{ id: number }>> {
     return apiFetch<{ id: number }>('/api/mustahik', {
       method: 'POST',
@@ -412,6 +471,13 @@ export const api = {
 
   async submitMustahikDecision(id: string | number, payload: MustahikDecisionPayload): Promise<ApiEnvelope<{ old_status: string; new_status: string; message: string }>> {
     return apiFetch<{ old_status: string; new_status: string; message: string }>(`/api/mustahik/${id}/decision`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async transitionWorkflowStage(id: string | number, payload: { target_status: string; note?: string }): Promise<ApiEnvelope<{ id: string | number; status: string; workflow_version: number }>> {
+    return apiFetch<{ id: string | number; status: string; workflow_version: number }>(`/api/mustahik/${id}/stage-transition`, {
       method: 'POST',
       body: JSON.stringify(payload),
     });
@@ -441,6 +507,20 @@ export const api = {
     });
   },
 
+  async parseDocumentOcr(payload: FormData): Promise<ApiEnvelope<{
+    name?: string;
+    nik?: string;
+    kk_number?: string;
+    phone?: string;
+    address?: string;
+    document_type?: string;
+  }>> {
+    return apiFetch('/api/public/ai/ocr-parse', {
+      method: 'POST',
+      body: payload,
+    });
+  },
+
   async downloadSuratPermohonan(payload: SuratPermohonanPayload): Promise<Blob> {
     const response = await fetch(`${getApiBase()}/api/public/surat-permohonan`, {
       method: 'POST',
@@ -458,9 +538,70 @@ export const api = {
     return apiFetch<PublicTrackingResult>(`/api/public/lacak/${encodeURIComponent(query)}`);
   },
 
+  async getPublicApplicationCompleteness(registrationCode: string): Promise<ApiEnvelope<PublicCompletenessResult>> {
+    return apiFetch<PublicCompletenessResult>(`/api/public/permohonan/status-kelengkapan/${encodeURIComponent(registrationCode)}`);
+  },
+
+  async uploadPublicApplicationUpdate(registrationCode: string, payload: FormData): Promise<ApiEnvelope<{ registration_code: string; updated: string[]; uploaded_count: number }>> {
+    return apiFetch(`/api/public/permohonan/update/${encodeURIComponent(registrationCode)}`, {
+      method: 'PATCH',
+      body: payload,
+    });
+  },
+
   async getPenyaluranTransactions(params?: Record<string, string>): Promise<ApiEnvelope<PenyaluranTransaction[]>> {
     const search = params ? `?${new URLSearchParams(params).toString()}` : '';
     return apiFetch<PenyaluranTransaction[]>(`/api/penyaluran/transaksi${search}`);
+  },
+
+  async getWorkTasks(params: Record<string, string> = {}): Promise<ApiEnvelope<Array<{ id: number | string; title: string; description?: string; status: string; due_at?: string | null; overdue?: boolean; division?: string; program?: string; assignee_id?: string | number; pic_id?: string | number }>>> {
+    const search = new URLSearchParams(params).toString();
+    return apiFetch(`/api/work-tasks${search ? `?${search}` : ''}`);
+  },
+
+  async updateWorkTask(id: string | number, status: 'pending' | 'in_progress' | 'completed' | 'cancelled') {
+    return apiFetch(`/api/work-tasks/${encodeURIComponent(String(id))}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+  },
+
+  async createWorkTask(payload: {
+    title: string;
+    description?: string;
+    division?: string;
+    assignee_id?: string | number;
+    pic_id?: string | number;
+    priority?: 'low' | 'medium' | 'high' | 'urgent';
+    due_at?: string;
+    approval_required?: boolean;
+  }) {
+    return apiFetch('/api/work-tasks', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async getReportAggregates(params: Record<string, string>) {
+    return apiFetch<{ division: string; period: string; aggregates: Array<{ period_start: string | null; count: number; total: number }> }>(`/api/reports/aggregates?${new URLSearchParams(params)}`);
+  },
+
+  async getBusinessHistory(mustahikId: string | number) {
+    return apiFetch<Array<{ id: number; mustahik_id: number; baseline_turnover: number; business_type: string; program?: string; reports: Array<{ id: number; period_type: 'weekly' | 'monthly'; period_start: string; turnover: number; monitor_notes?: string; status: string }> }>>(`/api/business/profiles/${encodeURIComponent(String(mustahikId))}/history`);
+  },
+
+  async createBusinessProfile(payload: { mustahik_id: number | string; baseline_turnover: number; business_type: string; program?: string }) {
+    return apiFetch<{ id: number }>('/api/business/profiles', { method: 'POST', body: JSON.stringify(payload) });
+  },
+
+  async createBusinessReport(profileId: string | number, payload: { period_type: 'weekly' | 'monthly'; period_start: string; turnover: number; monitor_notes?: string }) {
+    return apiFetch<{ id: number; status: string }>(`/api/business/profiles/${encodeURIComponent(String(profileId))}/reports`, { method: 'POST', body: JSON.stringify(payload) });
+  },
+
+  async uploadBusinessReportFile(reportId: string | number, file: File) {
+    const form = new FormData(); form.append('file', file);
+    return apiFetch<{ id: number; filename: string; byte_size: number }>(`/api/business/reports/${encodeURIComponent(String(reportId))}/files`, { method: 'POST', body: form });
+  },
+
+  async transitionBusinessReport(reportId: string | number, action: 'submit' | 'approve' | 'reject') {
+    return apiFetch<{ id: number; status: string }>(`/api/business/reports/${encodeURIComponent(String(reportId))}/${action}`, { method: 'POST', body: JSON.stringify({}) });
   },
 
   async getMasterData(params?: Record<string, string>): Promise<ApiEnvelope<MasterDataRecord[]>> {
@@ -1002,4 +1143,56 @@ export const api = {
 
   // Divisi Penerimaan API
   penerimaan: penerimaanApi,
+
+  // Divisi Keuangan API
+  keuangan: {
+    async getSummary() {
+      return apiFetch<{
+        total_received: number;
+        total_disbursed: number;
+        cash_balance: number;
+        total_allocations: number;
+        total_allocated: number;
+        active_commitments: number;
+        total_committed: number;
+      }>('/api/funds/summary');
+    },
+    async getLedger(allocationId?: string | number) {
+      const q = allocationId ? `?allocation_id=${encodeURIComponent(String(allocationId))}` : '';
+      return apiFetch<any[]>(`/api/funds/ledger${q}`);
+    },
+    async getAllocations() {
+      return apiFetch<any[]>('/api/funds/allocations');
+    },
+    async getPpdList() {
+      return apiFetch<any[]>('/api/funds/ppd');
+    },
+    async createAllocation(payload: { source_transaction_id: number; fund_type: string; amount: number }) {
+      return apiFetch('/api/funds/allocations', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    },
+    async createCommitment(payload: { allocation_id: number; amount: number; ppd_id?: number; application_id?: string }) {
+      return apiFetch('/api/funds/commitments', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    },
+    async verifyPpdDisbursement(ppdId: number, payload: { verification_status: 'verified' | 'rejected'; amount: number; notes?: string }) {
+      return apiFetch(`/api/funds/ppd/${ppdId}/verification`, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    },
+    async getPpdVerification(ppdId: number) {
+      return apiFetch(`/api/funds/ppd/${ppdId}/verification`);
+    },
+    async reconcileLedger(payload: { period_start: string; period_end: string; bank_balance: number }) {
+      return apiFetch('/api/funds/reconciliation', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    },
+  },
 };

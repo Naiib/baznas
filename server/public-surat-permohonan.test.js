@@ -5,7 +5,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { inflateSync } from 'node:zlib';
 import app from './index.js';
-import { formatRupiah, renderSuratPermohonanDoc, validateSuratPermohonanInput } from './public-surat-permohonan.js';
+import { formatRupiah, normalizePublicApplicant, renderSuratPermohonanDoc, validateSuratPermohonanInput } from './public-surat-permohonan.js';
+
+test('new applicant type/name/phone fields normalize into the legacy intake contract', () => {
+  assert.deepEqual(normalizePublicApplicant({ applicant_type: 'Individu', applicant_name: 'Siti', applicant_phone: '0812' }), {
+    applicant_type: 'Individu', applicant_name: 'Siti', applicant_phone: '0812', applicant_status: 'Perorangan', name: 'Siti', phone: '0812',
+  });
+});
 
 function textFromPdf(buffer) {
   const raw = buffer.toString('latin1');

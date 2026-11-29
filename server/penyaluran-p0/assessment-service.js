@@ -14,6 +14,7 @@ import {
 import { formatMoney, parseMoney } from './money.js';
 
 const SOURCE_SET = new Set(SOURCE_FIELDS);
+const F_BPP_04_FIELD = 'f_bpp_04';
 const TEXT_FIELDS = new Set([
   'husband_name', 'wife_name', 'home_address', 'husband_occupation', 'wife_occupation',
   'child_occupation', 'assistance_request',
@@ -69,7 +70,7 @@ function splitCommandInput(input, meta = {}) {
 function assertSourceKeys(input, { allowNote = false } = {}) {
   const errors = {};
   for (const field of Object.keys(input || {})) {
-    if (allowNote && field === 'note') continue;
+    if ((allowNote && field === 'note') || field === F_BPP_04_FIELD) continue;
     if (!SOURCE_SET.has(field)) errors[field] = /score|index|priority/i.test(field) ? 'FIELD_FORBIDDEN' : 'FIELD_UNDECLARED';
   }
   if (Object.keys(errors).length) throw new P0Error('VALIDATION_FAILED', 'Field assessment tidak diizinkan.', { status: 422, field_errors: errors });
@@ -85,11 +86,18 @@ function normalizeSource(input) {
     }
     result[field] = value;
   }
+  if (Object.prototype.hasOwnProperty.call(input, F_BPP_04_FIELD)) result[F_BPP_04_FIELD] = input[F_BPP_04_FIELD];
   return result;
+}
+function fBpp04FromRow(row) {
+  const snapshot = jsonValue(row?.snapshot_json);
+  if (!snapshot || typeof snapshot !== 'object') return null;
+  return snapshot.f_bpp_04 ?? snapshot.draft_payload?.f_bpp_04 ?? null;
 }
 function sourceFromRow(row) {
   const source = {};
   for (const field of SOURCE_FIELDS) source[field] = row[field] ?? null;
+  source[F_BPP_04_FIELD] = fBpp04FromRow(row);
   return source;
 }
 function jsonValue(value) {
@@ -176,6 +184,7 @@ export async function createAssessmentDraft(context = {}, mustahikId, input = {}
   expectedMeta(meta, { revision: false, version: true });
   const db = dbOf(context) || await getDb();
   assertSourceKeys(body, { allowNote: true });
+  if (body[F_BPP_04_FIELD] !== undefined) validateOrThrow({ [F_BPP_04_FIELD]: body[F_BPP_04_FIELD] }, 'draft', nowOf(context.now));
   const correlation = meta.correlation_id ?? meta.correlationId ?? null;
   return withP0Command(commandContext({ ...context, db }, caseId), {
     ...meta, idempotency_key: key, expected_status: meta.expected_status ?? 'Survey', request: Object.keys(body).length ? body : { command: 'create' },
@@ -191,9 +200,9 @@ export async function createAssessmentDraft(context = {}, mustahikId, input = {}
     const correctionNote = typeof body.note === 'string' ? body.note.trim() : '';
     if (supersedes && !correctionNote) throw new P0Error('VALIDATION_FAILED', 'Catatan koreksi wajib diisi.', { status: 422, field_errors: { note: 'REQUIRED' } });
     const created = await txDb.query(`
-      INSERT INTO assessments (mustahik_id,application_id,revision,supersedes_id,status,source,template_code,template_version,created_by_id,updated_by_id)
-      VALUES ($1,$2,$3,$4,'draft','p0','ASSESSMENT_LANGSUNG_MUSTAHIK','2026-09-13',$5,$5) RETURNING *
-    `, [caseId, applicationId, revision, supersedes, txActor.id]);
+      INSERT INTO assessments (mustahik_id,application_id,revision,supersedes_id,status,source,template_code,template_version,created_by_id,updated_by_id,snapshot_json)
+      VALUES ($1,$2,$3,$4,'draft','p0','ASSESSMENT_LANGSUNG_MUSTAHIK','2026-09-13',$5,$5,$6) RETURNING *
+    `, [caseId, applicationId, revision, supersedes, txActor.id, JSON.stringify({ draft_payload: { f_bpp_04: body.f_bpp_04 ?? null } })]);
     const row = created.rows?.[0];
     if (!row) throw new P0Error('ASSESSMENT_CREATE_FAILED', 'Assessment draft gagal dibuat.', { status: 500 });
     return {
@@ -222,8 +231,8 @@ export async function saveAssessmentDraft(context = {}, assessmentId, input = {}
     const merged = { ...sourceFromRow(artifact), ...body };
     const clean = normalizeSource(merged);
     validateOrThrow(normalizeSource(body), 'draft', nowOf(context.now));
-    const fields = [...SOURCE_FIELDS, 'updated_by_id'];
-    const values = fields.map((field) => field === 'updated_by_id' ? txActor.id : clean[field] ?? null);
+    const fields = [...SOURCE_FIELDS, 'updated_by_id', 'snapshot_json'];
+    const values = fields.map((field) => field === 'updated_by_id' ? txActor.id : field === 'snapshot_json' ? JSON.stringify({ draft_payload: { f_bpp_04: clean.f_bpp_04 ?? null } }) : clean[field] ?? null);
     const sets = fields.map((field, i) => `${field}=$${i + 1}`);
     values.push(artifact.id);
     const result = await txDb.query(`UPDATE assessments SET ${sets.join(', ')} WHERE id=$${values.length} RETURNING *`, values);

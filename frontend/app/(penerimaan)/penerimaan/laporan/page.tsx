@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { ReportWorkspace } from '@/components/penerimaan/laporan/ReportWorkspace';
+import { OperationalReportSummary } from '@/components/penyaluran/laporan/OperationalReportSummary';
 
 export const metadata: Metadata = {
   title: 'Laporan & Ekspor Penerimaan ZIS | BAZNAS',
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function PenerimaanLaporanPage() {
-  return <ReportWorkspace />;
+  return (
+    <>
+      <OperationalReportSummary defaultDivision="penerimaan" />
+      <ReportWorkspace />
+    </>
+  );
 }

@@ -15,6 +15,7 @@
     "p0:migration:dry-run": "node server/penyaluran-p0/migration-runner.js --dry-run",
     "p0:migration:run": "node server/penyaluran-p0/migration-runner.js --apply",
     "mustahik:normalize:test-db": "node server/run-mustahik-normalization.js --apply",
+    "seed:demo": "node server/seed-demo-vps.js",
     "typecheck": "npm --prefix frontend run typecheck"
   },
   "dependencies": {

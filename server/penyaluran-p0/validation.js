@@ -28,6 +28,18 @@ const COMMON_FIELDS = Object.freeze(['schema_version', 'artifact_type', 'id', 'r
 const PPD_REFERENCE_FIELDS = Object.freeze(['ppd_id', 'ppd_revision', 'ppd_hash']);
 const ATTACHMENT_ALLOWED = new Set(['id', 'file_id', 'kind', 'mime_type', 'byte_size', 'sha256']);
 const EVIDENCE_KINDS = new Set(['supporting_document']);
+const F_BPP_04_FIELDS = new Set(['surveyor_name','surveyor_phone','survey_day','survey_date','survey_method','assistance_type','incident_date','mustahik_address','mustahik_name','family_narrative','income_narrative','request_narrative','survey_conclusion','survey_photos','had_kifayah']);
+const F_BPP_04_PHOTO_FIELDS = new Set(['front_house','interior','interview','had_kifayah']);
+const F_BPP_04_HAD_KIFAYAH_FIELDS = new Set(['house_index','asset_index','income_index','spiritual','overall_percentage','priority']);
+const F_BPP_04_SPIRITUAL_FIELDS = new Set(['shalat','puasa','zakat_infaq','family_environment']);
+const F_BPP_04_TEXT_LIMITS = Object.freeze({
+  surveyor_name: 150, surveyor_phone: 50, survey_day: 30, survey_method: 100,
+  assistance_type: 150, mustahik_address: 500, mustahik_name: 150,
+  family_narrative: 4000, income_narrative: 4000, request_narrative: 4000, survey_conclusion: 4000,
+});
+const F_BPP_04_METHODS = new Set(['Kunjungan rumah', 'On Location', 'Tatap Muka', 'Telepon', 'WhatsApp']);
+const F_BPP_04_PRIORITIES = new Set(['Prioritas 1', 'Prioritas 2', 'Prioritas 3', 'Tidak Layak']);
+const F_BPP_04_PHOTO_REFERENCE_MAX = 512;
 
 function result(field_errors = {}, extra = {}) {
   return { valid: Object.keys(field_errors).length === 0, field_errors, ...extra };
@@ -137,6 +149,9 @@ export function validateAssessment(input = {}, options = {}) {
   validateCommon(input, 'assessment', errors, mode === 'submit');
   for (const field of Reflect.ownKeys(input)) if (typeof field === 'string' && (SCORE_FIELDS.includes(field) || /(?:score|index|priority)/i.test(field))) add(errors, field, 'FIELD_FORBIDDEN');
   rejectUnknown(input, ASSESSMENT_FIELDS, errors);
+  if (input.f_bpp_04 !== undefined && input.f_bpp_04 !== null) {
+    validateFbbp04(input.f_bpp_04, errors);
+  }
   const submit = mode === 'submit';
   if (input.template_code !== undefined && input.template_code !== 'ASSESSMENT_LANGSUNG_MUSTAHIK') add(errors, 'template_code', 'TEMPLATE_CODE');
   if (input.template_version !== undefined && input.template_version !== '2026-09-13') add(errors, 'template_version', 'TEMPLATE_VERSION');
@@ -185,6 +200,66 @@ export function validateAssessment(input = {}, options = {}) {
     if (present(input.previous_application_year) && (!Number.isInteger(year) || year < 2000 || year > currentYear)) add(errors, 'previous_application_year', 'RANGE');
   } else if (input.applied_to_baznas_before === false) conditionNull(errors, input.previous_application_year, 'previous_application_year');
   return result(errors);
+}
+
+function validateFbbp04(payload, errors) {
+  const root = 'f_bpp_04';
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) { add(errors, root, 'OBJECT'); return; }
+  rejectNested(payload, F_BPP_04_FIELDS, errors, root);
+  for (const [field, max] of Object.entries(F_BPP_04_TEXT_LIMITS)) {
+    const value = payload[field];
+    if (value === undefined || value === null) continue;
+    if (typeof value !== 'string') add(errors, `${root}.${field}`, 'TYPE');
+    else if (value.trim().length > max) add(errors, `${root}.${field}`, 'LENGTH');
+  }
+  for (const field of ['survey_date', 'incident_date']) {
+    const value = payload[field];
+    if (value !== undefined && value !== null && !isExactIsoDate(value)) add(errors, `${root}.${field}`, 'DATE');
+  }
+  if (payload.survey_method !== undefined && payload.survey_method !== null && !F_BPP_04_METHODS.has(payload.survey_method)) add(errors, `${root}.survey_method`, 'ENUM');
+  if (payload.survey_photos !== undefined && payload.survey_photos !== null) {
+    if (!payload.survey_photos || typeof payload.survey_photos !== 'object' || Array.isArray(payload.survey_photos)) add(errors, `${root}.survey_photos`, 'OBJECT');
+    else {
+      rejectNested(payload.survey_photos, F_BPP_04_PHOTO_FIELDS, errors, `${root}.survey_photos`);
+      for (const [field, value] of Object.entries(payload.survey_photos)) {
+        if (value === undefined || value === null || value === '') continue;
+        if (typeof value !== 'string') add(errors, `${root}.survey_photos.${field}`, 'TYPE');
+        else if (value.trim().length > F_BPP_04_PHOTO_REFERENCE_MAX) add(errors, `${root}.survey_photos.${field}`, 'LENGTH');
+      }
+    }
+  }
+  if (payload.had_kifayah !== undefined && payload.had_kifayah !== null) {
+    const scores = payload.had_kifayah;
+    if (!scores || typeof scores !== 'object' || Array.isArray(scores)) add(errors, `${root}.had_kifayah`, 'OBJECT');
+    else {
+      rejectNested(scores, F_BPP_04_HAD_KIFAYAH_FIELDS, errors, `${root}.had_kifayah`);
+      for (const field of ['house_index', 'asset_index', 'income_index']) {
+        const value = scores[field];
+        if (value !== undefined && value !== null && (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100)) add(errors, `${root}.had_kifayah.${field}`, 'RANGE');
+      }
+      const percentage = scores.overall_percentage;
+      if (percentage !== undefined && percentage !== null && (typeof percentage !== 'number' || !Number.isFinite(percentage) || percentage < 0 || percentage > 100)) add(errors, `${root}.had_kifayah.overall_percentage`, 'RANGE');
+      if (scores.priority !== undefined && scores.priority !== null && !F_BPP_04_PRIORITIES.has(scores.priority)) add(errors, `${root}.had_kifayah.priority`, 'ENUM');
+      if (scores.spiritual !== undefined && scores.spiritual !== null) {
+        if (!scores.spiritual || typeof scores.spiritual !== 'object' || Array.isArray(scores.spiritual)) add(errors, `${root}.had_kifayah.spiritual`, 'OBJECT');
+        else {
+          rejectNested(scores.spiritual, F_BPP_04_SPIRITUAL_FIELDS, errors, `${root}.had_kifayah.spiritual`);
+          for (const [field, value] of Object.entries(scores.spiritual)) if (value !== null && (!Number.isInteger(value) || value < 1 || value > 5)) add(errors, `${root}.had_kifayah.spiritual.${field}`, 'RANGE');
+        }
+      }
+    }
+  }
+}
+
+function isExactIsoDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+function rejectNested(value, allowed, errors, prefix) {
+  for (const key of Reflect.ownKeys(value)) {
+    if (typeof key !== 'string' || !allowed.has(key)) add(errors, `${prefix}.${String(key)}`, 'FIELD_UNDECLARED');
+  }
 }
 
 export function validateMpzis(input = {}, options = {}) {

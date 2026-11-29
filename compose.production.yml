@@ -73,8 +73,11 @@ services:
       - uploads_data:/app/uploads
       - exports_data:/app/exports
     networks:
-      - data
-      - web
+      data:
+      web:
+      ingress_shared:
+        aliases:
+          - baznas-backend
     depends_on:
       postgres:
         condition: service_healthy
@@ -109,9 +112,13 @@ services:
       NODE_ENV: production
       PORT: 3002
       NEXT_TELEMETRY_DISABLED: 1
+      INTERNAL_API_URL: http://baznas-backend:3001
       NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN: ${NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN:-}
     networks:
-      - web
+      web:
+      ingress_shared:
+        aliases:
+          - baznas-frontend
     depends_on:
       backend:
         condition: service_healthy
@@ -184,3 +191,5 @@ networks:
   data:
     internal: true
   web:
+  ingress_shared:
+    external: true

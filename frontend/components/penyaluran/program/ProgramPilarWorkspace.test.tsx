@@ -27,7 +27,7 @@ describe('ProgramPilarWorkspace', () => {
   it('menggunakan sans untuk nominal dan KPI yang dibaca pengguna', () => {
     render(<ProgramPilarWorkspace />);
 
-    const nominal = screen.getByText('Rp 8,62 M');
+    const nominal = screen.getByText('Rp 8.620.000.000');
     const kpi = screen.getByText('12.374');
 
     expect(nominal).not.toHaveClass('font-mono');
@@ -65,7 +65,7 @@ describe('ProgramPilarWorkspace', () => {
     expect(screen.getByText(/transformasi akuntabel dana zakat/i)).toBeInTheDocument();
   });
 
-  it('menyajikan kelima pilar sebagai tab dengan Tangerang Sehat aktif', () => {
+  it('menyajikan kelima pilar sebagai tab dengan Sehat aktif', () => {
     render(<ProgramPilarWorkspace />);
 
     const navigation = screen.getByTestId('pilar-tablist');
@@ -74,22 +74,22 @@ describe('ProgramPilarWorkspace', () => {
     expect(tabs).toHaveLength(5);
     expect(navigation).toHaveClass('overflow-x-auto');
     expect(tabs.map((tab) => tab.textContent)).toEqual([
-      expect.stringMatching(/tangerang cerdas/i),
-      expect.stringMatching(/tangerang makmur/i),
-      expect.stringMatching(/tangerang sehat/i),
-      expect.stringMatching(/tangerang takwa/i),
-      expect.stringMatching(/tangerang peduli/i),
+      expect.stringMatching(/cerdas/i),
+      expect.stringMatching(/makmur/i),
+      expect.stringMatching(/sehat/i),
+      expect.stringMatching(/takwa/i),
+      expect.stringMatching(/peduli/i),
     ]);
 
     const nonSelectedTabs = tabs.filter((tab) => tab.getAttribute('aria-selected') !== 'true');
     expect(nonSelectedTabs).toHaveLength(4);
     nonSelectedTabs.forEach((tab) => expect(tab).toHaveClass('lg:flex-1'));
 
-    expect(within(navigation).getByRole('tab', { name: /tangerang sehat/i })).toHaveAttribute(
+    expect(within(navigation).getByRole('tab', { name: /sehat/i })).toHaveAttribute(
       'aria-selected',
       'true',
     );
-    expect(within(navigation).getByRole('tab', { name: /tangerang sehat/i })).toHaveClass('lg:flex-[1.15]');
+    expect(within(navigation).getByRole('tab', { name: /sehat/i })).toHaveClass('lg:flex-[1.15]');
   });
 
   it('menyatukan strip desktop sebagai segmen kartu yang kohesif', () => {
@@ -97,7 +97,7 @@ describe('ProgramPilarWorkspace', () => {
 
     const navigation = screen.getByTestId('pilar-tablist');
     const tabs = within(navigation).getAllByRole('tab');
-    const sehat = within(navigation).getByRole('tab', { name: /tangerang sehat/i });
+    const sehat = within(navigation).getByRole('tab', { name: /sehat/i });
 
     expect(navigation).toHaveClass('lg:gap-0');
     expect(tabs[0]).toHaveClass('first:lg:border-l-0');
@@ -118,35 +118,35 @@ describe('ProgramPilarWorkspace', () => {
   it('memperbarui data terpadu saat pilar lain dipilih', () => {
     render(<ProgramPilarWorkspace />);
 
-    const makmurTab = screen.getByRole('tab', { name: /tangerang makmur/i });
+    const makmurTab = screen.getByRole('tab', { name: /makmur/i });
     fireEvent.click(makmurTab);
 
     const panel = screen.getByRole('tabpanel');
     const insights = within(panel).getByRole('group', { name: /ringkasan proyeksi dan jangkauan/i });
 
     expect(
-      screen.getByRole('heading', { name: /dari anggaran ke dampak sosial — tangerang makmur/i }),
+      screen.getByRole('heading', { name: /dari anggaran ke dampak sosial — makmur/i }),
     ).toBeInTheDocument();
     expect(
       within(screen.getByRole('region', { name: /kinerja program terpadu/i })).getByRole('heading', {
-        name: /kinerja tangerang makmur/i,
+        name: /kinerja makmur/i,
       }),
     ).toBeInTheDocument();
     expect(makmurTab).toHaveAttribute('aria-controls', panel.id);
     expect(panel).toHaveAttribute('aria-labelledby', makmurTab.id);
-    expect(within(insights).getByText('Rp 9,13 M')).toBeInTheDocument();
-    expect(within(insights).getByText('Rp 11,30 M')).toBeInTheDocument();
-    expect(within(insights).getByText('Rp 3,82 M')).toBeInTheDocument();
+    expect(within(insights).getByText('Rp 9.125.600.000')).toBeInTheDocument();
+    expect(within(insights).getByText('Rp 11.300.000.000')).toBeInTheDocument();
+    expect(within(insights).getByText('Rp 3.820.000.000')).toBeInTheDocument();
     expect(within(insights).getByText('81% target')).toBeInTheDocument();
   });
 
   it('mendukung perpindahan pilar dengan tombol panah keyboard', () => {
     render(<ProgramPilarWorkspace />);
 
-    const sehat = screen.getByRole('tab', { name: /tangerang sehat/i });
+    const sehat = screen.getByRole('tab', { name: /sehat/i });
     fireEvent.keyDown(sehat, { key: 'ArrowRight' });
 
-    const takwa = screen.getByRole('tab', { name: /tangerang takwa/i });
+    const takwa = screen.getByRole('tab', { name: /takwa/i });
     expect(takwa).toHaveAttribute('aria-selected', 'true');
     expect(takwa).toHaveFocus();
   });

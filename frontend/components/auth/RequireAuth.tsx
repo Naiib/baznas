@@ -10,10 +10,12 @@ export function RequireAuth({
   children,
   allowedRoles,
   allowedDivisions,
+  allowedCapabilities,
 }: {
   children: React.ReactNode;
   allowedRoles?: string[];
   allowedDivisions?: string[];
+  allowedCapabilities?: string[];
 }) {
   const { user, isLoading } = useAuth();
   const router = useRouter();
@@ -43,9 +45,10 @@ export function RequireAuth({
     return null;
   }
 
-  const isAuthorized = (!allowedRoles?.length && !allowedDivisions?.length)
+  const isAuthorized = (!allowedRoles?.length && !allowedDivisions?.length && !allowedCapabilities?.length)
     || canAccessActor(user, allowedRoles)
-    || (allowedDivisions || []).some((division) => String(user.division || '').trim().toLowerCase().includes(String(division).trim().toLowerCase()));
+    || (allowedDivisions || []).some((division) => String(user.division || '').trim().toLowerCase().includes(String(division).trim().toLowerCase()))
+    || (allowedCapabilities || []).some((capability) => user.capabilities?.includes(capability));
 
   if (!isAuthorized) {
     return (

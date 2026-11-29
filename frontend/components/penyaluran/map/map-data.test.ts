@@ -33,7 +33,7 @@ describe('peta metric helpers', () => {
 
   it('returns a known kecamatan insight', () => {
     expect(getKecamatanInsight('Karawaci')).toMatchObject({
-      topProgram: 'Tangerang Sehat',
+      topProgram: 'Sehat',
       dominantAsnaf: 'Miskin',
     });
   });

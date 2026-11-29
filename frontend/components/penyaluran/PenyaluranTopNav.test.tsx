@@ -22,11 +22,10 @@ describe('PenyaluranTopNav', () => {
 
     expect(screen.getByRole('img', { name: 'Logo resmi BAZNAS' })).toHaveAttribute('src', '/baznas-logo.png');
     expect(screen.getByRole('link', { name: 'Data Mustahik' })).toHaveAttribute('href', '/penyaluran/mustahik');
-    expect(screen.getByRole('link', { name: 'Program 5 Pilar' })).toHaveAttribute('href', '/penyaluran/program');
-    expect(screen.getByRole('link', { name: 'Peta Sebaran (GIS)' })).toHaveAttribute('href', '/penyaluran/peta');
-    expect(screen.getByRole('button', { name: /Export PDF/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Data Penyaluran' })).toHaveAttribute('href', '/penyaluran/data');
 
     fireEvent.click(screen.getByRole('button', { name: 'Profil amil' }));
+    expect(screen.getByRole('menuitem', { name: /Export PDF/ })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Pengaturan' })).toBeInTheDocument();
   });
 
@@ -48,16 +47,15 @@ describe('PenyaluranTopNav', () => {
     expect(screen.getByRole('button', { name: 'Tutup navigasi' })).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('restricts navigation for role keuangan to Mustahik and shows Divisi Keuangan label', () => {
+  it('renders the same three primary destinations regardless of role; route guard remains authoritative', () => {
     mockUser = { name: 'Finance Staff', role: 'keuangan', level: 'staff', email: 'finance@baznas.go.id' };
 
     render(<PenyaluranTopNav />);
 
     expect(screen.getByRole('link', { name: 'Data Mustahik' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Beranda' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Program 5 Pilar' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Peta Sebaran (GIS)' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Export PDF/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Beranda' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Data Penyaluran' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Profil amil' }));
     expect(screen.getByText('Divisi Keuangan')).toBeInTheDocument();
   });
 
@@ -68,8 +66,7 @@ describe('PenyaluranTopNav', () => {
 
     expect(screen.getByRole('link', { name: 'Beranda' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Data Mustahik' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Peta Sebaran (GIS)' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Program 5 Pilar' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Data Penyaluran' })).toBeInTheDocument();
   });
 
   it('shows module navigation only to a session authorized for both modules', () => {
@@ -85,10 +82,11 @@ describe('PenyaluranTopNav', () => {
     unmount();
   });
 
-  it('opens and closes the export PDF dialog from the flat navigation', () => {
+  it('opens and closes the export PDF dialog from the profile menu', () => {
     render(<PenyaluranTopNav />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Export PDF/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Profil amil' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /Export PDF/ }));
     expect(screen.getByRole('dialog', { name: 'Export Laporan PDF' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Tutup export PDF' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

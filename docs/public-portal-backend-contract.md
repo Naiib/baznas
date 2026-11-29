@@ -18,11 +18,11 @@ Frontend institution submission uses `name` for the institution and `pic_name`, 
 
 ### Documents
 
-Maximum **5,242,880 bytes (5 MiB) per file**, up to five files. PDF, JPEG (`.jpg` / `.jpeg`), and PNG are allowed; claimed MIME, extension, and content signature must agree. P0 writes randomized files with private permissions; legacy access continues through the existing protected upload routes. Partial parser failures and persistence failures remove files; legacy record/document/notification writes run in a database transaction.
+Maximum **5,242,880 bytes (5 MiB) per file**, up to 15 files. PDF, JPEG (`.jpg` / `.jpeg`), and PNG are allowed; claimed MIME, extension, and content signature must agree. P0 writes randomized files with private permissions; legacy access continues through the existing protected upload routes. Partial parser failures and persistence failures remove files; legacy record/document/notification writes run in a database transaction.
 
-The multipart parser uses a one-byte overflow sentinel because Busboy reports its size limit at equality. Storage validation still enforces the exact 5 MiB maximum. Tests prove an exactly-sized file succeeds, one extra byte fails, and multiple individually valid files totaling more than 5 MiB succeed. Internal artifact policy remains 10 MiB / 30 MiB quota. The parent-reported proxy body cap of 50 MB accommodates five public files; proxy/production config is not changed by this package.
+The multipart parser uses a one-byte overflow sentinel because Busboy reports its size limit at equality. Storage validation still enforces the exact 5 MiB maximum. Tests prove an exactly-sized file succeeds, one extra byte fails, and multiple individually valid files totaling more than 5 MiB succeed. Internal artifact policy remains 10 MiB / 30 MiB quota.
 
-Supported document keys include `ktp`, `kk`, `sktm`, `surat_kelurahan`, `rekomendasi_upz`, `rekomendasi` (UPZ or masjid alternative), `permohonan`, `bukti_kebutuhan`, `proposal`, and `surat_permohonan`. The last is stored as Surat Permohonan, not as a bill. Size/type errors return 422; validation errors include `code`, `message`, and where applicable `field_errors`. Multiple valid files are supported without increasing the per-file limit.
+Supported document keys include `ktp`, `kk`, `sktm`, `surat_kelurahan`, `surat_keterangan_kelurahan`, `rekomendasi_upz`, `surat_rekomendasi_upz`, `rekomendasi` (UPZ or masjid alternative), `permohonan`, `bukti_kebutuhan`, `proposal`, `surat_permohonan`, `foto_rumah_depan`, `foto_rumah_dalam`, `foto_rumah_kamar_mandi`, `rekening_penerima_file`, `rekening_lembaga`, and `dokumen_pendukung`. Size/type errors return 422; validation errors include `code`, `message`, and where applicable `field_errors`. Multiple valid files up to 15 are supported without increasing the per-file limit.
 
 ### Printable letter
 

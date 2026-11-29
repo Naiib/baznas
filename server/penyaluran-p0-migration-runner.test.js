@@ -28,6 +28,8 @@ import {
 
 const EXPECTED_P0_SAFETY_OBJECTS = Object.freeze({
   constraints: Object.freeze([
+    'mustahik_applicant_type_check', 'mustahik_registration_code_check', 'mustahik_previous_year_check',
+    'mustahik_desil_score_check', 'mustahik_verification_status_check',
     'approval_decisions_evidence_grade_check', 'approval_decisions_p0_actor_snapshot_check',
     'artifact_access_events_actor_snapshot_check', 'artifact_approvals_actor_snapshot_check',
     'artifact_file_kind_check', 'artifact_file_size_check', 'assessments_p0_child_count_check',
@@ -42,6 +44,7 @@ const EXPECTED_P0_SAFETY_OBJECTS = Object.freeze({
     'ppd_source_check', 'ppd_status_check', 'recipient_confirmation_method_check',
   ]),
   indexes: Object.freeze([
+    'uq_mustahik_registration_code',
     'uq_active_case_assignment', 'uq_active_ppd_payment', 'uq_active_recipient_confirmation', 'uq_artifact_approval_step',
     'uq_assessments_active_revision', 'uq_assessments_revision', 'uq_mpzis_active_form_number', 'uq_mpzis_active_revision',
     'uq_mpzis_form_revision', 'uq_mpzis_revision', 'uq_ppd_active_form_number', 'uq_ppd_active_ppd_number',

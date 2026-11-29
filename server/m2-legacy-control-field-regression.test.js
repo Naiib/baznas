@@ -191,6 +191,7 @@ test('live PostgreSQL 16: HTTP POST & PUT /api/mustahik sanitize and ignore cont
 
     // Cleanup
     await db.run('DELETE FROM applications WHERE mustahik_id = $1', [createdId]);
+    await db.run('DELETE FROM mustahik_change_events WHERE mustahik_id = $1', [createdId]);
     await db.run('DELETE FROM mustahik WHERE id = $1', [createdId]);
   } finally {
     server.close();

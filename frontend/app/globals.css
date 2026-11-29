@@ -25,24 +25,61 @@
   }
 }
 
+@media print {
+  body { background: #fff !important; }
+  body * { visibility: hidden !important; }
+  .document-sheet, .document-sheet * { visibility: visible !important; }
+  .document-sheet { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; box-shadow: none !important; padding: 10mm !important; }
+  .document-sheet section { break-inside: avoid; }
+  @page { size: A4; margin: 12mm; }
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Replace browser defaults with a consistent, visible keyboard focus ring. */
-button:focus,
+/* Accessible focus rings: only show outline on keyboard focus-visible, not mouse clicks */
+button:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible),
+[role="tab"]:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+article:focus:not(:focus-visible),
+div:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Immediately remove outline on active or click */
+button:active,
+[role="button"]:active,
+[role="tab"]:active,
+a:active,
+article:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Card clickable outline-free style */
+.card-clickable,
+button[type="button"].group {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
 button:focus-visible,
-[role="button"]:focus,
 [role="button"]:focus-visible,
-a:focus,
+[role="tab"]:focus-visible,
 a:focus-visible,
-input:focus,
 input:focus-visible,
-select:focus,
 select:focus-visible {
-  outline: 3px solid #059669 !important;
+  outline: 2px solid #059669 !important;
   outline-offset: 2px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
 }
 
 /* Ensure all clickable and interactive elements have cursor-pointer */
@@ -176,6 +213,13 @@ body {
   .leaflet-container .leaflet-interactive,
   .map-detail-enter,
   .map-focus-card { animation: none; transition: none; }
+}
+
+@media print {
+  body { background: #fff !important; color: #0f172a !important; }
+  nav, aside, button, a[href], [role="tablist"] { display: none !important; }
+  main, section, article { break-inside: avoid; box-shadow: none !important; }
+  .fixed { display: none !important; }
 }
 
 @keyframes mustahik-row-enter {

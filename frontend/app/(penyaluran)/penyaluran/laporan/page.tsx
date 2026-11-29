@@ -1,5 +1,6 @@
 import { RequireAuth } from '@/components/auth/RequireAuth';
 import { LaporanPenyaluranWorkspace } from '@/components/penyaluran/laporan/LaporanPenyaluranWorkspace';
+import { OperationalReportSummary } from '@/components/penyaluran/laporan/OperationalReportSummary';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,7 +11,7 @@ export const metadata = {
 export default function LaporanPage() {
   return (
     <RequireAuth allowedRoles={['admin', 'penyaluran', 'surveyor']}>
-      <LaporanPenyaluranWorkspace />
+      <><OperationalReportSummary /><LaporanPenyaluranWorkspace /></>
     </RequireAuth>
   );
 }

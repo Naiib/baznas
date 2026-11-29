@@ -22,26 +22,49 @@ const FORBIDDEN_FIELDS = new Set([
   'mpzis_date', 'ppd_number', 'disbursement_date', 'overall_score',
   'house_index', 'asset_index', 'income_index', 'spiritual_score',
   'approval', 'approved', 'projection', 'decision',
-  'documents', 'attachments', 'bank_account', 'remaining_income',
+  'documents', 'attachments', 'remaining_income',
 ]);
 
 // This is deliberately smaller than MUSTAHIK_COLUMNS. A new intake cannot
 // write workflow projections, decisions, upload references, or bank numbers.
 const INTAKE_FIELDS = Object.freeze([
+  'applicant_type', 'applicant_name', 'applicant_phone', 'has_previous_application', 'previous_application_year', 'desil_score',
   'name', 'beneficiary_name', 'applicant_status', 'nik', 'kk_number', 'phone',
   'marital_status', 'pob', 'dob', 'occupation', 'work_place', 'education_level',
   'address', 'rt_rw', 'kelurahan', 'kecamatan', 'kabupaten_kota', 'province',
   'house_ownership', 'family_dependents', 'monthly_income', 'monthly_expense',
   'program', 'request_title', 'asnaf', 'fund_source', 'distribution_purpose',
   'parent_occupation', 'beneficiary_count', 'payment_method', 'bank_name',
-  'bank_account_name', 'proposed_amount', 'notes',
+  'bank_account', 'bank_account_name', 'bank_recipient_type', 'beneficiary_nik', 'beneficiary_kk', 'beneficiary_phone',
+  'sub_program', 'income_notes', 'economic_condition_description', 'debt_or_need_amount', 'electricity_power', 'proposed_amount', 'notes',
 ]);
 
 const INTAKE_FIELD_SET = new Set(INTAKE_FIELDS);
-const INTEGER_FIELDS = new Set(['family_dependents', 'beneficiary_count']);
-const MONEY_FIELDS = new Set(['monthly_income', 'monthly_expense', 'proposed_amount']);
+const INTEGER_FIELDS = new Set(['family_dependents', 'beneficiary_count', 'previous_application_year', 'desil_score']);
+const MONEY_FIELDS = new Set(['monthly_income', 'monthly_expense', 'proposed_amount', 'debt_or_need_amount']);
+const PROGRAM_OPTIONS = new Set(['Program Kemanusiaan','Program Pendidikan','Program Kesehatan','Program Ekonomi','Program Dakwah Advokasi','Kemanusiaan','Pendidikan','Kesehatan','Ekonomi','Dakwah Advokasi']);
 export const MAX_PUBLIC_DOCUMENT_BYTES = 5 * 1024 * 1024;
 const fileNumberLocks = new Map();
+
+function normalizeElectricityPower(value) {
+  if (value == null || String(value).trim() === '') return value;
+  const normalized = String(value).trim().toLowerCase().replace(/\s+/g, '');
+  if (normalized === '450' || normalized === '450va') return '450';
+  if (normalized === '900' || normalized === '900va') return '900';
+  if (normalized === '1300' || normalized === '1300va') return '1300';
+  if (['>1300', '>1300va', 'lainnya'].includes(normalized)) return 'lainnya';
+  return String(value).trim();
+}
+
+function normalizeBoolean(value) {
+  if (value === true || value === 1) return true;
+  if (value === false || value === 0) return false;
+  const normalized = String(value).trim().toLowerCase();
+  if (value == null || normalized === '') return null;
+  if (['true', '1', 'yes', 'ya', 'on'].includes(normalized)) return true;
+  if (['false', '0', 'no', 'tidak', 'off'].includes(normalized)) return false;
+  return null;
+}
 
 function p0Validation(fieldErrors, message = 'Data intake P0 tidak valid.') {
   return new P0Error('VALIDATION_FAILED', message, { status: 422, field_errors: fieldErrors });
@@ -67,7 +90,17 @@ function normalisePayload(input) {
   for (const key of INTAKE_FIELDS) {
     if (!Object.prototype.hasOwnProperty.call(input, key)) continue;
     const value = input[key];
+    if (key === 'has_previous_application') {
+      const booleanValue = normalizeBoolean(value);
+      if (booleanValue === null && value != null && String(value).trim() !== '') fieldErrors[key] = 'BOOLEAN';
+      else result[key] = booleanValue;
+      continue;
+    }
     if (INTEGER_FIELDS.has(key)) {
+      if ((key === 'previous_application_year' || key === 'desil_score') && (value == null || (typeof value === 'string' && value.trim() === ''))) {
+        result[key] = null;
+        continue;
+      }
       if (!Number.isSafeInteger(value) && !(typeof value === 'string' && /^\d+$/.test(value.trim()))) fieldErrors[key] = 'INTEGER';
       else result[key] = Number(value);
       continue;
@@ -97,6 +130,26 @@ function normalisePayload(input) {
   } else {
     result.applicant_status = 'Perorangan';
   }
+  if (result.applicant_type !== undefined && !['Individu', 'Lembaga'].includes(result.applicant_type)) fieldErrors.applicant_type = 'ENUM';
+  for (const field of ['beneficiary_nik', 'beneficiary_kk']) if (result[field] != null && result[field] !== '' && !/^\d{16}$/.test(result[field])) fieldErrors[field] = 'FORMAT';
+  if (result.desil_score != null && (result.desil_score < 1 || result.desil_score > 10)) fieldErrors.desil_score = 'RANGE';
+  if (result.previous_application_year != null && (result.previous_application_year < 2015 || result.previous_application_year > new Date().getFullYear())) fieldErrors.previous_application_year = 'RANGE';
+  if (result.house_ownership) {
+    const ownershipValues = new Map([['kontrak','Kontrak'],['menumpang rumah keluarga','Menumpang Rumah Keluarga'],['rumah sendiri','Rumah Sendiri'],['menumpang pada orang lain','Menumpang pada Orang Lain'],['lainnya','Lainnya'],['sendiri','Sendiri']]);
+    const canonical = ownershipValues.get(result.house_ownership.trim().toLowerCase());
+    if (!canonical) fieldErrors.house_ownership = 'ENUM'; else result.house_ownership = canonical;
+  }
+  if (result.electricity_power) {
+    result.electricity_power = normalizeElectricityPower(result.electricity_power);
+    if (!['450','900','1300','lainnya'].includes(result.electricity_power.toLowerCase())) fieldErrors.electricity_power = 'ENUM';
+  }
+  if (result.bank_recipient_type) {
+    const recipients = new Map(['sekolah','kampus','yayasan','masjid','panitia','pribadi','lainnya'].map((value) => [value, value[0].toUpperCase() + value.slice(1)]));
+    const canonical = recipients.get(result.bank_recipient_type.trim().toLowerCase());
+    if (!canonical) fieldErrors.bank_recipient_type = 'ENUM'; else result.bank_recipient_type = canonical;
+  }
+  if (result.program && !PROGRAM_OPTIONS.has(result.program)) fieldErrors.program = 'ENUM';
+  if (result.applicant_type) result.applicant_status = result.applicant_type === 'Individu' ? 'Perorangan' : 'Lembaga';
 
   if (result.nik !== undefined && result.nik !== null && result.nik !== '') {
     if (!/^\d{16}$/.test(result.nik)) {
@@ -133,6 +186,20 @@ function dateValue(now) {
 function fileNumberPrefix(now) {
   const date = dateValue(now);
   return `MST-${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}-`;
+}
+
+function registrationDate(now) {
+  const d = dateValue(now);
+  return `${String(d.getFullYear()).slice(-2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+}
+
+async function allocateRegistrationCode(db, now) {
+  const date = registrationDate(now);
+  if (db.isPg && db.pool?.constructor?.name !== 'MemPg') await db.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`public-registration:${date}`]);
+  const result = await db.query("SELECT COALESCE(MAX(SUBSTRING(registration_code FROM 20 FOR 4)::INTEGER),0)+1 AS next FROM mustahik WHERE registration_code LIKE $1", [`BAZ.KT-2-PK-${date}-%`]);
+  const sequence = Number(result.rows?.[0]?.next || 1);
+  if (sequence > 9999) throw new P0Error('REGISTRATION_SEQUENCE_EXHAUSTED', 'Nomor registrasi harian habis.', { status: 503 });
+  return `BAZ.KT-2-PK-${date}-${String(sequence).padStart(4, '0')}`;
 }
 
 async function allocateFileNo(db, now, sequenceId) {
@@ -179,6 +246,16 @@ const PUBLIC_DOCUMENT_TYPES = Object.freeze({
   surat_permohonan: 'Surat Permohonan',
   bukti_kebutuhan: 'Rincian Kebutuhan / Bukti Tagihan',
   proposal: 'Proposal Permohonan',
+  surat_rekomendasi_upz: 'Surat Rekomendasi UPZ Kecamatan atau Masjid',
+  surat_keterangan_kelurahan: 'Surat Keterangan Kelurahan',
+  foto_rumah_depan: 'Foto Rumah Bagian Depan',
+  foto_rumah_dalam: 'Foto Rumah Bagian Dalam',
+  foto_rumah_kamar_mandi: 'Foto Rumah Kamar Mandi',
+  dokumen_pendukung: 'Dokumen Pendukung',
+  dokumen_pendukung_2: 'Dokumen Pendukung (2)',
+  dokumen_pendukung_3: 'Dokumen Pendukung (3)',
+  rekening_penerima_file: 'Bukti Rekening Penerima',
+  rekening_lembaga: 'Bukti Rekening Lembaga',
 });
 
 function publicFileName(value) {
@@ -187,7 +264,7 @@ function publicFileName(value) {
 }
 
 function normalizePublicFiles(files = []) {
-  if (!Array.isArray(files) || files.length > 5) throw new P0Error('UPLOAD_VALIDATION_FAILED', 'Maksimal lima dokumen dapat diunggah.', { status: 422 });
+  if (!Array.isArray(files) || files.length > 15) throw new P0Error('UPLOAD_VALIDATION_FAILED', 'Maksimal 15 dokumen dapat diunggah.', { status: 422 });
   return files.map((file) => {
     const docType = PUBLIC_DOCUMENT_TYPES[String(file?.fieldname || '').trim().toLowerCase()];
     if (!docType || !Buffer.isBuffer(file?.buffer)) throw new P0Error('UPLOAD_VALIDATION_FAILED', 'Data dokumen tidak valid.', { status: 422 });
@@ -296,7 +373,8 @@ export async function createP0Mustahik(payload, context = {}, meta = {}) {
         const mustahik = created.rows?.[0];
         if (!mustahik?.id) throw new P0Error('P0_INTAKE_FAILED','Data intake tidak berhasil dibuat.',{status:500});
         const fileNo = await allocateFileNo(txDb,now,mustahik.id);
-        const numbered = await txDb.query('UPDATE mustahik SET file_no=$1 WHERE id=$2 RETURNING file_no',[fileNo,mustahik.id]);
+        const registrationCode = await allocateRegistrationCode(txDb, now);
+        const numbered = await txDb.query('UPDATE mustahik SET file_no=$1, registration_code=$2, applicant_type=COALESCE(applicant_type,$3), applicant_name=COALESCE(applicant_name,$4), applicant_phone=COALESCE(applicant_phone,$5) WHERE id=$6 RETURNING file_no',[fileNo,registrationCode,normalised.applicant_type || (normalised.applicant_status === 'Lembaga' ? 'Lembaga' : 'Individu'),normalised.applicant_name || normalised.name,normalised.applicant_phone || normalised.phone,mustahik.id]);
         if (!numbered.rows?.[0]?.file_no) throw new P0Error('P0_INTAKE_FAILED','Nomor berkas tidak berhasil dibuat.',{status:500});
         const application = await txDb.query('INSERT INTO applications (mustahik_id,application_number,program,request_title,status) VALUES ($1,$2,$3,$4,$5) RETURNING id',[mustahik.id,fileNo,normalised.program,normalised.request_title,'Diajukan']);
         if (uploads.length) await fs.mkdir(uploadRoot,{recursive:true,mode:0o700});
@@ -309,7 +387,7 @@ export async function createP0Mustahik(payload, context = {}, meta = {}) {
           await txDb.query('INSERT INTO documents (mustahik_id,doc_type,filename,original_name,file_url) VALUES ($1,$2,$3,$4,$5)',[mustahik.id,upload.docType,filename,upload.originalName,`/uploads/${filename}`]);
           await activity(txDb,{mustahik_id:mustahik.id,actor,action_type:'p0_intake_document_uploaded',title:'Public intake document uploaded',description:`Validated ${upload.docType} attachment.`,old_status:null,new_status:'Diajukan',correlation_id:correlation});
         }
-        const response = {success:true,data:{id:mustahik.id,file_no:fileNo,received_date:mustahik.received_date||now.toISOString().slice(0,10),name:normalised.name,program:normalised.program,request_title:normalised.request_title,application_id:application.rows?.[0]?.id??null,status:'Diajukan',workflow_mode:'p0',workflow_version:0,applicant_status:normalised.applicant_status,proposed_amount:normalised.proposed_amount??0}};
+        const response = {success:true,data:{id:mustahik.id,file_no:fileNo,registration_code:registrationCode,kode_registrasi:registrationCode,received_date:mustahik.received_date||now.toISOString().slice(0,10),name:normalised.name,program:normalised.program,request_title:normalised.request_title,application_id:application.rows?.[0]?.id??null,status:'Diajukan',workflow_mode:'p0',workflow_version:0,applicant_status:normalised.applicant_status,proposed_amount:normalised.proposed_amount??0}};
         await activity(txDb,{mustahik_id:mustahik.id,actor,action_type:'p0_intake_created',title:'P0 intake created',description:`Authoritative P0 intake created with ${uploads.length} document(s).`,old_status:null,new_status:'Diajukan',correlation_id:correlation});
         await complete(txDb,{actor_id:actor.id,idempotency_key:key,response});
         return response;

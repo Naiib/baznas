@@ -1,4 +1,4 @@
-import { Compass, Layers, LayoutDashboard, Users, type LucideIcon } from 'lucide-react';
+import { LayoutDashboard, Users, WalletCards, type LucideIcon } from 'lucide-react';
 
 export interface PenyaluranNavItem {
   id: string;
@@ -12,6 +12,5 @@ export interface PenyaluranNavItem {
 export const PENYALURAN_NAV_ITEMS: PenyaluranNavItem[] = [
   { id: 'beranda', label: 'Beranda', href: '/penyaluran', icon: LayoutDashboard, exact: true },
   { id: 'mustahik', label: 'Data Mustahik', href: '/penyaluran/mustahik', icon: Users },
-  { id: 'program', label: 'Program 5 Pilar', href: '/penyaluran/program', icon: Layers },
-  { id: 'peta', label: 'Peta Sebaran (GIS)', href: '/penyaluran/peta', icon: Compass },
+  { id: 'data', label: 'Data Penyaluran', href: '/penyaluran/data', icon: WalletCards },
 ];

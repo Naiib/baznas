@@ -1,7 +1,7 @@
 import type { CurrentUser } from '@/lib/api/types';
 import { normalizeAccessActor, type AccessActor } from '@/components/auth/access';
 
-type Workspace = 'penerimaan' | 'penyaluran';
+type Workspace = 'penerimaan' | 'penyaluran' | 'keuangan';
 type LoginDestination = Workspace | 'public';
 
 const LOGIN_ORIGIN = 'https://baznas.local';
@@ -14,6 +14,12 @@ function destinationForPath(pathname: string): LoginDestination | null {
     return 'penerimaan';
   }
   if (pathname === '/penyaluran' || pathname.startsWith('/penyaluran/')) {
+    return 'penyaluran';
+  }
+  if (pathname === '/keuangan' || pathname.startsWith('/keuangan/')) {
+    return 'keuangan';
+  }
+  if (pathname === '/superadmin' || pathname.startsWith('/superadmin/')) {
     return 'penyaluran';
   }
   return null;
@@ -43,6 +49,7 @@ export function getPostLoginRedirect(user: Pick<CurrentUser, 'role' | 'level' | 
       const parsedPath = new URL(requestedPath, LOGIN_ORIGIN);
       const destination = destinationForPath(parsedPath.pathname);
       const isCompatible = destination === 'public'
+        || destination === 'keuangan'
         || (roleWorkspace && destination === roleWorkspace)
         || (actor.isAdmin && destination);
 

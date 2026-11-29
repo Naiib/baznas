@@ -15,6 +15,8 @@ vi.mock('@/lib/api/client', () => ({
     downloadReceipt: vi.fn(),
     startLegacyReconciliation: vi.fn(),
     completeLegacyReconciliation: vi.fn(),
+    getMustahikApplicationHistory: vi.fn().mockResolvedValue({ success: true, data: [] }),
+    getMustahikChanges: vi.fn().mockResolvedValue({ success: true, data: { items: [], total: 0 } }),
   },
 }));
 
