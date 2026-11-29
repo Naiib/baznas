@@ -17,6 +17,7 @@ before(async () => {
       nik TEXT,
       phone TEXT,
       kk_number TEXT
+      ,registration_code TEXT, beneficiary_nik TEXT, beneficiary_kk TEXT
     )
   `);
   await pool.query(

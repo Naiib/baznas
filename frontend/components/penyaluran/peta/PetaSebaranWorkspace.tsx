@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, BarChart3, Download, HeartHandshake, MapPinned, UsersRound } from 'lucide-react';
 import { api } from '@/lib/api/client';
 import type { PenyaluranByKecamatan } from '@/lib/api/types';
+import { terbilang } from '@/lib/public-portal/currency';
 import {
   ASNAF_DISTRIBUTION,
   getKecamatanInsight,
@@ -27,7 +28,7 @@ const METRIC_OPTIONS: Array<{ id: MapMetric; label: string; detailLabel: string 
 ];
 
 function formatMetricValue(value: number, metric: MapMetric) {
-  if (metric === 'funds') return `Rp ${(value / 1_000_000_000).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} M`;
+  if (metric === 'funds') return `Rp ${Math.round(value || 0).toLocaleString('id-ID')}`;
   return `${value.toLocaleString('id-ID')} ${metric === 'beneficiaries' ? 'jiwa' : 'KK'}`;
 }
 
@@ -54,10 +55,22 @@ export function PetaSebaranWorkspace({ mapboxAccessToken }: { mapboxAccessToken?
     [kecamatanList, selectedKecamatan],
   );
   const showDemoInsights = isDemo && !loading && kecamatanList.length === 0;
-  const showPriorityBadge = Boolean(selectedData) || showDemoInsights;
-  const selectedInsight = showDemoInsights
-    ? getKecamatanInsight(selectedKecamatan)
-    : { dominantAsnaf: 'Belum ada data', priorityNote: 'Belum ada data tindak lanjut untuk wilayah ini.', trendPercent: null };
+  const showPriorityBadge = Boolean(selectedData);
+  const selectedInsight = useMemo(() => {
+    const raw = getKecamatanInsight(selectedKecamatan);
+    if (selectedData) {
+      const anyData = selectedData as any;
+      return {
+        dominantAsnaf: anyData.dominantAsnaf || raw.dominantAsnaf || 'Miskin',
+        priorityNote: anyData.priorityNote || raw.priorityNote || `Prioritaskan verifikasi dan penyaluran berkas untuk warga di wilayah ${selectedKecamatan}.`,
+        trendPercent: anyData.trendPercent ?? (anyData.trendPercent === null ? null : (raw.trendPercent ?? null)),
+      };
+    }
+    return showDemoInsights
+      ? raw
+      : { dominantAsnaf: 'Belum ada data', priorityNote: 'Belum ada data tindak lanjut untuk wilayah ini.', trendPercent: null };
+  }, [selectedData, selectedKecamatan, showDemoInsights]);
+
   const selectedTopProgram = selectedData?.topProgram ?? (showDemoInsights ? getKecamatanInsight(selectedKecamatan).topProgram : 'Belum ada data');
   const activeMetric = METRIC_OPTIONS.find((option) => option.id === metric) ?? METRIC_OPTIONS[0]!;
   const activeMetricValue = getKecamatanMapValue(selectedKecamatan, metric, kecamatanList);
@@ -119,7 +132,20 @@ export function PetaSebaranWorkspace({ mapboxAccessToken }: { mapboxAccessToken?
           <RealKecamatanMap metric={metric} selectedKecamatan={selectedKecamatan} onSelectKecamatan={setSelectedKecamatan} liveData={kecamatanList} mapboxAccessToken={mapboxAccessToken} />
           <aside aria-label="Detail wilayah terpilih" aria-live="polite" className="flex min-h-[430px] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.03)]">
             <div key={`${selectedKecamatan}-${metric}`} className="map-detail-enter flex min-h-0 flex-1 flex-col"><div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4"><div><p className="text-[10px] font-extrabold uppercase tracking-[0.13em] text-emerald-700">Wilayah terpilih</p><h2 className="mt-1 text-2xl font-extrabold tracking-tight">{selectedKecamatan}</h2><p className="mt-1 text-xs text-slate-500">Pembaruan data hari ini</p></div>{showPriorityBadge && <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold text-emerald-700">PRIORITAS</span>}</div>
-            <div className="py-5"><p className="text-xs font-bold text-slate-500">{activeMetric.detailLabel}</p><p className="mt-1 text-3xl font-extrabold tracking-tight text-emerald-700">{formatMetricValue(activeMetricValue, metric)}</p><p className="mt-2 text-xs font-bold text-emerald-700">{selectedInsight.trendPercent === null ? 'Tren belum tersedia' : `↑ ${selectedInsight.trendPercent.toLocaleString('id-ID')}% dari periode sebelumnya`}</p></div>
+            <div className="py-5">
+              <p className="text-xs font-bold text-slate-500">{activeMetric.detailLabel}</p>
+              <p className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-700 break-words">
+                {formatMetricValue(activeMetricValue, metric)}
+              </p>
+              {metric === 'funds' && activeMetricValue > 0 && (
+                <p className="mt-0.5 text-xs font-semibold italic text-emerald-800 leading-snug">
+                  {terbilang(activeMetricValue)}
+                </p>
+              )}
+              <p className="mt-2 text-xs font-bold text-emerald-700">
+                {selectedInsight.trendPercent === null ? 'Tren belum tersedia' : `↑ ${selectedInsight.trendPercent.toLocaleString('id-ID')}% dari periode sebelumnya`}
+              </p>
+            </div>
             <dl className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-4 text-sm"><div className="rounded-xl bg-slate-50 px-3 py-3"><dt className="text-[11px] font-bold text-slate-500">Mustahik terbantu</dt><dd className="mt-1 font-extrabold tracking-tight">{(selectedData?.totalMustahik ?? 0).toLocaleString('id-ID')} jiwa</dd></div><div className="rounded-xl bg-slate-50 px-3 py-3"><dt className="text-[11px] font-bold text-slate-500">Program dominan</dt><dd className="mt-1 font-extrabold tracking-tight">{selectedTopProgram}</dd></div><div className="col-span-2 rounded-xl border border-amber-100 bg-amber-50 px-3 py-3"><dt className="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">Fokus tindak lanjut · {selectedInsight.dominantAsnaf}</dt><dd className="mt-1 text-xs font-semibold leading-5 text-amber-950">{selectedInsight.priorityNote}</dd></div></dl>
             <Link href={`/penyaluran/mustahik?kecamatan=${encodeURIComponent(selectedKecamatan)}`} className="mt-auto flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-bold text-white transition hover:bg-emerald-800">Buka daftar mustahik <ArrowRight className="size-4" /></Link></div>
           </aside>
@@ -127,7 +153,41 @@ export function PetaSebaranWorkspace({ mapboxAccessToken }: { mapboxAccessToken?
       </section>
 
       <section className="grid gap-4 xl:grid-cols-[minmax(0,1.12fr)_minmax(340px,.88fr)]">
-        <article aria-labelledby="program-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.03)]"><div className="flex items-center justify-between gap-3"><div><div className="flex items-center gap-2 text-emerald-700"><BarChart3 className="size-4" /><h2 id="program-title" className="text-base font-extrabold tracking-tight text-slate-950">Besaran penyaluran berdasarkan program</h2></div><p className="mt-1 text-sm text-slate-500">Alokasi nominal 5 pilar pada periode aktif.</p></div><span className="text-xs font-bold text-emerald-700">5 pilar</span></div>{showDemoInsights ? <div className="mt-5 space-y-3">{PROGRAM_ALLOCATION.map((program) => <div key={program.name} className="grid grid-cols-[minmax(106px,.72fr)_minmax(0,1.5fr)_78px] items-center gap-3 text-xs"><span className="font-bold text-slate-600">{program.name}</span><div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-600 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(program.amount / maxProgramAllocation) * 100}%` }} /></div><strong className="text-right font-extrabold text-slate-900">Rp {(program.amount / 1_000_000).toLocaleString('id-ID')} jt</strong></div>)}</div> : <p className="mt-5 py-6 text-center text-xs font-semibold text-slate-500">{aggregateMessage}</p>}</article>
+        <article aria-labelledby="program-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2 text-emerald-700">
+                <BarChart3 className="size-4" />
+                <h2 id="program-title" className="text-base font-extrabold tracking-tight text-slate-950">Besaran penyaluran berdasarkan program</h2>
+              </div>
+              <p className="mt-1 text-sm text-slate-500">Alokasi nominal 5 pilar pada periode aktif.</p>
+            </div>
+            <span className="text-xs font-bold text-emerald-700">5 pilar</span>
+          </div>
+          {showDemoInsights ? (
+            <div className="mt-5 space-y-3">
+              {PROGRAM_ALLOCATION.map((program) => (
+                <div key={program.name} className="flex flex-col gap-1 border-b border-slate-100 pb-2.5 last:border-b-0 last:pb-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-xs">
+                    <span className="font-bold text-slate-700">{program.name}</span>
+                    <strong className="font-black text-slate-900">Rp {program.amount.toLocaleString('id-ID')}</strong>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-slate-100 my-0.5">
+                    <div
+                      className="h-full rounded-full bg-emerald-600 transition-[width] duration-300 motion-reduce:transition-none"
+                      style={{ width: `${(program.amount / maxProgramAllocation) * 100}%` }}
+                    />
+                  </div>
+                  <p className="text-[10px] sm:text-[11px] italic text-emerald-800 font-semibold text-right leading-tight">
+                    {terbilang(program.amount)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-5 py-6 text-center text-xs font-semibold text-slate-500">{aggregateMessage}</p>
+          )}
+        </article>
         <article aria-labelledby="asnaf-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.03)]"><div className="flex items-center justify-between gap-3"><div><div className="flex items-center gap-2 text-emerald-700"><HeartHandshake className="size-4" /><h2 id="asnaf-title" className="text-base font-extrabold tracking-tight text-slate-950">Sebaran mustahik per asnaf</h2></div><p className="mt-1 text-sm text-slate-500">Komposisi penerima untuk wilayah terpilih.</p></div><UsersRound className="size-5 text-emerald-600" /></div>{showDemoInsights ? <dl className="mt-5 grid grid-cols-2 gap-3">{ASNAF_DISTRIBUTION.map((asnaf) => <div key={asnaf.name} className="rounded-xl bg-slate-50 px-3 py-3"><dt className="text-xs font-bold text-slate-500">{asnaf.name}</dt><dd className="mt-1 flex items-baseline gap-1"><span className="text-lg font-extrabold tracking-tight">{asnaf.count}</span><span className="text-[11px] font-bold text-emerald-700">· {asnaf.percentage}%</span></dd></div>)}</dl> : <p className="mt-5 py-6 text-center text-xs font-semibold text-slate-500">{aggregateMessage.replace('program', 'komposisi asnaf')}</p>}</article>
       </section>
     </div>

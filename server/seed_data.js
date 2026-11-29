@@ -137,7 +137,8 @@ export function generateMustahikSeed() {
       const recommendedAmount = baseAmount + (idCounter % 4) * 500000;
       const approvedAmount = (stage === 'Diajukan' || stage === 'Verifikasi Administrasi' || stage === 'Ditolak') ? 0 : recommendedAmount;
 
-      const fileNo = `MST-202608-${String(idCounter).padStart(4, '0')}`;
+      const fileNo = `BAZ.KT-2-PK-261011-${String(idCounter).padStart(4, '0')}`;
+      const registrationCode = fileNo;
       const receivedDate = `2026-08-${String((idCounter % 24) + 1).padStart(2, '0')}`;
       const surveyDate = (stage !== 'Diajukan' && stage !== 'Verifikasi Administrasi') ? `2026-08-${String((idCounter % 20) + 5).padStart(2, '0')}` : null;
       const mpzisDate = (stage === 'Persetujuan MPZIS' || stage.startsWith('Pengajuan') || stage === 'Penyaluran Selesai') ? `2026-08-${String((idCounter % 15) + 10).padStart(2, '0')}` : null;
@@ -160,6 +161,7 @@ export function generateMustahikSeed() {
       list.push({
         id: idCounter,
         file_no: fileNo,
+        registration_code: registrationCode,
         received_date: receivedDate,
         name,
         applicant_status: 'Perorangan',

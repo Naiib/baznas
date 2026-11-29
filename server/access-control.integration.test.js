@@ -16,7 +16,7 @@ process.env.UPLOAD_DIR = uploadDir;
 process.env.DATABASE_URL = 'postgresql://test:test@127.0.0.1:1/test';
 
 const { default: app, buildCorsOptions, memoryCache } = await import('./index.js');
-const { initDb } = await import('./db.js');
+const { getDb, initDb } = await import('./db.js');
 
 let server;
 let baseUrl;
@@ -93,6 +93,10 @@ function tokenFor(role) {
   return jwt.sign({ id: `user-${role}`, name: `User ${role}`, role }, JWT_SECRET, { expiresIn: '5m' });
 }
 
+function tokenForActor(actor) {
+  return jwt.sign(actor, JWT_SECRET, { expiresIn: '5m' });
+}
+
 async function request(route, { token, ...options } = {}) {
   const headers = new Headers(options.headers);
   if (token) headers.set('Authorization', `Bearer ${token}`);
@@ -126,6 +130,27 @@ test('rejects surveyor access to a PPD mutation', async () => {
 test('allows an administrator to read cache diagnostics', async () => {
   const response = await request('/api/cache/stats', { token: tokenFor('admin') });
   assert.equal(response.status, 200);
+});
+
+test('Pimpinan sees masked mustahik PII; Super Admin break-glass requires and records justification', async () => {
+  const mockedAuditWriter = app.locals.dataAccessRepository.appendActivityLog;
+  app.locals.dataAccessRepository.appendActivityLog = undefined;
+  app.locals.dataAccessRepository.listMustahik = async () => [{ id: 123, name: 'Private Name', nik: '1234567890123456', phone: '081234567890', program: 'Test' }];
+  const pimpinan = await request('/api/mustahik?probe=pimpinan-pii', { token: tokenForActor({ id: 900001, role: 'pimpinan', division: 'Penyaluran', level: 'pimpinan' }) });
+  assert.equal(pimpinan.status, 200);
+  const masked = await pimpinan.json();
+  assert.equal(masked.data[0].nik, '[TERMASKING]');
+  assert.equal(masked.data[0].phone, '[TERMASKING]');
+  assert.equal(masked.data[0].name, '[TERMASKING]');
+
+  const noReason = await request('/api/mustahik?probe=admin-pii&pii=raw', { token: tokenFor('admin') });
+  assert.equal(noReason.status, 422);
+  const raw = await request('/api/mustahik?probe=admin-pii&pii=raw&justification=urgent%20identity%20verification', { token: tokenFor('admin') });
+  assert.equal(raw.status, 200);
+  assert.equal((await raw.json()).data[0].nik, '1234567890123456');
+  const audit = await (await getDb()).get("SELECT description FROM activity_logs WHERE action_type='PII_BREAK_GLASS_READ' ORDER BY id DESC LIMIT 1");
+  assert.match(audit.description, /urgent identity verification/);
+  app.locals.dataAccessRepository.appendActivityLog = mockedAuditWriter;
 });
 
 test('allows only an administrator to promote a Penyaluran leader', async () => {
@@ -223,6 +248,7 @@ test('mustahik list applies Finance PPD scope in the repository query', async ()
     assert.equal(receivedFilters.ppd_only, true);
     assert.equal((await request('/api/mustahik?scope-list-penyaluran=1', { token: tokenFor('penyaluran') })).status, 200);
     assert.equal(receivedFilters.ppd_only, false);
+    assert.equal(receivedFilters.assigned_user_id, 'user-penyaluran');
     assert.equal((await request('/api/mustahik?scope-list-anon=1')).status, 401);
     assert.equal((await request('/api/mustahik?scope-list-role=1', { token: tokenFor('penerimaan') })).status, 403);
   } finally {
@@ -252,6 +278,112 @@ test('mustahik detail applies PPD scope and hides out-of-scope existence', async
     assert.equal(optionsSeen.at(-1).options.ppdOnly, false);
   } finally {
     repository.getMustahikById = original;
+  }
+});
+
+test('mustahik detail scopes Staff/PIC to their active Penyaluran case assignments', async () => {
+  const repository = app.locals.dataAccessRepository;
+  const original = repository.getMustahikById;
+  const calls = [];
+  repository.getMustahikById = async (id, options) => {
+    calls.push({ id, options });
+    if (options.assignedUserId != null && !(Number(id) === 101 && Number(options.assignedUserId) === 7)) return null;
+    return { id: Number(id), name: 'Synthetic case' };
+  };
+  try {
+    const staff = (id, level) => tokenForActor({ id, role: 'penyaluran', division: 'Penyaluran', level });
+    assert.equal((await request('/api/mustahik/101?scope-detail-staff=1', { token: staff(7, 'staff') })).status, 200);
+    const unassigned = await request('/api/mustahik/102?scope-detail-unassigned=1', { token: staff(7, 'staff') });
+    assert.equal(unassigned.status, 404);
+    assert.equal((await unassigned.text()).includes('Synthetic case'), false);
+    assert.equal((await request('/api/mustahik/101?scope-detail-other=1', { token: staff(8, 'pic') })).status, 404);
+    assert.equal((await request('/api/mustahik/102?scope-detail-manager=1', { token: staff(9, 'manager') })).status, 200);
+    assert.equal((await request('/api/mustahik/102?scope-detail-super=1', { token: staff(10, 'super_admin') })).status, 200);
+    assert.equal(calls[0].options.assignedUserId, 7);
+    assert.equal(calls[2].options.assignedUserId, 8);
+    assert.equal(calls[3].options.assignedUserId, undefined);
+    assert.equal(calls[4].options.assignedUserId, undefined);
+  } finally {
+    repository.getMustahikById = original;
+  }
+});
+
+test('Penyaluran transaction journal applies actor assignment server-side and preserves division policy', async () => {
+  const repository = app.locals.dataAccessRepository;
+  const original = repository.listPenyaluranTransactions;
+  const calls = [];
+  repository.listPenyaluranTransactions = async (filters) => {
+    calls.push(filters);
+    const allRows = [
+      { id: 1, assigned_user_id: 7 },
+      { id: 2, assigned_user_id: 8 },
+      { id: 3, assigned_user_id: null },
+    ];
+    return filters.assigned_user_id == null ? allRows : allRows.filter((row) => row.assigned_user_id === Number(filters.assigned_user_id));
+  };
+  try {
+    const token = (id, level, division = 'Penyaluran', role = 'penyaluran') => tokenForActor({ id, role, division, level });
+    const staffRes = await request('/api/penyaluran/transaksi?scope-journal-staff=1&assigned_user_id=8&owner_id=8', { token: token(7, 'staff') });
+    assert.deepEqual((await staffRes.json()).data.map((row) => row.id), [1]);
+    const picRes = await request('/api/penyaluran/transaksi?scope-journal-pic=1', { token: token(8, 'pic') });
+    assert.deepEqual((await picRes.json()).data.map((row) => row.id), [2]);
+    const managerRes = await request('/api/penyaluran/transaksi?scope-journal-manager=1', { token: token(9, 'manager') });
+    assert.equal((await managerRes.json()).data.length, 3);
+    const superRes = await request('/api/penyaluran/transaksi?scope-journal-super=1', { token: token(10, 'super_admin') });
+    assert.equal((await superRes.json()).data.length, 3);
+    assert.equal((await request('/api/penyaluran/transaksi?scope-journal-division=1', { token: token(11, 'staff', 'Penerimaan', 'penerimaan') })).status, 403);
+    assert.equal(calls[0].assigned_user_id, 7);
+    assert.equal(calls[1].assigned_user_id, 8);
+    assert.equal(calls[2].assigned_user_id, undefined);
+    assert.equal(calls[3].assigned_user_id, undefined);
+  } finally {
+    repository.listPenyaluranTransactions = original;
+  }
+});
+
+test('Penyaluran transaction journal does not cache across effective level or division changes', async () => {
+  const repository = app.locals.dataAccessRepository;
+  const original = repository.listPenyaluranTransactions;
+  const calls = [];
+  repository.listPenyaluranTransactions = async (filters) => {
+    calls.push(filters);
+    const allRows = [
+      { id: 1, assigned_user_id: 77 },
+      { id: 2, assigned_user_id: 88 },
+    ];
+    return filters.assigned_user_id == null
+      ? allRows
+      : allRows.filter((row) => row.assigned_user_id === Number(filters.assigned_user_id));
+  };
+
+  try {
+    const route = '/api/penyaluran/transaksi?cache-principal-transition=1';
+    const actorToken = (level, division = 'Penyaluran') => tokenForActor({
+      id: 77,
+      role: 'penyaluran',
+      division,
+      level,
+    });
+
+    const staffResponse = await request(route, { token: actorToken('staff') });
+    assert.deepEqual((await staffResponse.json()).data.map((row) => row.id), [1]);
+    assert.equal(staffResponse.headers.get('x-cache'), null);
+
+    const managerResponse = await request(route, { token: actorToken('manager') });
+    assert.deepEqual((await managerResponse.json()).data.map((row) => row.id), [1, 2]);
+    assert.equal(managerResponse.headers.get('x-cache'), null);
+
+    const switchedDivision = await request(route, { token: actorToken('manager', 'Penerimaan') });
+    assert.equal(switchedDivision.status, 403);
+
+    const staffAgain = await request(route, { token: actorToken('pic') });
+    assert.deepEqual((await staffAgain.json()).data.map((row) => row.id), [1]);
+    assert.equal(calls.length, 3);
+    assert.equal(calls[0].assigned_user_id, 77);
+    assert.equal(calls[1].assigned_user_id, undefined);
+    assert.equal(calls[2].assigned_user_id, 77);
+  } finally {
+    repository.listPenyaluranTransactions = original;
   }
 });
 
@@ -472,4 +604,92 @@ test('P0 endpoints reject unauthorized roles fail-closed', async () => {
     body: JSON.stringify({ note: 'Unauthorized attempt' }),
   });
   assert.ok([403, 503].includes(staffFinApprove.status));
+});
+
+test('Scope Boundary: Audit role is strictly READ-ONLY across all operational routes', async () => {
+  const auditToken = tokenForActor({ id: 'audit-1', role: 'audit', level: 'audit', division: 'Satuan Pengawas Internal' });
+
+  // 1. Audit attempts a POST mutation on an operational route -> must receive 403 AUDIT_READ_ONLY_ENFORCED
+  const mutationResponse = await request('/api/penerimaan/transaksi/manual', {
+    method: 'POST',
+    token: auditToken,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ muzakki_name: 'Audit Tamper Attempt' }),
+  });
+  assert.equal(mutationResponse.status, 403);
+  const mutationBody = await mutationResponse.json();
+  assert.equal(mutationBody.code, 'AUDIT_READ_ONLY_ENFORCED');
+
+  // 2. Audit can read operational resources across divisions
+  const statsResponse = await request('/api/mustahik/stats', { token: auditToken });
+  assert.equal(statsResponse.status, 200);
+});
+
+test('Scope Boundary: Pimpinan reads operational reports across divisions', async () => {
+  const pimpinanToken = tokenForActor({ id: 'pimpinan-1', role: 'pimpinan', level: 'pimpinan', division: 'Pimpinan BAZNAS' });
+  const response = await request('/api/mustahik/stats', { token: pimpinanToken });
+  assert.equal(response.status, 200);
+});
+
+test('Super Admin User Management HTTP Endpoints: Create, Edit, Delete Level 1-5 accounts', async () => {
+  const adminToken = tokenFor('admin');
+  const staffToken = tokenFor('penyaluran');
+
+  // 1. Non-admin cannot create users
+  const forbiddenCreate = await request('/api/auth/users', {
+    method: 'POST',
+    token: staffToken,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Hacker', email: 'hacker@baznas.go.id' }),
+  });
+  assert.equal(forbiddenCreate.status, 403);
+
+  // 2. Admin creates a new Level 1 Staff user
+  const createRes = await request('/api/auth/users', {
+    method: 'POST',
+    token: adminToken,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Staf Lapangan Baru',
+      email: 'staflapangan@baznas.go.id',
+      password: 'password123',
+      level: 'staff',
+      division: 'Penyaluran',
+    }),
+  });
+  assert.equal(createRes.status, 201);
+  const createdBody = await createRes.json();
+  assert.equal(createdBody.success, true);
+  assert.ok(createdBody.data.id);
+  const newUserId = createdBody.data.id;
+
+  // 3. Admin updates the user (promote to Level 2 PIC)
+  const updateRes = await request(`/api/auth/users/${newUserId}`, {
+    method: 'PUT',
+    token: adminToken,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Staf Lapangan Promoted',
+      level: 'pic',
+      division: 'Penyaluran',
+    }),
+  });
+  assert.equal(updateRes.status, 200);
+  const updatedBody = await updateRes.json();
+  assert.equal(updatedBody.data.level, 'pic');
+  assert.equal(updatedBody.data.name, 'Staf Lapangan Promoted');
+
+  // 4. Admin deletes the user
+  const deleteRes = await request(`/api/auth/users/${newUserId}`, {
+    method: 'DELETE',
+    token: adminToken,
+  });
+  assert.equal(deleteRes.status, 200);
+
+  // 5. Safeguard: Admin cannot delete admin account
+  const deleteAdminRes = await request('/api/auth/users/1', {
+    method: 'DELETE',
+    token: adminToken,
+  });
+  assert.equal(deleteAdminRes.status, 400);
 });

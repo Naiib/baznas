@@ -97,6 +97,63 @@ describe('ConceptThreeDashboard', () => {
 
     expect(screen.getByRole('heading', { name: 'Pinang' })).toBeInTheDocument();
     expect(screen.getByText(/0 mustahik · Belum ada data/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Tangerang Peduli/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Tangerang Peduli$/i)).not.toBeInTheDocument();
+  });
+
+  it('connects the region selector to map selection and its summary', async () => {
+    render(<ConceptThreeDashboard />);
+    await screen.findByRole('tab', { name: /Ringkasan Eksekutif/ });
+    fireEvent.change(screen.getByLabelText('Telusuri wilayah'), { target: { value: 'Pinang' } });
+    expect(screen.getByRole('heading', { name: 'Pinang' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Telusuri wilayah')).toHaveValue('Pinang');
+  });
+
+  it('parses JSON locally and rejects malformed content even with a supported extension', async () => {
+    render(<ConceptThreeDashboard />);
+    await screen.findByRole('tab', { name: /Ringkasan Eksekutif/ });
+    const input = screen.getByLabelText('Pilih file impor') as HTMLInputElement;
+    const valid = new File(['[{"kecamatan":"Pinang","jumlah":3}]'], 'data.json', { type: 'application/json' });
+    Object.defineProperty(valid, 'text', { value: async () => '[{"kecamatan":"Pinang","jumlah":3}]' });
+    fireEvent.change(input, { target: { files: [valid] } });
+    expect(await screen.findByLabelText('Pratinjau impor lokal')).toHaveTextContent('Pinang');
+    expect(screen.getByRole('status')).toHaveTextContent('Tidak ada data dikirim ke server');
+
+    const invalid = new File(['not json'], 'bad.json', { type: 'application/json' });
+    Object.defineProperty(invalid, 'text', { value: async () => 'not json' });
+    fireEvent.change(input, { target: { files: [invalid] } });
+    expect(await screen.findByRole('status')).toHaveTextContent('File tidak dapat dipratinjau');
+    expect(screen.queryByLabelText('Pratinjau impor lokal')).not.toBeInTheDocument();
+  });
+
+  it('keeps commas and escaped quotes inside quoted CSV fields in the local preview', async () => {
+    render(<ConceptThreeDashboard />);
+    await screen.findByRole('tab', { name: /Ringkasan Eksekutif/ });
+    const input = screen.getByLabelText('Pilih file impor') as HTMLInputElement;
+    const csv = 'nama,keterangan\r\nA,"B, C dan ""D"""\r\n';
+    const file = new File([csv], 'data.csv', { type: 'text/csv' });
+    Object.defineProperty(file, 'text', { value: async () => csv });
+
+    fireEvent.change(input, { target: { files: [file] } });
+
+    const preview = await screen.findByLabelText('Pratinjau impor lokal');
+    expect(preview).toHaveTextContent('B, C dan "D"');
+    expect(screen.getByRole('status')).toHaveTextContent('Tidak ada data dikirim ke server');
+  });
+
+  it.each([
+    ['unclosed quote', 'nama,keterangan\nA,"B, C'],
+    ['unexpected quote', 'nama,keterangan\nA,B"C'],
+    ['inconsistent record width', 'nama,keterangan\nA,B,C'],
+  ])('rejects malformed CSV (%s) without showing a partial preview', async (_description, content) => {
+    render(<ConceptThreeDashboard />);
+    await screen.findByRole('tab', { name: /Ringkasan Eksekutif/ });
+    const input = screen.getByLabelText('Pilih file impor') as HTMLInputElement;
+    const file = new File([content], 'bad.csv', { type: 'text/csv' });
+    Object.defineProperty(file, 'text', { value: async () => content });
+
+    fireEvent.change(input, { target: { files: [file] } });
+
+    expect(await screen.findByRole('status')).toHaveTextContent('File tidak dapat dipratinjau');
+    expect(screen.queryByLabelText('Pratinjau impor lokal')).not.toBeInTheDocument();
   });
 });

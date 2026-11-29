@@ -125,7 +125,13 @@ async function createP0DatabaseFromPool(pool, { instrumentTransactions = false, 
   if (!schemaCreated) await db.exec(`
     CREATE TABLE mustahik (
       id SERIAL PRIMARY KEY, file_no TEXT, received_date TEXT, name TEXT, applicant_status TEXT,
-      beneficiary_name TEXT, nik TEXT, kk_number TEXT, phone TEXT, marital_status TEXT,
+      beneficiary_name TEXT, applicant_type TEXT, applicant_name TEXT, applicant_phone TEXT, has_previous_application BOOLEAN,
+      previous_application_year INTEGER, desil_score INTEGER, beneficiary_nik TEXT, beneficiary_kk TEXT, beneficiary_phone TEXT,
+      sub_program TEXT, income_notes TEXT, economic_condition_description TEXT, debt_or_need_amount NUMERIC,
+      electricity_power TEXT, bank_recipient_type TEXT, bank_account TEXT, registration_code TEXT UNIQUE,
+      phone_verification_status TEXT DEFAULT 'pending', phone_verified_at TIMESTAMPTZ,
+      field_assessment_status TEXT DEFAULT 'pending', field_assessed_at TIMESTAMPTZ, had_kifayah_status TEXT DEFAULT 'pending',
+      nik TEXT, kk_number TEXT, phone TEXT, marital_status TEXT,
       monthly_income NUMERIC DEFAULT 0, monthly_expense NUMERIC DEFAULT 0, remaining_income NUMERIC DEFAULT 0,
       recommended_amount NUMERIC DEFAULT 0,
       application_count INTEGER DEFAULT 1, beneficiary_count INTEGER DEFAULT 1, program TEXT,
@@ -189,8 +195,13 @@ async function createP0DatabaseFromPool(pool, { instrumentTransactions = false, 
     CREATE TABLE mustahik_case_assignments (id SERIAL PRIMARY KEY, mustahik_id INTEGER, user_id INTEGER, assignment_role TEXT, assigned_by_id INTEGER, assigned_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP, ended_at TIMESTAMPTZ);
     CREATE TABLE users (
       id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT, role TEXT NOT NULL,
-      level TEXT, division TEXT, is_active BOOLEAN NOT NULL DEFAULT TRUE,
+      level TEXT, division TEXT, capabilities TEXT NOT NULL DEFAULT '[]', is_active BOOLEAN NOT NULL DEFAULT TRUE,
       created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE TABLE mustahik_change_events (
+      id SERIAL PRIMARY KEY, mustahik_id INTEGER NOT NULL, field_name TEXT NOT NULL,
+      old_value TEXT, new_value TEXT, actor_id INTEGER, actor_level TEXT, actor_division TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     -- pg-mem does not materialize SERIAL sequences, while PostgreSQL does.
     -- Define the two service-owned allocators explicitly so local tests use

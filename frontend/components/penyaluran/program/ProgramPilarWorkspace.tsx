@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/api/client';
+import { terbilang } from '@/lib/public-portal/currency';
 import type { PilarProgramData } from '@/lib/api/types';
 import {
   Users,
@@ -75,19 +76,15 @@ interface PilarCardData {
   }[];
 }
 
-const formatMiliar = (value: number) =>
-  `Rp ${(value / 1_000_000_000).toLocaleString('id-ID', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} M`;
+const formatMiliar = (value: number) => `Rp ${Math.round(value || 0).toLocaleString('id-ID')}`;
 
 const PILAR_CARDS: PilarCardData[] = [
   {
     id: 'cerdas',
     pilarNum: '1',
-    name: 'Tangerang Cerdas',
+    name: 'Cerdas (Pendidikan)',
     category: 'Pendidikan & Beasiswa',
-    amount: 'Rp 8,62 M',
+    amount: 'Rp 8.620.000.000',
     rawAmount: 8_620_000_000,
     rawBudget: 11_800_000_000,
     percentage: 73,
@@ -107,7 +104,7 @@ const PILAR_CARDS: PilarCardData[] = [
       successValue: '8.660',
       successRate: '88%',
       avgLabel: 'Rata-rata Beasiswa',
-      avgValue: 'Rp 875 rb',
+      avgValue: 'Rp 875.000',
       progLabel: 'Sub-Program Aktif',
       progValue: '14 Program',
       districtLabel: 'Kecamatan Terjangkau',
@@ -144,18 +141,18 @@ const PILAR_CARDS: PilarCardData[] = [
       { rank: 5, name: 'Periuk', count: '1.150', pct: '12%' },
     ],
     subPrograms: [
-      { code: 'TC-01', name: 'Beasiswa Satu Keluarga Satu Sarjana (SKSS)', pic: 'Divisi Pendidikan & UPZ', status: 'Berjalan', nextMilestone: '10 Sep 2026', mustahik: '1.200', realized: 'Rp 2,95 M', pct: 84 },
-      { code: 'TC-02', name: 'Penebusan Ijazah & Tunggakan SPP Siswa Dhuafa', pic: 'Divisi Pendidikan', status: 'Berjalan', nextMilestone: '15 Sep 2026', mustahik: '4.200', realized: 'Rp 2,65 M', pct: 83 },
-      { code: 'TC-03', name: 'Insentif Guru Ngaji & Marbot Al-Qur’an', pic: 'Bidang Penyaluran', status: 'Berjalan', nextMilestone: '25 Agu 2026', mustahik: '3.100', realized: 'Rp 2,15 M', pct: 72 },
-      { code: 'TC-04', name: 'Digitalisasi Lab Komputer Santri Pesantren', pic: 'Divisi Pendidikan & IT', status: 'Berjalan', nextMilestone: '30 Sep 2026', mustahik: '1.342', realized: 'Rp 0,87 M', pct: 64 },
+      { code: 'TC-01', name: 'Beasiswa Satu Keluarga Satu Sarjana (SKSS)', pic: 'AIDA (Divisi Pendidikan)', status: 'Berjalan', nextMilestone: '10 Sep 2026', mustahik: '1.200', realized: 'Rp 2.950.000.000', pct: 84 },
+      { code: 'TC-02', name: 'Penebusan Ijazah & Tunggakan SPP Siswa Dhuafa', pic: 'AIDA (Divisi Pendidikan & Tebus Ijazah)', status: 'Berjalan', nextMilestone: '15 Sep 2026', mustahik: '4.200', realized: 'Rp 2.650.000.000', pct: 83 },
+      { code: 'TC-03', name: 'Insentif Guru Ngaji & Marbot Al-Qur’an', pic: 'Bidang Penyaluran', status: 'Berjalan', nextMilestone: '25 Agu 2026', mustahik: '3.100', realized: 'Rp 2.150.000.000', pct: 72 },
+      { code: 'TC-04', name: 'Digitalisasi Lab Komputer Santri Pesantren', pic: 'Divisi Pendidikan & IT', status: 'Berjalan', nextMilestone: '30 Sep 2026', mustahik: '1.342', realized: 'Rp 870.000.000', pct: 64 },
     ],
   },
   {
     id: 'makmur',
     pilarNum: '2',
-    name: 'Tangerang Makmur',
+    name: 'Makmur (Ekonomi)',
     category: 'Pemberdayaan Ekonomi & UMKM',
-    amount: 'Rp 7,48 M',
+    amount: 'Rp 7.480.000.000',
     rawAmount: 7_480_000_000,
     rawBudget: 11_300_000_000,
     percentage: 66,
@@ -175,7 +172,7 @@ const PILAR_CARDS: PilarCardData[] = [
       successValue: '6.561',
       successRate: '79%',
       avgLabel: 'Rata-rata Modal',
-      avgValue: 'Rp 900 rb',
+      avgValue: 'Rp 900.000',
       progLabel: 'Sub-Program Aktif',
       progValue: '12 Program',
       districtLabel: 'Kecamatan Terjangkau',
@@ -211,18 +208,18 @@ const PILAR_CARDS: PilarCardData[] = [
       { rank: 5, name: 'Larangan', count: '1.120', pct: '13%' },
     ],
     subPrograms: [
-      { code: 'TM-01', name: 'Bantuan Modal Usaha Bergulir Z-Mart', pic: 'Divisi Pemberdayaan', status: 'Berjalan', nextMilestone: '12 Sep 2026', mustahik: '3.400', realized: 'Rp 2,45 M', pct: 77 },
-      { code: 'TM-02', name: 'Gerobak Kuliner Berkah & Booth Usaha', pic: 'Divisi Pemberdayaan', status: 'Berjalan', nextMilestone: '18 Sep 2026', mustahik: '2.100', realized: 'Rp 1,85 M', pct: 71 },
-      { code: 'TM-03', name: 'Pelatihan Vokasi & Bengkel Z-Auto', pic: 'Divisi Pelatihan', status: 'Berjalan', nextMilestone: '22 Sep 2026', mustahik: '1.600', realized: 'Rp 1,35 M', pct: 61 },
-      { code: 'TM-04', name: 'Binaan Pertanian & Perikanan Perkotaan', pic: 'Divisi Pemberdayaan', status: 'Berjalan', nextMilestone: '30 Sep 2026', mustahik: '1.206', realized: 'Rp 0,82 M', pct: 45 },
+      { code: 'TM-01', name: 'Bantuan Modal Usaha Bergulir Z-Mart', pic: 'HAIDAR (Divisi Pemberdayaan)', status: 'Berjalan', nextMilestone: '12 Sep 2026', mustahik: '3.400', realized: 'Rp 2.450.000.000', pct: 77 },
+      { code: 'TM-02', name: 'Gerobak Kuliner Berkah & Booth Usaha', pic: 'HAIDAR (Divisi Pemberdayaan & Modal Usaha)', status: 'Berjalan', nextMilestone: '18 Sep 2026', mustahik: '2.100', realized: 'Rp 1.850.000.000', pct: 71 },
+      { code: 'TM-03', name: 'Pelatihan Vokasi & Bengkel Z-Auto', pic: 'Divisi Pelatihan', status: 'Berjalan', nextMilestone: '22 Sep 2026', mustahik: '1.600', realized: 'Rp 1.350.000.000', pct: 61 },
+      { code: 'TM-04', name: 'Binaan Pertanian & Perikanan Perkotaan', pic: 'Divisi Pemberdayaan', status: 'Berjalan', nextMilestone: '30 Sep 2026', mustahik: '1.206', realized: 'Rp 820.000.000', pct: 45 },
     ],
   },
   {
     id: 'sehat',
     pilarNum: '3',
-    name: 'Tangerang Sehat',
+    name: 'Sehat (Kesehatan)',
     category: 'Kesehatan & Layanan Medis',
-    amount: 'Rp 9,21 M',
+    amount: 'Rp 9.210.000.000',
     rawAmount: 9_210_000_000,
     rawBudget: 11_000_000_000,
     percentage: 84,
@@ -242,7 +239,7 @@ const PILAR_CARDS: PilarCardData[] = [
       successValue: '8.921',
       successRate: '72%',
       avgLabel: 'Rata-rata Bantuan',
-      avgValue: 'Rp 744 rb',
+      avgValue: 'Rp 744.000',
       progLabel: 'Sub-Program Aktif',
       progValue: '18 Program',
       districtLabel: 'Kecamatan Terjangkau',
@@ -280,18 +277,18 @@ const PILAR_CARDS: PilarCardData[] = [
       { rank: 5, name: 'Periuk', count: '1.221', pct: '10%' },
     ],
     subPrograms: [
-      { code: 'TS-01', name: 'Klinik Mustahik (Layanan Primer & Obat)', pic: 'UPZ Kesehatan & Klinik', status: 'Berjalan', nextMilestone: '30 Agu 2026', mustahik: '4.982', realized: 'Rp 3,42 M', pct: 82 },
-      { code: 'TS-02', name: 'Bantuan Pengobatan & Operasi di RSU Mitra', pic: 'UPZ Kesehatan', status: 'Berjalan', nextMilestone: '05 Sep 2026', mustahik: '3.765', realized: 'Rp 2,68 M', pct: 84 },
-      { code: 'TS-03', name: 'Intervensi Gizi Ibu Hamil & Balita Stunting', pic: 'PKK & UPZ Kesehatan', status: 'Berjalan', nextMilestone: '12 Sep 2026', mustahik: '2.143', realized: 'Rp 1,56 M', pct: 79 },
-      { code: 'TS-04', name: 'Layanan Ambulans Medis Gratis 24 Jam', pic: 'Divisi Relawan & BTB', status: 'Berjalan', nextMilestone: '01 Sep 2026', mustahik: '1.484', realized: 'Rp 0,89 M', pct: 91 },
+      { code: 'TS-01', name: 'Klinik Mustahik (Layanan Primer & Obat)', pic: 'AZHARI (UPZ Kesehatan & Klinik)', status: 'Berjalan', nextMilestone: '30 Agu 2026', mustahik: '4.982', realized: 'Rp 3.420.000.000', pct: 82 },
+      { code: 'TS-02', name: 'Bantuan Pengobatan & Operasi di RSU Mitra', pic: 'AZHARI (UPZ Kesehatan & Advokasi BPJS)', status: 'Berjalan', nextMilestone: '05 Sep 2026', mustahik: '3.765', realized: 'Rp 2.680.000.000', pct: 84 },
+      { code: 'TS-03', name: 'Intervensi Gizi Ibu Hamil & Balita Stunting', pic: 'PKK & UPZ Kesehatan', status: 'Berjalan', nextMilestone: '12 Sep 2026', mustahik: '2.143', realized: 'Rp 1.560.000.000', pct: 79 },
+      { code: 'TS-04', name: 'Layanan Ambulans Medis Gratis 24 Jam', pic: 'Divisi Relawan & BTB', status: 'Berjalan', nextMilestone: '01 Sep 2026', mustahik: '1.484', realized: 'Rp 890.000.000', pct: 91 },
     ],
   },
   {
     id: 'beriman',
     pilarNum: '4',
-    name: 'Tangerang Takwa',
+    name: 'Takwa (Dakwah & Advokasi)',
     category: 'Dakwah & Advokasi Keumatan',
-    amount: 'Rp 6,17 M',
+    amount: 'Rp 6.170.000.000',
     rawAmount: 6_170_000_000,
     rawBudget: 10_100_000_000,
     percentage: 61,
@@ -311,7 +308,7 @@ const PILAR_CARDS: PilarCardData[] = [
       successValue: '5.915',
       successRate: '91%',
       avgLabel: 'Rata-rata Kafalah',
-      avgValue: 'Rp 950 rb',
+      avgValue: 'Rp 950.000',
       progLabel: 'Sub-Program Aktif',
       progValue: '10 Program',
       districtLabel: 'Kecamatan Terjangkau',
@@ -347,18 +344,18 @@ const PILAR_CARDS: PilarCardData[] = [
       { rank: 5, name: 'Benda', count: '1.011', pct: '16%' },
     ],
     subPrograms: [
-      { code: 'TT-01', name: 'Renovasi Sanitasi & Wudhu Musholla', pic: 'Divisi Sarpras & Dakwah', status: 'Berjalan', nextMilestone: '14 Sep 2026', mustahik: '1.850', realized: 'Rp 2,25 M', pct: 75 },
-      { code: 'TT-02', name: 'Bimbingan Aqidah Mualaf Center', pic: 'Mualaf Center BAZNAS', status: 'Berjalan', nextMilestone: '20 Sep 2026', mustahik: '1.450', realized: 'Rp 1,48 M', pct: 68 },
-      { code: 'TT-03', name: 'Kafalah Guru Ngaji & Da’i Perkotaan', pic: 'Bidang Penyaluran', status: 'Berjalan', nextMilestone: '28 Agu 2026', mustahik: '2.100', realized: 'Rp 1,35 M', pct: 64 },
-      { code: 'TT-04', name: 'Beasiswa Santri Kader Ulama & Tahfidz', pic: 'Divisi Pendidikan', status: 'Berjalan', nextMilestone: '05 Okt 2026', mustahik: '1.101', realized: 'Rp 0,69 M', pct: 52 },
+      { code: 'TT-01', name: 'Renovasi Sanitasi & Wudhu Musholla', pic: 'Divisi Sarpras & Dakwah', status: 'Berjalan', nextMilestone: '14 Sep 2026', mustahik: '1.850', realized: 'Rp 2.250.000.000', pct: 75 },
+      { code: 'TT-02', name: 'Bimbingan Aqidah Mualaf Center', pic: 'Mualaf Center BAZNAS', status: 'Berjalan', nextMilestone: '20 Sep 2026', mustahik: '1.450', realized: 'Rp 1.480.000.000', pct: 68 },
+      { code: 'TT-03', name: 'Kafalah Guru Ngaji & Da’i Perkotaan', pic: 'Bidang Penyaluran', status: 'Berjalan', nextMilestone: '28 Agu 2026', mustahik: '2.100', realized: 'Rp 1.350.000.000', pct: 64 },
+      { code: 'TT-04', name: 'Beasiswa Santri Kader Ulama & Tahfidz', pic: 'Divisi Pendidikan', status: 'Berjalan', nextMilestone: '05 Okt 2026', mustahik: '1.101', realized: 'Rp 690.000.000', pct: 52 },
     ],
   },
   {
     id: 'peduli',
     pilarNum: '5',
-    name: 'Tangerang Peduli',
+    name: 'Peduli (Kemanusiaan)',
     category: 'Sosial & Tanggap Bencana',
-    amount: 'Rp 5,86 M',
+    amount: 'Rp 5.860.000.000',
     rawAmount: 5_860_000_000,
     rawBudget: 7_500_000_000,
     percentage: 78,
@@ -378,7 +375,7 @@ const PILAR_CARDS: PilarCardData[] = [
       successValue: '4.850',
       successRate: '89%',
       avgLabel: 'Rata-rata Bantuan',
-      avgValue: 'Rp 1,08 jt',
+      avgValue: 'Rp 1.080.000',
       progLabel: 'Sub-Program Aktif',
       progValue: '10 Program',
       districtLabel: 'Kecamatan Terjangkau',
@@ -414,13 +411,63 @@ const PILAR_CARDS: PilarCardData[] = [
       { rank: 5, name: 'Neglasari', count: '723', pct: '13%' },
     ],
     subPrograms: [
-      { code: 'TP-01', name: 'Bedah Rumah Tidak Layak Huni (RTLH)', pic: 'Divisi Tanggap Bencana', status: 'Berjalan', nextMilestone: '15 Sep 2026', mustahik: '185', realized: 'Rp 2,45 M', pct: 81 },
-      { code: 'TP-02', name: 'Paket Sembako Lansia & Dhuafa', pic: 'Bidang Penyaluran', status: 'Berjalan', nextMilestone: '25 Sep 2026', mustahik: '3.400', realized: 'Rp 1,75 M', pct: 78 },
-      { code: 'TP-03', name: 'Santunan Rutin Yatim Piatu Dhuafa', pic: 'Divisi Sosial', status: 'Berjalan', nextMilestone: '02 Sep 2026', mustahik: '1.200', realized: 'Rp 0,98 M', pct: 75 },
-      { code: 'TP-04', name: 'Dapur Umum & Tanggap Darurat Bencana', pic: 'BAZNAS Tanggap Bencana', status: 'Berjalan', nextMilestone: '30 Sep 2026', mustahik: '638', realized: 'Rp 0,68 M', pct: 68 },
+      { code: 'TP-01', name: 'Bedah Rumah Tidak Layak Huni (RTLH)', pic: 'WELLY (Bedah Rumah / RTLH & Perkim)', status: 'Berjalan', nextMilestone: '15 Sep 2026', mustahik: '185', realized: 'Rp 2.450.000.000', pct: 81 },
+      { code: 'TP-02', name: 'Paket Sembako Lansia & Dhuafa', pic: 'WELLY (Bantuan Biaya Hidup & Sembako)', status: 'Berjalan', nextMilestone: '25 Sep 2026', mustahik: '3.400', realized: 'Rp 1.750.000.000', pct: 78 },
+      { code: 'TP-03', name: 'Santunan Rutin Yatim Piatu Dhuafa', pic: 'Divisi Sosial', status: 'Berjalan', nextMilestone: '02 Sep 2026', mustahik: '1.200', realized: 'Rp 980.000.000', pct: 75 },
+      { code: 'TP-04', name: 'Dapur Umum & Tanggap Darurat Bencana', pic: 'BAZNAS Tanggap Bencana', status: 'Berjalan', nextMilestone: '30 Sep 2026', mustahik: '638', realized: 'Rp 680.000.000', pct: 68 },
     ],
   },
 ];
+
+const DEFAULT_PILAR_THEME = {
+  selectedBorder: 'border-[#008B5A]',
+  selectedBg: 'bg-white',
+  topBar: 'bg-[#008B5A]',
+  badge: 'bg-[#008B5A] text-white',
+  focusRing: 'focus-visible:ring-[#008B5A]',
+};
+
+const PILAR_THEME_STYLES: Record<string, typeof DEFAULT_PILAR_THEME> = {
+  cerdas: {
+    selectedBorder: 'border-sky-500 ring-0',
+    selectedBg: 'bg-sky-50/25',
+    topBar: 'bg-sky-500',
+    badge: 'bg-sky-600 text-white',
+    focusRing: 'focus-visible:ring-0',
+  },
+  makmur: {
+    selectedBorder: 'border-amber-500 ring-0',
+    selectedBg: 'bg-amber-50/25',
+    topBar: 'bg-amber-500',
+    badge: 'bg-amber-600 text-white',
+    focusRing: 'focus-visible:ring-0',
+  },
+  sehat: {
+    selectedBorder: 'border-[#008B5A] ring-0',
+    selectedBg: 'bg-emerald-50/25',
+    topBar: 'bg-[#008B5A]',
+    badge: 'bg-emerald-600 text-white',
+    focusRing: 'focus-visible:ring-0',
+  },
+  takwa: {
+    selectedBorder: 'border-purple-500 ring-0',
+    selectedBg: 'bg-purple-50/25',
+    topBar: 'bg-purple-500',
+    badge: 'bg-purple-600 text-white',
+    focusRing: 'focus-visible:ring-0',
+  },
+  peduli: {
+    selectedBorder: 'border-blue-600 ring-0',
+    selectedBg: 'bg-blue-50/25',
+    topBar: 'bg-blue-600',
+    badge: 'bg-blue-600 text-white',
+    focusRing: 'focus-visible:ring-0',
+  },
+};
+
+function getPilarTheme(pilarId: string) {
+  return PILAR_THEME_STYLES[pilarId] || DEFAULT_PILAR_THEME;
+}
 
 export function ProgramPilarWorkspace() {
   const [pilarCards, setPilarCards] = useState<PilarCardData[]>(PILAR_CARDS);
@@ -607,14 +654,14 @@ export function ProgramPilarWorkspace() {
                   ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
                   [nextIndex]?.focus();
               }}
-              className={`relative flex w-full min-w-[17rem] shrink-0 flex-col justify-between rounded-xl border bg-white p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 select-none lg:min-w-0 lg:w-auto ${
+              className={`relative flex min-w-[17rem] shrink-0 flex-col justify-between p-4 sm:p-5 text-left transition-all duration-300 ease-out cursor-pointer outline-none focus:outline-none ring-0 select-none ${
                 isSelected
-                  ? 'border-[#008B5A] bg-emerald-50/20 shadow-md lg:flex-[1.15]'
-                  : 'border-zinc-200/90 hover:border-zinc-300 hover:shadow-xs lg:flex-1 lg:rounded-none lg:border-l lg:border-y-0 lg:border-r-0 lg:border-zinc-200/70 lg:bg-transparent lg:shadow-none lg:hover:shadow-none first:lg:border-l-0'
+                  ? `z-10 rounded-xl ${getPilarTheme(pilar.id).selectedBorder} ${getPilarTheme(pilar.id).selectedBg} shadow-md lg:flex-[1.15] scale-[1.01] -translate-y-0.5`
+                  : 'border-zinc-200/90 hover:border-zinc-300 hover:bg-zinc-100/60 hover:-translate-y-0.5 hover:shadow-xs lg:flex-1 lg:rounded-none lg:border-l lg:border-y-0 lg:border-r-0 lg:border-zinc-200/70 lg:bg-transparent lg:shadow-none lg:hover:shadow-none first:lg:border-l-0 active:scale-[0.99]'
               }`}
             >
               {isSelected && (
-                <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl bg-[#008B5A]" />
+                <div className={`absolute top-0 left-0 right-0 h-1.5 rounded-t-2xl ${getPilarTheme(pilar.id).topBar}`} />
               )}
 
               {/* Top Row: Icon + Title + Selected Checkmark */}
@@ -626,11 +673,12 @@ export function ProgramPilarWorkspace() {
                   <div>
                     <h3 className="text-xs sm:text-sm font-extrabold text-zinc-900 leading-tight">{pilar.name}</h3>
                     <p className="text-base sm:text-lg font-black tracking-tight text-zinc-950 mt-0.5">{pilar.amount}</p>
+                    <p className="text-[10px] italic text-emerald-800 font-semibold leading-tight line-clamp-2 mt-0.5">{terbilang(pilar.rawAmount)}</p>
                   </div>
                 </div>
 
                 {isSelected && (
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#008B5A] text-white">
+                  <span className={`flex size-5 shrink-0 items-center justify-center rounded-full ${getPilarTheme(pilar.id).badge}`}>
                     <Check className="size-3 stroke-[3]" />
                   </span>
                 )}
@@ -782,15 +830,15 @@ export function ProgramPilarWorkspace() {
           </div>
 
           <div className="mt-5 grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(320px,.6fr)] lg:gap-6">
-            <article className="min-w-0 rounded-lg bg-zinc-50 p-4 sm:p-5">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <article className="min-w-0 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-xs">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between border-b border-zinc-100 pb-3">
                 <div>
-                  <h3 className="text-base font-bold text-zinc-950">Tren Penyaluran Bulanan</h3>
-                  <p className="mt-1 text-xs text-zinc-500">Realisasi dan target bulanan dalam indeks RKAT.</p>
+                  <h3 className="text-base font-bold text-zinc-950">Tren Penyaluran Bulanan: Realisasi vs Target RKAT</h3>
+                  <p className="mt-1 text-xs text-zinc-500">Perbandingan realisasi pencairan dana vs target RKAT bulanan (% ketercapaian).</p>
                 </div>
-                <div className="flex items-center gap-3 text-xs font-semibold text-zinc-500">
-                  <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[#008B5A]" />Realisasi</span>
-                  <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-amber-400" />Target</span>
+                <div className="flex items-center gap-4 text-xs font-semibold">
+                  <span className="flex items-center gap-1.5"><span className="size-3 rounded-xs bg-emerald-600" />Realisasi Penyaluran</span>
+                  <span className="flex items-center gap-1.5"><span className="size-3 rounded-xs bg-amber-400" />Target RKAT</span>
                 </div>
               </div>
 
@@ -798,27 +846,64 @@ export function ProgramPilarWorkspace() {
                 <figcaption className="sr-only">Perbandingan indeks realisasi dan target bulanan.</figcaption>
                 <ul className="sr-only">
                   {activePilarData.monthlyBars.map((bar) => (
-                    <li key={`trend-${bar.m}`}>{bar.m}: realisasi {bar.realisasi}, target {bar.target}.</li>
+                    <li key={`trend-${bar.m}`}>{bar.m}: realisasi {bar.realisasi}%, target {bar.target}%.</li>
                   ))}
                 </ul>
-                <div className="flex h-56 min-w-[560px] items-end gap-3 border-b border-zinc-200 px-1 pb-2">
-                  {activePilarData.monthlyBars.map((bar) => (
-                    <div key={bar.m} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                      <div className="relative flex h-44 w-full max-w-7 items-end justify-center">
-                        <span
-                          aria-hidden="true"
-                          className="absolute left-[-3px] right-[-3px] h-0.5 rounded-full bg-amber-400"
-                          style={{ bottom: `${Math.min(bar.target, 100)}%` }}
-                        />
-                        <span
-                          aria-hidden="true"
-                          className={`w-full rounded-t-md transition-[height] duration-500 motion-reduce:transition-none ${bar.active ? 'bg-emerald-700' : 'bg-zinc-200'}`}
-                          style={{ height: `${Math.min(bar.realisasi, 100)}%` }}
-                        />
-                      </div>
-                      <span className="text-xs font-bold text-zinc-500">{bar.m}</span>
-                    </div>
-                  ))}
+
+                <div className="relative h-60 min-w-[560px] pt-6">
+                  {/* Background grid lines */}
+                  <div className="absolute inset-0 flex flex-col justify-between pointer-events-none text-[10px] text-zinc-400 font-mono">
+                    <div className="flex items-center gap-2 border-b border-dashed border-zinc-200 w-full"><span className="w-8 shrink-0">100%</span></div>
+                    <div className="flex items-center gap-2 border-b border-dashed border-zinc-200 w-full"><span className="w-8 shrink-0">75%</span></div>
+                    <div className="flex items-center gap-2 border-b border-dashed border-zinc-200 w-full"><span className="w-8 shrink-0">50%</span></div>
+                    <div className="flex items-center gap-2 border-b border-dashed border-zinc-200 w-full"><span className="w-8 shrink-0">25%</span></div>
+                    <div className="flex items-center gap-2 border-b border-zinc-300 w-full text-zinc-600 font-bold"><span className="w-8 shrink-0">0%</span></div>
+                  </div>
+
+                  {/* Dual Bars container */}
+                  <div className="relative z-10 flex h-full items-end justify-between gap-3 pl-10 pr-2 pb-1">
+                    {activePilarData.monthlyBars.map((bar) => {
+                      const pctAchieved = Math.round((bar.realisasi / (bar.target || 1)) * 100);
+                      return (
+                        <div key={bar.m} className="group relative flex h-full flex-1 flex-col items-center justify-end">
+                          {/* Value Tag above bar */}
+                          <div className="mb-1 flex flex-col items-center">
+                            <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800 border border-emerald-200 shadow-2xs whitespace-nowrap">
+                              {bar.realisasi}%
+                            </span>
+                          </div>
+
+                          {/* Dual Bars: Realisasi & Target side by side */}
+                          <div className="flex h-36 w-full max-w-[38px] items-end justify-center gap-1">
+                            {/* Realisasi bar */}
+                            <div
+                              title={`${bar.m}: Realisasi ${bar.realisasi}% (${pctAchieved}% dari target)`}
+                              className={`w-1/2 rounded-t-md transition-all duration-300 cursor-pointer ${
+                                bar.active ? 'bg-emerald-600 group-hover:bg-emerald-700' : 'bg-emerald-500/70'
+                              }`}
+                              style={{ height: `${Math.min(bar.realisasi, 100)}%` }}
+                            />
+                            {/* Target bar */}
+                            <div
+                              title={`${bar.m}: Target RKAT ${bar.target}%`}
+                              className="w-1/2 rounded-t-md bg-amber-400 group-hover:bg-amber-500 transition-all duration-300 cursor-pointer"
+                              style={{ height: `${Math.min(bar.target, 100)}%` }}
+                            />
+                          </div>
+
+                          {/* Month Label */}
+                          <span className="mt-2 text-xs font-bold text-zinc-600 group-hover:text-zinc-950">
+                            {bar.m}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between text-xs text-zinc-500 pt-2 border-t border-zinc-100">
+                  <span>Target dan Realisasi terintegrasi dengan Rencana Kerja Anggaran Tahunan (RKAT 2026).</span>
+                  <span className="font-semibold text-emerald-700">Rata-rata Capaian: {activePilarData.percentage}%</span>
                 </div>
               </figure>
             </article>
@@ -854,17 +939,20 @@ export function ProgramPilarWorkspace() {
           <div className="bg-emerald-950 p-4 text-white sm:col-span-2 sm:p-5 xl:col-span-1">
             <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-emerald-300">Proyeksi Serapan 2026</p>
             <div className="mt-2 flex flex-wrap items-baseline gap-2">
-              <strong className="text-2xl font-black tracking-tight">{formatMiliar(projectedAmount)}</strong>
+              <strong className="text-xl sm:text-2xl font-black tracking-tight">{formatMiliar(projectedAmount)}</strong>
               <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-bold text-emerald-100">{projectedPercent}% target</span>
             </div>
+            <p className="text-[10px] italic text-emerald-300 font-medium leading-tight mt-1">{terbilang(projectedAmount)}</p>
           </div>
           <div className="bg-white p-4 sm:p-5">
             <p className="text-xs font-semibold text-zinc-500">Pagu Tahunan</p>
-            <p className="mt-2 text-lg font-black tracking-tight text-zinc-950">{formatMiliar(activePilarData.rawBudget)}</p>
+            <p className="mt-2 text-base sm:text-lg font-black tracking-tight text-zinc-950">{formatMiliar(activePilarData.rawBudget)}</p>
+            <p className="text-[10px] italic text-zinc-500 font-medium leading-tight mt-0.5">{terbilang(activePilarData.rawBudget)}</p>
           </div>
           <div className="bg-white p-4 sm:p-5">
             <p className="text-xs font-semibold text-zinc-500">Sisa Kuota</p>
-            <p className="mt-2 text-lg font-black tracking-tight text-amber-700">{formatMiliar(remainingBudget)}</p>
+            <p className="mt-2 text-base sm:text-lg font-black tracking-tight text-amber-700">{formatMiliar(remainingBudget)}</p>
+            <p className="text-[10px] italic text-amber-700/80 font-medium leading-tight mt-0.5">{terbilang(remainingBudget)}</p>
           </div>
           <div className="bg-white p-4 sm:p-5">
             <p className="text-xs font-semibold text-zinc-500">Kecamatan Terjangkau</p>

@@ -21,43 +21,43 @@ export interface MapMetricPresentation {
 export type PeriodMetricData = Record<string, { amount: number; beneficiaries: number }>;
 
 export const DEMO_KECAMATAN_DATA: Record<string, Partial<PenyaluranByKecamatan>> = {
-  Batuceper: { totalMustahik: 840, totalDisalurkan: 1250000000, desil1Count: 310, urgencyLevel: 'Tinggi', topProgram: 'Tangerang Peduli' },
-  Benda: { totalMustahik: 620, totalDisalurkan: 890000000, desil1Count: 240, urgencyLevel: 'Sedang', topProgram: 'Tangerang Cerdas' },
-  Cibodas: { totalMustahik: 1120, totalDisalurkan: 1840000000, desil1Count: 420, urgencyLevel: 'Tinggi', topProgram: 'Tangerang Sehat' },
-  Ciledug: { totalMustahik: 1350, totalDisalurkan: 2100000000, desil1Count: 510, urgencyLevel: 'Tinggi', topProgram: 'Tangerang Makmur' },
-  Cipondoh: { totalMustahik: 1480, totalDisalurkan: 2450000000, desil1Count: 560, urgencyLevel: 'Tinggi', topProgram: 'Tangerang Peduli' },
-  Jatiuwung: { totalMustahik: 780, totalDisalurkan: 1150000000, desil1Count: 290, urgencyLevel: 'Sedang', topProgram: 'Tangerang Makmur' },
-  Karangtengah: { totalMustahik: 920, totalDisalurkan: 1420000000, desil1Count: 340, urgencyLevel: 'Sedang', topProgram: 'Tangerang Cerdas' },
-  Karawaci: { totalMustahik: 1290, totalDisalurkan: 1980000000, desil1Count: 470, urgencyLevel: 'Tinggi', topProgram: 'Tangerang Sehat' },
-  Larangan: { totalMustahik: 810, totalDisalurkan: 1210000000, desil1Count: 280, urgencyLevel: 'Sedang', topProgram: 'Tangerang Peduli' },
-  Neglasari: { totalMustahik: 950, totalDisalurkan: 1380000000, desil1Count: 380, urgencyLevel: 'Tinggi', topProgram: 'Tangerang Peduli' },
-  Periuk: { totalMustahik: 890, totalDisalurkan: 1310000000, desil1Count: 320, urgencyLevel: 'Sedang', topProgram: 'Tangerang Cerdas' },
-  Pinang: { totalMustahik: 1050, totalDisalurkan: 1620000000, desil1Count: 390, urgencyLevel: 'Sedang', topProgram: 'Tangerang Makmur' },
-  Tangerang: { totalMustahik: 1240, totalDisalurkan: 1950000000, desil1Count: 450, urgencyLevel: 'Tinggi', topProgram: 'Tangerang Peduli' },
+  Batuceper: { totalMustahik: 840, totalDisalurkan: 1250000000, desil1Count: 310, urgencyLevel: 'Tinggi', topProgram: 'Peduli' },
+  Benda: { totalMustahik: 620, totalDisalurkan: 890000000, desil1Count: 240, urgencyLevel: 'Sedang', topProgram: 'Cerdas' },
+  Cibodas: { totalMustahik: 1120, totalDisalurkan: 1840000000, desil1Count: 420, urgencyLevel: 'Tinggi', topProgram: 'Sehat' },
+  Ciledug: { totalMustahik: 1350, totalDisalurkan: 2100000000, desil1Count: 510, urgencyLevel: 'Tinggi', topProgram: 'Makmur' },
+  Cipondoh: { totalMustahik: 1480, totalDisalurkan: 2450000000, desil1Count: 560, urgencyLevel: 'Tinggi', topProgram: 'Peduli' },
+  Jatiuwung: { totalMustahik: 780, totalDisalurkan: 1150000000, desil1Count: 290, urgencyLevel: 'Sedang', topProgram: 'Makmur' },
+  Karangtengah: { totalMustahik: 920, totalDisalurkan: 1420000000, desil1Count: 340, urgencyLevel: 'Sedang', topProgram: 'Cerdas' },
+  Karawaci: { totalMustahik: 1290, totalDisalurkan: 1980000000, desil1Count: 470, urgencyLevel: 'Tinggi', topProgram: 'Sehat' },
+  Larangan: { totalMustahik: 810, totalDisalurkan: 1210000000, desil1Count: 280, urgencyLevel: 'Sedang', topProgram: 'Peduli' },
+  Neglasari: { totalMustahik: 950, totalDisalurkan: 1380000000, desil1Count: 380, urgencyLevel: 'Tinggi', topProgram: 'Peduli' },
+  Periuk: { totalMustahik: 890, totalDisalurkan: 1310000000, desil1Count: 320, urgencyLevel: 'Sedang', topProgram: 'Cerdas' },
+  Pinang: { totalMustahik: 1050, totalDisalurkan: 1620000000, desil1Count: 390, urgencyLevel: 'Sedang', topProgram: 'Makmur' },
+  Tangerang: { totalMustahik: 1240, totalDisalurkan: 1950000000, desil1Count: 450, urgencyLevel: 'Tinggi', topProgram: 'Peduli' },
 };
 
 export const KECAMATAN_INSIGHTS: Record<string, KecamatanInsight> = {
-  Batuceper: { topProgram: 'Tangerang Peduli', dominantAsnaf: 'Miskin', priorityNote: 'Percepat verifikasi bantuan sosial untuk keluarga rentan.', trendPercent: 8.4 },
-  Benda: { topProgram: 'Tangerang Cerdas', dominantAsnaf: 'Fisabilillah', priorityNote: 'Lengkapi tindak lanjut pendidikan bagi penerima prioritas.', trendPercent: 6.2 },
-  Cibodas: { topProgram: 'Tangerang Sehat', dominantAsnaf: 'Miskin', priorityNote: 'Pastikan pendampingan kesehatan lansia berjalan sesuai jadwal.', trendPercent: 11.8 },
-  Ciledug: { topProgram: 'Tangerang Makmur', dominantAsnaf: 'Miskin', priorityNote: 'Validasi antrean modal usaha keluarga produktif.', trendPercent: 12.6 },
-  Cipondoh: { topProgram: 'Tangerang Peduli', dominantAsnaf: 'Fakir', priorityNote: 'Prioritaskan pencairan bantuan kebutuhan dasar.', trendPercent: 14.2 },
-  Jatiuwung: { topProgram: 'Tangerang Makmur', dominantAsnaf: 'Miskin', priorityNote: 'Jadwalkan survei lanjutan untuk pelaku usaha mikro.', trendPercent: 7.5 },
-  Karangtengah: { topProgram: 'Tangerang Cerdas', dominantAsnaf: 'Fisabilillah', priorityNote: 'Pantau kelengkapan dokumen program pendidikan.', trendPercent: 9.1 },
-  Karawaci: { topProgram: 'Tangerang Sehat', dominantAsnaf: 'Miskin', priorityNote: 'Perkuat bantuan kesehatan bagi lansia miskin.', trendPercent: 14.2 },
-  Larangan: { topProgram: 'Tangerang Peduli', dominantAsnaf: 'Fakir', priorityNote: 'Tinjau kembali cakupan bantuan kebutuhan dasar.', trendPercent: 6.8 },
-  Neglasari: { topProgram: 'Tangerang Peduli', dominantAsnaf: 'Miskin', priorityNote: 'Validasi prioritas keluarga dengan kebutuhan tertinggi.', trendPercent: 10.3 },
-  Periuk: { topProgram: 'Tangerang Cerdas', dominantAsnaf: 'Fisabilillah', priorityNote: 'Konfirmasi penerima bantuan pendidikan yang belum aktif.', trendPercent: 7.9 },
-  Pinang: { topProgram: 'Tangerang Makmur', dominantAsnaf: 'Miskin', priorityNote: 'Percepat pendampingan ekonomi untuk keluarga produktif.', trendPercent: 9.7 },
-  Tangerang: { topProgram: 'Tangerang Peduli', dominantAsnaf: 'Miskin', priorityNote: 'Selaraskan penyaluran dengan antrean bantuan prioritas.', trendPercent: 13.4 },
+  Batuceper: { topProgram: 'Peduli', dominantAsnaf: 'Miskin', priorityNote: 'Percepat verifikasi bantuan sosial untuk keluarga rentan.', trendPercent: 8.4 },
+  Benda: { topProgram: 'Cerdas', dominantAsnaf: 'Fisabilillah', priorityNote: 'Lengkapi tindak lanjut pendidikan bagi penerima prioritas.', trendPercent: 6.2 },
+  Cibodas: { topProgram: 'Sehat', dominantAsnaf: 'Miskin', priorityNote: 'Pastikan pendampingan kesehatan lansia berjalan sesuai jadwal.', trendPercent: 11.8 },
+  Ciledug: { topProgram: 'Makmur', dominantAsnaf: 'Miskin', priorityNote: 'Validasi antrean modal usaha keluarga produktif.', trendPercent: 12.6 },
+  Cipondoh: { topProgram: 'Peduli', dominantAsnaf: 'Fakir', priorityNote: 'Prioritaskan pencairan bantuan kebutuhan dasar.', trendPercent: 14.2 },
+  Jatiuwung: { topProgram: 'Makmur', dominantAsnaf: 'Miskin', priorityNote: 'Jadwalkan survei lanjutan untuk pelaku usaha mikro.', trendPercent: 7.5 },
+  Karangtengah: { topProgram: 'Cerdas', dominantAsnaf: 'Fisabilillah', priorityNote: 'Pantau kelengkapan dokumen program pendidikan.', trendPercent: 9.1 },
+  Karawaci: { topProgram: 'Sehat', dominantAsnaf: 'Miskin', priorityNote: 'Perkuat bantuan kesehatan bagi lansia miskin.', trendPercent: 14.2 },
+  Larangan: { topProgram: 'Peduli', dominantAsnaf: 'Fakir', priorityNote: 'Tinjau kembali cakupan bantuan kebutuhan dasar.', trendPercent: 6.8 },
+  Neglasari: { topProgram: 'Peduli', dominantAsnaf: 'Miskin', priorityNote: 'Validasi prioritas keluarga dengan kebutuhan tertinggi.', trendPercent: 10.3 },
+  Periuk: { topProgram: 'Cerdas', dominantAsnaf: 'Fisabilillah', priorityNote: 'Konfirmasi penerima bantuan pendidikan yang belum aktif.', trendPercent: 7.9 },
+  Pinang: { topProgram: 'Makmur', dominantAsnaf: 'Miskin', priorityNote: 'Percepat pendampingan ekonomi untuk keluarga produktif.', trendPercent: 9.7 },
+  Tangerang: { topProgram: 'Peduli', dominantAsnaf: 'Miskin', priorityNote: 'Selaraskan penyaluran dengan antrean bantuan prioritas.', trendPercent: 13.4 },
 };
 
 export const PROGRAM_ALLOCATION = [
-  { name: 'Tangerang Sehat', amount: 492_000_000 },
-  { name: 'Tangerang Peduli', amount: 394_000_000 },
-  { name: 'Tangerang Makmur', amount: 291_000_000 },
-  { name: 'Tangerang Cerdas', amount: 214_000_000 },
-  { name: 'Tangerang Takwa', amount: 149_000_000 },
+  { name: 'Sehat', amount: 492_000_000 },
+  { name: 'Peduli', amount: 394_000_000 },
+  { name: 'Makmur', amount: 291_000_000 },
+  { name: 'Cerdas', amount: 214_000_000 },
+  { name: 'Takwa', amount: 149_000_000 },
 ];
 
 export const ASNAF_DISTRIBUTION = [
@@ -68,7 +68,7 @@ export const ASNAF_DISTRIBUTION = [
 ];
 
 const DEFAULT_KECAMATAN_INSIGHT: KecamatanInsight = {
-  topProgram: 'Tangerang Peduli',
+  topProgram: 'Peduli',
   dominantAsnaf: 'Miskin',
   priorityNote: 'Tinjau kembali kebutuhan penerima di wilayah ini.',
   trendPercent: 0,

@@ -479,6 +479,18 @@ test('fresh schema and upgraded legacy schema have identical P0 PostgreSQL intro
       normalizeIntentionalLegacySnapshotNullability(upgraded.introspection).columns,
       fresh.columns,
     );
+    const freshCapabilities = fresh.columns.find(
+      (column) => column.table_name === 'users' && column.column_name === 'capabilities',
+    );
+    const upgradedCapabilities = upgraded.introspection.columns.find(
+      (column) => column.table_name === 'users' && column.column_name === 'capabilities',
+    );
+    assert.ok(freshCapabilities, 'fresh schema must define users.capabilities');
+    assert.deepEqual(upgradedCapabilities, freshCapabilities,
+      'upgraded users.capabilities must match the fresh column definition');
+    assert.equal(upgradedCapabilities.data_type, 'jsonb');
+    assert.equal(upgradedCapabilities.is_nullable, 'NO');
+    assert.equal(upgradedCapabilities.column_default, "'[]'::jsonb");
     assert.deepEqual(upgraded.introspection.checks, fresh.checks);
     assert.deepEqual(upgraded.introspection.indexes, fresh.indexes);
     assert.deepEqual(upgraded.introspection.uniqueConstraints, fresh.uniqueConstraints);

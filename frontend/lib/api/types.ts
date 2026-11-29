@@ -6,13 +6,32 @@ export interface ApiEnvelope<T> {
   count?: number;
 }
 
+export interface MustahikChangeEvent {
+  id: number | string;
+  mustahik_id: number | string;
+  actor_id: number | string | null;
+  actor_role: string | null;
+  actor_division: string | null;
+  field_name: string;
+  old_value: string | null;
+  new_value: string | null;
+  created_at: string;
+}
+
+export interface MustahikChangeHistoryResponse {
+  success: boolean;
+  data: MustahikChangeEvent[];
+  pagination: { limit: number; offset: number; total: number };
+}
+
 export interface CurrentUser {
   id: string | number;
   name: string;
   email: string;
   role: 'admin' | 'penyaluran' | 'surveyor' | 'penerimaan' | 'keuangan' | 'sdm';
   division?: string;
-  level?: 'staff' | 'leader' | 'admin';
+  level?: 'staff' | 'leader' | 'admin' | 'pic' | 'manager' | 'executor' | 'audit' | 'pimpinan' | 'super_admin' | string;
+  capabilities?: string[];
   avatar?: string;
 }
 
@@ -89,6 +108,8 @@ export interface Mustahik {
   bank_account?: string;
   bank_account_name?: string;
   rejection_reason?: string;
+  desil_score?: number | null;
+  notes?: string;
   assessments?: AssessmentRecord[];
   created_at?: string;
   updated_at?: string;
@@ -255,6 +276,8 @@ export interface MustahikDecisionPayload {
 export interface PublicApplicationResult {
   id: number | string;
   file_no: string;
+  registration_code?: string;
+  kode_registrasi?: string;
   received_date?: string;
   name?: string;
   program?: string;
@@ -289,11 +312,21 @@ export interface PublicTrackingTimelineItem {
 }
 
 export interface PublicTrackingResult {
-  mustahik: Partial<Pick<Mustahik, 'name' | 'kecamatan' | 'program' | 'asnaf' | 'status' | 'received_date'>> & Pick<Mustahik, 'file_no'>;
+  mustahik: Partial<Pick<Mustahik, 'name' | 'kecamatan' | 'program' | 'asnaf' | 'status' | 'received_date'>> & Pick<Mustahik, 'file_no'> & { registration_code?: string; kode_registrasi?: string };
   timeline?: PublicTrackingTimelineItem[];
   status?: Mustahik['status'];
   is_rejected?: boolean;
   rejection_reason?: string;
+}
+
+export interface PublicCompletenessResult {
+  file_no: string;
+  registration_code: string;
+  status: string;
+  program?: string;
+  request_title?: string;
+  missing_documents: string[];
+  complete: boolean;
 }
 
 export interface PenyaluranTransaction {

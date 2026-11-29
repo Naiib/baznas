@@ -8,9 +8,13 @@ export const P0_KNOWN_MIGRATIONS = Object.freeze([
   Object.freeze({ version: '20260913_001', checksum: 'd414bc0e6431fe295c22d4f43838815163e673d902d09698cbc4d20090cc4d38' }),
   Object.freeze({ version: '20260919_002', checksum: '3db9f368e075ee3f76ae73854d4d4811543263ee71703b9c5e7afb1972a8a4bd' }),
   Object.freeze({ version: '20260919_003', checksum: '0e00e69279cd8c60a26825a6c8650ea6b6e8194df21a154c1464552b8bc0414c' }),
+  Object.freeze({ version: '20261029_001', checksum: '80d8688e5bc44b497d0d0100befb54ad6aaeafb8587bd230446de6d81479126e' }),
+  Object.freeze({ version: '20261109_001', checksum: '148d94d5d6d6d13906bf9018cf1f6b87a2930589f2b5766016db4998f0c470ad' }),
 ]);
 export const P0_CRITICAL_OBJECTS = Object.freeze({
   constraints: Object.freeze([
+    'mustahik_applicant_type_check', 'mustahik_registration_code_check', 'mustahik_previous_year_check',
+    'mustahik_desil_score_check', 'mustahik_verification_status_check',
     'approval_decisions_evidence_grade_check', 'approval_decisions_p0_actor_snapshot_check',
     'artifact_access_events_actor_snapshot_check', 'artifact_approvals_actor_snapshot_check',
     'artifact_file_kind_check', 'artifact_file_size_check', 'assessments_p0_child_count_check',
@@ -25,6 +29,7 @@ export const P0_CRITICAL_OBJECTS = Object.freeze({
     'ppd_source_check', 'ppd_status_check', 'recipient_confirmation_method_check',
   ]),
   indexes: Object.freeze([
+    'uq_mustahik_registration_code',
     'uq_active_case_assignment', 'uq_active_ppd_payment', 'uq_active_recipient_confirmation', 'uq_artifact_approval_step',
     'uq_assessments_active_revision', 'uq_assessments_revision', 'uq_mpzis_active_form_number', 'uq_mpzis_active_revision',
     'uq_mpzis_form_revision', 'uq_mpzis_revision', 'uq_ppd_active_form_number', 'uq_ppd_active_ppd_number',
@@ -87,7 +92,13 @@ const DUPLICATE_IDENTIFIER_CANDIDATES = Object.freeze({
   ppd: ['form_number', 'ppd_number', 'transaction_number'],
 });
 export const P0_SCHEMA_CONTRACT = Object.freeze({
-  mustahik: ['workflow_mode', 'workflow_version', 'created_by_id', 'legacy_status_snapshot', 'p0_reconciled_at', 'p0_reconciled_by', 'archived_at', 'archived_by_id', 'archive_reason'],
+  mustahik: [
+    'workflow_mode', 'workflow_version', 'created_by_id', 'legacy_status_snapshot', 'p0_reconciled_at', 'p0_reconciled_by', 'archived_at', 'archived_by_id', 'archive_reason',
+    'applicant_type', 'applicant_name', 'applicant_phone', 'has_previous_application', 'previous_application_year', 'desil_score',
+    'beneficiary_nik', 'beneficiary_kk', 'beneficiary_phone', 'sub_program', 'income_notes', 'economic_condition_description',
+    'debt_or_need_amount', 'electricity_power', 'bank_recipient_type', 'bank_account', 'registration_code',
+    'phone_verification_status', 'phone_verified_at', 'field_assessment_status', 'field_assessed_at', 'had_kifayah_status',
+  ],
   assessments: [
     'id', 'mustahik_id', 'application_id', 'template_code', 'template_version', 'revision', 'supersedes_id', 'status',
     'created_by_id', 'updated_by_id', 'submitted_at', 'reviewed_at',

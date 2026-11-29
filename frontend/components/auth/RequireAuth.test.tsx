@@ -97,4 +97,13 @@ describe('RequireAuth unauthenticated redirection', () => {
     expect(screen.getByText('Akses Ditolak')).toBeInTheDocument();
     expect(screen.queryByText('Operational data')).not.toBeInTheDocument();
   });
+
+  it('allows a direct page only for an explicit finance management capability', () => {
+    vi.mocked(AuthProviderModule.useAuth).mockReturnValue({
+      user: { id: 'finance-manager', name: 'Manager Keuangan', email: 'finance@example.test', role: 'keuangan', level: 'manager', capabilities: ['keuangan:system:manage'] },
+      isLoading: false, login: vi.fn(), logout: vi.fn(), refreshUser: vi.fn(),
+    });
+    render(<RequireAuth allowedRoles={['admin', 'penyaluran', 'surveyor', 'pimpinan']} allowedCapabilities={['keuangan:system:manage']}><div>RKAT settings</div></RequireAuth>);
+    expect(screen.getByText('RKAT settings')).toBeInTheDocument();
+  });
 });

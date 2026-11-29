@@ -3,10 +3,10 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MasterDataOperations } from './MasterDataOperations';
 import { PengaturanWorkspace } from './PengaturanWorkspace';
 
-const { getMasterData, createMasterData, getUsers, updateUserAccess } = vi.hoisted(() => ({ getMasterData: vi.fn(), createMasterData: vi.fn(), getUsers: vi.fn(), updateUserAccess: vi.fn() }));
+const { getMasterData, createMasterData, getUsers, updateUserAccess, apiFetch } = vi.hoisted(() => ({ getMasterData: vi.fn(), createMasterData: vi.fn(), getUsers: vi.fn(), updateUserAccess: vi.fn(), apiFetch: vi.fn() }));
 const { useAuth } = vi.hoisted(() => ({ useAuth: vi.fn() }));
 
-vi.mock('@/lib/api/client', () => ({ api: { getMasterData, createMasterData, getUsers, updateUserAccess } }));
+vi.mock('@/lib/api/client', () => ({ api: { getMasterData, createMasterData, getUsers, updateUserAccess }, apiFetch, ApiError: class ApiError extends Error { status = 403; } }));
 vi.mock('@/components/auth/AuthProvider', () => ({ useAuth }));
 
 describe('MasterDataOperations', () => {
@@ -15,6 +15,7 @@ describe('MasterDataOperations', () => {
     createMasterData.mockReset();
     getUsers.mockReset();
     updateUserAccess.mockReset();
+    apiFetch.mockReset().mockResolvedValue({ success: true, data: [] });
     useAuth.mockReturnValue({ user: { role: 'admin' } });
     getMasterData.mockResolvedValue({ success: true, data: [
       { id: 1, category: 'program', record_key: 'tangerang-cerdas', label: 'Tangerang Cerdas', description: 'Pendidikan', is_active: true, sort_order: 1 },

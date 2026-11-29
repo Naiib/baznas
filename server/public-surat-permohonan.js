@@ -3,14 +3,19 @@ import PDFDocument from 'pdfkit';
 export function normalizePublicApplicant(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return input;
   const result = { ...input };
+  if (result.applicant_type === 'Lembaga') result.applicant_status = 'Lembaga';
+  else if (result.applicant_type === 'Individu' && !result.applicant_status) result.applicant_status = 'Perorangan';
   if (result.applicant_status === 'Lembaga') {
-    result.name = input.institution_name || input.name;
+    result.name = input.institution_name || input.name || input.applicant_name;
     result.beneficiary_name = input.pic_name || input.representative_name || input.beneficiary_name;
     result.nik = input.pic_nik || input.nik;
     result.phone = input.pic_phone || input.phone;
     for (const field of ['beneficiary_name', 'nik', 'phone']) {
       if (result[field] === undefined) delete result[field];
     }
+  } else {
+    if (!result.name && input.applicant_name) result.name = input.applicant_name;
+    if (!result.phone && input.applicant_phone) result.phone = input.applicant_phone;
   }
   return result;
 }

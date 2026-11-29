@@ -68,3 +68,50 @@ test('save trims draft fields and rejects forged score fields', async (t) => {
   assert.equal(saved.data.source_fields.home_address, 'Jalan Kenanga');
   await assert.rejects(saveAssessmentDraft({ db, actor, mustahik_id: 1 }, draft.data.id, { overall_score: 9 }, { idempotency_key: 'save-6', expected_version: 0, expected_revision: 1 }), (error) => error.status === 422 && error.field_errors.overall_score === 'FIELD_FORBIDDEN');
 });
+
+test('F-BPP/04 payload travels through assessment draft, save, and submitted snapshot', async (t) => {
+  const db = await dbWithAssessmentColumns(); t.after(() => db.close());
+  const fBpp04 = {
+    surveyor_name: 'Petugas Survei', surveyor_phone: '081234567890', survey_day: 'Selasa', survey_date: '2024-02-29',
+    survey_method: 'Kunjungan rumah', assistance_type: 'Modal usaha', incident_date: '2026-11-01',
+    mustahik_address: 'Jalan Mawar 1', mustahik_name: 'Budi', family_narrative: 'Tinggal bersama keluarga.',
+    income_narrative: 'Pendapatan tidak tetap.', request_narrative: 'Memerlukan modal.', survey_conclusion: 'Layak dipertimbangkan.',
+    survey_photos: { front_house: 'file-front', interior: 'file-interior', interview: 'file-interview', had_kifayah: 'file-kifayah' },
+    had_kifayah: { house_index: 2, asset_index: 3, income_index: 2, spiritual: { shalat: 4, puasa: 4, zakat_infaq: 3, family_environment: 5 }, overall_percentage: 72, priority: 'Prioritas 2' },
+  };
+  const draft = await createAssessmentDraft({ db, actor }, 1, { f_bpp_04: fBpp04 }, { idempotency_key: 'draft-fbbp04', expected_version: 0 });
+  assert.deepEqual(draft.data.source_fields.f_bpp_04, fBpp04);
+  const saved = await saveAssessmentDraft({ db, actor, mustahik_id: 1 }, draft.data.id, { ...fields, f_bpp_04: fBpp04 }, { idempotency_key: 'save-fbbp04', expected_version: 0, expected_revision: 1 });
+  assert.deepEqual(saved.data.source_fields.f_bpp_04, fBpp04);
+  const submitted = await submitAssessment({ db, actor, mustahik_id: 1 }, draft.data.id, fields, { idempotency_key: 'submit-fbbp04', expected_version: 0, expected_revision: 1 });
+  assert.deepEqual(submitted.data.snapshot_json.f_bpp_04, fBpp04);
+});
+
+test('F-BPP/04 rejects invalid types, ranges, enums, and oversized text/photo references before draft persistence', async (t) => {
+  const db = await dbWithAssessmentColumns(); t.after(() => db.close());
+  const valid = {
+    surveyor_name: 'Petugas Survei', survey_method: 'Kunjungan rumah', family_narrative: 'Kondisi keluarga.',
+    survey_photos: { front_house: 'file-front' },
+    had_kifayah: { house_index: 2, asset_index: 3, income_index: 2, spiritual: { shalat: 4 }, overall_percentage: 72, priority: 'Prioritas 2' },
+  };
+  const invalidCases = [
+    ['object-valued index', { had_kifayah: { ...valid.had_kifayah, house_index: { score: 2 } } }, 'f_bpp_04.had_kifayah.house_index'],
+    ['spiritual outside Likert range', { had_kifayah: { ...valid.had_kifayah, spiritual: { shalat: 99 } } }, 'f_bpp_04.had_kifayah.spiritual.shalat'],
+    ['unknown priority', { had_kifayah: { ...valid.had_kifayah, priority: 'Prioritas X' } }, 'f_bpp_04.had_kifayah.priority'],
+    ['unknown method', { survey_method: 'Drone' }, 'f_bpp_04.survey_method'],
+    ['impossible survey date', { survey_date: '2026-02-31' }, 'f_bpp_04.survey_date'],
+    ['non-leap incident date', { incident_date: '2025-02-29' }, 'f_bpp_04.incident_date'],
+    ['impossible leap date', { incident_date: '2024-04-31' }, 'f_bpp_04.incident_date'],
+    ['oversized narrative', { family_narrative: 'x'.repeat(4001) }, 'f_bpp_04.family_narrative'],
+    ['oversized photo reference', { survey_photos: { front_house: `file-${'x'.repeat(512)}` } }, 'f_bpp_04.survey_photos.front_house'],
+  ];
+  for (const [label, change, field] of invalidCases) {
+    const fBpp04 = { ...valid, ...change };
+    await assert.rejects(
+      createAssessmentDraft({ db, actor }, 1, { f_bpp_04: fBpp04 }, { idempotency_key: `invalid-fbbp04-${label}`, expected_version: 0 }),
+      (error) => error.status === 422 && Object.hasOwn(error.field_errors ?? {}, field),
+      label,
+    );
+  }
+  assert.equal(Number((await db.get('SELECT COUNT(*) AS count FROM assessments')).count), 0);
+});

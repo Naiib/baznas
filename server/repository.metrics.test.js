@@ -7,6 +7,28 @@ import * as repository from './repository.js';
 
 const NOW = new Date('2026-09-06T12:00:00Z');
 
+test('mustahik list scopes operational staff to active case assignments', async () => {
+  let captured;
+  const db = { all: async (sql, params) => { captured = { sql, params }; return []; } };
+  await repository.listMustahik({ assigned_user_id: 73 }, db);
+  assert.match(captured.sql, /EXISTS \(SELECT 1 FROM mustahik_case_assignments mca WHERE mca.mustahik_id=mustahik.id AND mca.user_id=\$1 AND mca.ended_at IS NULL\)/);
+  assert.deepEqual(captured.params, [73]);
+});
+
+test('Penerimaan transaction list applies the server-selected staff owner filter', async () => {
+  const queries = [];
+  const db = {
+    get: async (sql, params) => { queries.push({ sql, params }); return { total: 0 }; },
+    all: async (sql, params) => { queries.push({ sql, params }); return []; },
+  };
+  await repository.listPenerimaanTransactions({ created_by_id: 73 }, db);
+  assert.equal(queries.length, 2);
+  for (const query of queries) {
+    assert.match(query.sql, /WHERE created_by_id = \$1/);
+    assert.deepEqual(query.params, [73]);
+  }
+});
+
 // Never call getDb/initDb: both can open persisted databases and initDb seeds data.
 async function fixture(t, engine = 'sqlite') {
   let db;

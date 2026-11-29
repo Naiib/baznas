@@ -97,7 +97,7 @@ describe('PenerimaanTopNav', () => {
     fireEvent.click(profileButton);
     expect(profileButton).toHaveAttribute('aria-expanded', 'true');
 
-    expect(screen.getAllByText('Ahmad Staff').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText('Ahmad Staff')).toBeInTheDocument();
     expect(screen.getByText('ahmad@baznas.go.id')).toBeInTheDocument();
   });
 

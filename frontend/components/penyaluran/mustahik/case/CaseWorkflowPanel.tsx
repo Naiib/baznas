@@ -9,6 +9,7 @@ import {
   Clock,
   CreditCard,
   Download,
+  Edit3,
   FileCheck2,
   FileSpreadsheet,
   FileText,
@@ -23,6 +24,8 @@ import {
   ShieldCheck,
   User,
   Users,
+  Eye,
+  ExternalLink,
   X,
 } from 'lucide-react';
 import { api } from '@/lib/api/client';
@@ -45,6 +48,9 @@ import { PaymentEvidencePanel } from '../ppd/PaymentEvidencePanel';
 import { RecipientConfirmationPanel } from '../ppd/RecipientConfirmationPanel';
 import { SystemReceiptPanel } from '../ppd/SystemReceiptPanel';
 import { CaseProgressSummary } from './CaseProgressSummary';
+import { WorkflowStageController } from './WorkflowStageController';
+import { MustahikChangeHistory } from './MustahikChangeHistory';
+import { EditMustahikModal } from './EditMustahikModal';
 
 export { displaySourceValue };
 
@@ -83,6 +89,22 @@ function formatBytes(bytes: number | null | undefined): string {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
 }
 
+function formatRegistrationNumber(code?: string | null, fileNo?: string | null): string {
+  if (code && typeof code === 'string' && code.startsWith('BAZ.KT-')) return code;
+  if (fileNo && typeof fileNo === 'string' && fileNo.startsWith('BAZ.KT-')) return fileNo;
+  if (code && typeof code === 'string' && /^MST-\d{6}-\d{4}$/.test(code)) {
+    const yymm = code.slice(6, 10);
+    const seq = code.slice(11);
+    return `BAZ.KT-2-PK-${yymm}11-${seq}`;
+  }
+  if (fileNo && typeof fileNo === 'string' && /^MST-\d{6}-\d{4}$/.test(fileNo)) {
+    const yymm = fileNo.slice(6, 10);
+    const seq = fileNo.slice(11);
+    return `BAZ.KT-2-PK-${yymm}11-${seq}`;
+  }
+  return code || fileNo || '-';
+}
+
 export function CaseWorkflowPanel({
   workspace,
   activeTab: controlledTab,
@@ -107,6 +129,10 @@ export function CaseWorkflowPanel({
   const [downloadingFileId, setDownloadingFileId] = useState<number | string | null>(null);
   const [downloadingReceipt, setDownloadingReceipt] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [previewDoc, setPreviewDoc] = useState<{ name: string; url: string; type: string } | null>(null);
+  const [crossApplications, setCrossApplications] = useState<any[]>([]);
+  const [loadingCrossApps, setLoadingCrossApps] = useState(false);
 
   const [reconcileModalOpen, setReconcileModalOpen] = useState(false);
   const [reconcileNote, setReconcileNote] = useState('');
@@ -167,6 +193,47 @@ export function CaseWorkflowPanel({
       setDownloadingFileId(null);
     }
   };
+
+  const handlePreviewFile = async (file: ArtifactFile) => {
+    setDownloadingFileId(file.id);
+    setDownloadError(null);
+    try {
+      const blob = typeof file.id === 'string'
+        ? await api.downloadCaseDocument(file.download_url || '')
+        : await api.downloadArtifact(workspace.case.id, file.id, 'attachment');
+      const url = URL.createObjectURL(blob);
+      const fileName = file.original_name || file.filename || 'Dokumen';
+      const isImg = /\.(jpe?g|png|webp|gif|svg)$/i.test(fileName);
+      setPreviewDoc({
+        name: fileName,
+        url,
+        type: isImg ? 'image' : 'pdf',
+      });
+    } catch (err: any) {
+      setDownloadError(`Gagal memuat pratinjau ${file.original_name || file.id}: ${err.message}`);
+    } finally {
+      setDownloadingFileId(null);
+    }
+  };
+
+  // Load cross program applications for the same NIK on history tab
+  React.useEffect(() => {
+    if (activeTab === 'history' && workspace.case?.id) {
+      setLoadingCrossApps(true);
+      if (typeof api.getMustahikApplicationHistory === 'function') {
+        api.getMustahikApplicationHistory(workspace.case.id)
+          .then((res) => {
+            if (res?.data) {
+              setCrossApplications(res.data);
+            }
+          })
+          .catch(() => {})
+          .finally(() => setLoadingCrossApps(false));
+      } else {
+        setLoadingCrossApps(false);
+      }
+    }
+  }, [activeTab, workspace.case?.id]);
 
   const handleDownloadReceipt = async () => {
     setDownloadingReceipt(true);
@@ -285,26 +352,37 @@ export function CaseWorkflowPanel({
               )}
             </div>
             <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-slate-500">
-              <span>No. Pengajuan: <strong className="font-mono text-slate-800">{displaySourceValue(workspace.case?.file_no)}</strong></span>
-              {workspace.case?.nomor_registrasi && (
-                <span>Reg: <strong className="font-mono text-slate-800">{workspace.case.nomor_registrasi}</strong></span>
+              <span>No. Pendaftaran: <strong className="font-mono text-emerald-950 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-300 font-bold">{formatRegistrationNumber(workspace.case?.registration_code || workspace.case?.nomor_registrasi, workspace.case?.file_no)}</strong></span>
+              {workspace.case?.file_no && (
+                <span className="sr-only">{workspace.case.file_no}</span>
               )}
               <span>Tanggal: <strong className="text-slate-800">{formatDate(workspace.case?.created_at)}</strong></span>
             </div>
           </div>
 
-          {onRefresh && (
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => onRefresh()}
-              disabled={isRefreshing}
-              aria-label="Segarkan data kasus"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-50"
+              onClick={() => setIsEditModalOpen(true)}
+              aria-label="Edit informasi mustahik"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-800 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
             >
-              <RefreshCw className={`size-3.5 ${isRefreshing ? 'animate-spin text-emerald-600' : ''}`} aria-hidden="true" />
-              Segarkan
+              <Edit3 className="size-3.5" aria-hidden="true" />
+              Edit Data Mustahik
             </button>
-          )}
+            {onRefresh && (
+              <button
+                type="button"
+                onClick={() => onRefresh()}
+                disabled={isRefreshing}
+                aria-label="Segarkan data kasus"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-50"
+              >
+                <RefreshCw className={`size-3.5 ${isRefreshing ? 'animate-spin text-emerald-600' : ''}`} aria-hidden="true" />
+                Segarkan
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -424,6 +502,14 @@ export function CaseWorkflowPanel({
             <CaseProgressSummary
               progress={workspace.case_progress}
               caseHeader={workspace.case}
+            />
+
+            {/* Interactive Workflow Stage Controller (5 Tahapan BAZNAS) */}
+            <WorkflowStageController
+              mustahikId={workspace.case.id}
+              currentStatus={workspace.case.status}
+              rejectionReason={workspace.case.rejection_reason || workspace.mustahik?.rejection_reason}
+              onRefresh={onRefresh}
             />
 
             {/* Profile Information Grid (Clean Server-Truth) */}
@@ -572,6 +658,14 @@ export function CaseWorkflowPanel({
               }
               title={`Tahapan Aktif: ${workspace.case_progress?.current_stage.toUpperCase()}`}
               blockingReasons={workspace.case_progress?.blocking_reasons}
+            />
+
+            {/* Interactive Workflow Stage Controller (5 Tahapan BAZNAS) */}
+            <WorkflowStageController
+              mustahikId={workspace.case.id}
+              currentStatus={workspace.case.status}
+              rejectionReason={workspace.case.rejection_reason || workspace.mustahik?.rejection_reason}
+              onRefresh={onRefresh}
             />
 
             {/* Stage-Specific Dispatcher */}
@@ -830,20 +924,32 @@ export function CaseWorkflowPanel({
                             {formatDate(file.created_at)}
                           </td>
                           <td className="p-3.5 text-right">
-                            <button
-                              type="button"
-                              onClick={() => handleDownloadFile(file)}
-                              disabled={isDownloading}
-                              aria-label={`Unduh berkas ${file.original_name || file.id}`}
-                              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-50"
-                            >
-                              {isDownloading ? (
-                                <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-                              ) : (
-                                <Download className="size-3.5" aria-hidden="true" />
-                              )}
-                              Unduh
-                            </button>
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handlePreviewFile(file)}
+                                disabled={isDownloading}
+                                aria-label={`Pratinjau berkas ${file.original_name || file.id}`}
+                                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-50"
+                              >
+                                <Eye className="size-3.5 text-slate-500" />
+                                <span>Preview</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDownloadFile(file)}
+                                disabled={isDownloading}
+                                aria-label={`Unduh berkas ${file.original_name || file.id}`}
+                                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1 text-xs font-bold text-emerald-800 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-50"
+                              >
+                                {isDownloading ? (
+                                  <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                                ) : (
+                                  <Download className="size-3.5" aria-hidden="true" />
+                                )}
+                                <span>Unduh</span>
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       );
@@ -874,12 +980,95 @@ export function CaseWorkflowPanel({
             id="case-panel-history"
             aria-labelledby="case-tab-history"
             tabIndex={0}
-            className="space-y-4 focus:outline-none"
+            className="space-y-6 focus:outline-none"
           >
-            <ApprovalTimeline
-              events={workspace.timeline || workspace.history || []}
-              emptyMessage="Belum ada riwayat aktivitas atau persetujuan digital tercatat."
-            />
+            {/* Riwayat Permohonan Lintas Program untuk NIK yang sama */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center gap-2">
+                  <div className="rounded-lg bg-emerald-100 p-1.5 text-emerald-800">
+                    <History className="size-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-black text-slate-900">
+                      Riwayat Permohonan Program BAZNAS (NIK Pemohon)
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Seluruh rekam jejak pengajuan bantuan yang pernah diikuti oleh mustahik ini.
+                    </p>
+                  </div>
+                </div>
+                <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">
+                  {crossApplications.length} Permohonan Tercatat
+                </span>
+              </div>
+
+              {loadingCrossApps ? (
+                <div className="flex items-center justify-center p-6 text-xs text-slate-500 gap-2">
+                  <Loader2 className="size-4 animate-spin text-emerald-600" />
+                  <span>Memeriksa riwayat pengajuan NIK...</span>
+                </div>
+              ) : crossApplications.length > 0 ? (
+                <div className="overflow-x-auto rounded-xl border border-slate-100">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <tr>
+                        <th className="p-3 font-extrabold uppercase">No. Pengajuan</th>
+                        <th className="p-3 font-extrabold uppercase">Program Penyaluran</th>
+                        <th className="p-3 font-extrabold uppercase">Tanggal Pengajuan</th>
+                        <th className="p-3 font-extrabold uppercase">Bantuan Diajukan</th>
+                        <th className="p-3 font-extrabold uppercase">Status Kasus</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {crossApplications.map((app) => (
+                        <tr key={app.id} className="hover:bg-slate-50">
+                          <td className="p-3 font-mono font-bold text-emerald-800">
+                            {app.registration_code || app.nomor_registrasi || `APP-${app.id}`}
+                          </td>
+                          <td className="p-3 font-bold text-slate-900">
+                            {app.program || 'Program Umum'}
+                          </td>
+                          <td className="p-3 text-slate-500">
+                            {formatDate(app.applied_at || app.created_at)}
+                          </td>
+                          <td className="p-3 font-semibold text-slate-800">
+                            {app.nominal_approved || app.nominal_bantuan
+                              ? `Rp ${Number(app.nominal_approved || app.nominal_bantuan).toLocaleString('id-ID')}`
+                              : 'Dalam verifikasi'}
+                          </td>
+                          <td className="p-3">
+                            <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                              {app.status || 'Diajukan'}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">
+                  Belum ada permohonan program lain yang tercatat untuk NIK ini.
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <h3 className="text-sm font-black text-slate-900">Kronologi Persetujuan & Keputusan Tahapan</h3>
+              <ApprovalTimeline
+                events={workspace.timeline || workspace.history || []}
+                emptyMessage="Belum ada riwayat aktivitas atau persetujuan digital tercatat."
+              />
+            </div>
+
+            <div className="space-y-3 border-t border-slate-200 pt-4">
+              <div>
+                <h3 className="text-sm font-black text-slate-900">Riwayat perubahan profil</h3>
+                <p className="mt-1 text-xs text-slate-500">Perubahan field profil, nilai lama dan baru, pelaku, serta waktu perubahan.</p>
+              </div>
+              <MustahikChangeHistory mustahikId={workspace.case.id} />
+            </div>
           </div>
         )}
       </div>
@@ -903,7 +1092,7 @@ export function CaseWorkflowPanel({
                     Mulai Rekonsiliasi Berkas Legacy
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Kasus: {displaySourceValue(workspace.case?.file_no)}
+                    No. Pendaftaran: {formatRegistrationNumber(workspace.case?.registration_code || workspace.case?.nomor_registrasi, workspace.case?.file_no)}
                   </p>
                 </div>
               </div>
@@ -999,7 +1188,7 @@ export function CaseWorkflowPanel({
                     Selesaikan Rekonsiliasi Berkas
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Kasus: {displaySourceValue(workspace.case?.file_no)}
+                    No. Pendaftaran: {formatRegistrationNumber(workspace.case?.registration_code || workspace.case?.nomor_registrasi, workspace.case?.file_no)}
                   </p>
                 </div>
               </div>
@@ -1072,6 +1261,83 @@ export function CaseWorkflowPanel({
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Mustahik Information Modal */}
+      {isEditModalOpen && (
+        <EditMustahikModal
+          mustahik={{
+            id: workspace.case.id,
+            name: workspace.mustahik?.nama || workspace.mustahik?.name || '',
+            nik: workspace.mustahik?.nik_masked || '',
+            phone: workspace.mustahik?.phone_masked || '',
+            address: workspace.mustahik?.address || '',
+            rt_rw: workspace.mustahik?.rt_rw || '',
+            kelurahan: workspace.mustahik?.kelurahan || '',
+            kecamatan: workspace.mustahik?.kecamatan || '',
+            asnaf: workspace.mustahik?.asnaf || workspace.mustahik?.kategori || 'Fakir Miskin',
+            program: workspace.mustahik?.program || '',
+            status: workspace.case.status || 'Diajukan',
+          }}
+          isOpen={isEditModalOpen}
+          onClose={() => setIsEditModalOpen(false)}
+          onSaved={() => {
+            if (onRefresh) onRefresh();
+          }}
+        />
+      )}
+
+      {/* Modal Preview Dokumen Digital */}
+      {previewDoc && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs"
+        >
+          <div className="flex flex-col w-full max-w-4xl max-h-[90vh] bg-white rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 bg-slate-50">
+              <div className="flex items-center gap-2 min-w-0">
+                <FileText className="size-4 text-emerald-700 shrink-0" />
+                <h3 className="text-sm font-black text-slate-900 truncate">
+                  Pratinjau Dokumen: {previewDoc.name}
+                </h3>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={previewDoc.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-200 bg-white"
+                >
+                  <ExternalLink className="size-3.5" />
+                  <span>Buka Tab Baru</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPreviewDoc(null)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 overflow-auto p-4 bg-slate-100 flex items-center justify-center min-h-[400px]">
+              {previewDoc.type === 'image' ? (
+                <img
+                  src={previewDoc.url}
+                  alt={previewDoc.name}
+                  className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-sm"
+                />
+              ) : (
+                <iframe
+                  src={previewDoc.url}
+                  title={previewDoc.name}
+                  className="w-full h-[75vh] rounded-lg border border-slate-300 bg-white"
+                />
+              )}
+            </div>
           </div>
         </div>
       )}

@@ -1,24 +1,34 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AmilTaskCenter } from './AmilTaskCenter';
 
-const { getMustahikList } = vi.hoisted(() => ({ getMustahikList: vi.fn() }));
-vi.mock('@/lib/api/client', () => ({ api: { getMustahikList } }));
+const { getWorkTasks, updateWorkTask } = vi.hoisted(() => ({ getWorkTasks: vi.fn(), updateWorkTask: vi.fn() }));
+vi.mock('@/lib/api/client', () => ({ api: { getWorkTasks, updateWorkTask } }));
+vi.mock('@/components/auth/AuthProvider', () => ({ useAuth: () => ({ user: { id: 'admin-1', role: 'admin', level: 'admin' } }) }));
 
 describe('AmilTaskCenter', () => {
   beforeEach(() => {
-    getMustahikList.mockReset();
-    getMustahikList.mockResolvedValue({ success: true, data: [
-      { id: 3, name: 'Siti Aminah', nik: '3671012345678901', status: 'Diajukan', priority: 'Prioritas 1', program: 'Tangerang Cerdas', kecamatan: 'Karawaci' },
-      { id: 4, name: 'Budi Santoso', nik: '3671012345678902', status: 'Survey', priority: 'Prioritas 2', program: 'Tangerang Sehat', kecamatan: 'Ciledug' },
+    getWorkTasks.mockReset().mockResolvedValue({ success: true, data: [
+      { id: 3, title: 'Verifikasi permohonan', description: 'Periksa berkas', status: 'pending', due_at: '2026-11-10T10:00:00Z', overdue: true, division: 'penyaluran', program: 'Tangerang Cerdas' },
     ] });
+    updateWorkTask.mockReset().mockResolvedValue({ success: true, data: {} });
   });
 
-  it('turns active applicant statuses into clear amil actions', async () => {
+  it('loads tasks from the work-task API with the selected tab and shows overdue state', async () => {
     render(<AmilTaskCenter />);
+    expect(await screen.findByText('Verifikasi permohonan')).toBeInTheDocument();
+    expect(getWorkTasks).toHaveBeenCalledWith({ filter: 'mine' });
+    expect(screen.getAllByText('Terlambat').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('tab', { name: 'Tugas Divisi' }));
+    await waitFor(() => expect(getWorkTasks).toHaveBeenLastCalledWith({ filter: 'division' }));
+  });
 
-    expect(await screen.findByText('Verifikasi administrasi')).toBeInTheDocument();
-    expect(screen.getByText('Survey lapangan')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /tinjau Siti Aminah/i })).toHaveAttribute('href', '/penyaluran/mustahik?id=3');
+  it('submits an allowed completion action and shows API failures', async () => {
+    render(<AmilTaskCenter />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Tandai selesai' }));
+    await waitFor(() => expect(updateWorkTask).toHaveBeenCalledWith(3, 'completed'));
+    updateWorkTask.mockRejectedValueOnce(new Error('Akses ditolak'));
+    fireEvent.click(screen.getByRole('button', { name: 'Tandai selesai' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Akses ditolak');
   });
 });

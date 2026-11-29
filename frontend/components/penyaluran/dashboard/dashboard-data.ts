@@ -74,11 +74,11 @@ export type DashboardData = {
 };
 
 const PROGRAM_BLUEPRINT = [
-  { id: 'cerdas', name: 'Tangerang Cerdas', category: 'Pendidikan', percentage: 35.2, accent: '#059669' },
-  { id: 'sehat', name: 'Tangerang Sehat', category: 'Kesehatan', percentage: 21.3, accent: '#2563eb' },
-  { id: 'peduli', name: 'Tangerang Peduli', category: 'Sosial kemanusiaan', percentage: 25.6, accent: '#f97316' },
-  { id: 'makmur', name: 'Tangerang Makmur', category: 'Pemberdayaan ekonomi', percentage: 12.4, accent: '#7c3aed' },
-  { id: 'takwa', name: 'Tangerang Takwa', category: 'Dakwah & advokasi', percentage: 5.5, accent: '#ef4444' },
+  { id: 'cerdas', name: 'Cerdas (Pendidikan)', category: 'Pendidikan', percentage: 35.2, accent: '#059669' },
+  { id: 'sehat', name: 'Sehat (Kesehatan)', category: 'Kesehatan', percentage: 21.3, accent: '#2563eb' },
+  { id: 'peduli', name: 'Peduli (Kemanusiaan)', category: 'Sosial kemanusiaan', percentage: 25.6, accent: '#f97316' },
+  { id: 'makmur', name: 'Makmur (Ekonomi)', category: 'Pemberdayaan ekonomi', percentage: 12.4, accent: '#7c3aed' },
+  { id: 'takwa', name: 'Takwa (Dakwah & Advokasi)', category: 'Dakwah & advokasi', percentage: 5.5, accent: '#ef4444' },
 ] as const;
 
 const ASNAF_BLUEPRINT = [
@@ -108,7 +108,7 @@ const MAP_SHARES: Record<string, number> = {
   Tangerang: 0.14,
 };
 
-const PROGRAM_BY_INDEX = ['Tangerang Cerdas', 'Tangerang Sehat', 'Tangerang Peduli', 'Tangerang Makmur', 'Tangerang Takwa'];
+const PROGRAM_BY_INDEX = ['Cerdas', 'Sehat', 'Peduli', 'Makmur', 'Takwa'];
 
 function allocateMapData(total: number, beneficiaries: number): MapPeriodData {
   return Object.fromEntries(
@@ -117,7 +117,7 @@ function allocateMapData(total: number, beneficiaries: number): MapPeriodData {
       {
         amount: Math.round(total * share),
         beneficiaries: Math.round(beneficiaries * share),
-        program: PROGRAM_BY_INDEX[index % PROGRAM_BY_INDEX.length] ?? 'Tangerang Peduli',
+        program: PROGRAM_BY_INDEX[index % PROGRAM_BY_INDEX.length] ?? 'Peduli',
       },
     ])
   );
@@ -178,7 +178,7 @@ function makeDashboard(
     ],
     activities: [
       { title: 'Verifikasi disetujui', detail: 'Bantuan pendidikan a.n. Siti Aisyah', time: '2 menit lalu', tone: 'emerald' },
-      { title: 'Survey lapangan selesai', detail: 'Tangerang Peduli · Kec. Pinang', time: '1 jam lalu', tone: 'violet' },
+      { title: 'Survey lapangan selesai', detail: 'Peduli · Kec. Pinang', time: '1 jam lalu', tone: 'violet' },
       { title: 'PPD dicairkan', detail: 'PPD-260824-017 · Rp 25.000.000', time: '3 jam lalu', tone: 'amber' },
       { title: 'Penyaluran diterima', detail: 'Bantuan modal usaha a.n. Ahmad Yani', time: '5 jam lalu', tone: 'emerald' },
     ],
@@ -327,8 +327,8 @@ export function adaptBackendOverviewToDashboardData(overview: any, period: Dashb
   const programsList: ProgramImpact[] = Array.isArray(overview.programImpact)
     ? overview.programImpact.map((p: any) => ({
         id: String(p.id || p.name || '').toLowerCase().replace(/\s+/g, '-'),
-        name: p.name,
-        category: p.category || 'Program',
+        name: String(p.name || '').replace(/^Tangerang\s+/i, ''),
+        category: String(p.category || 'Program').replace(/^Tangerang\s+/i, ''),
         amount: Number(p.realizedAmount ?? p.amount ?? 0),
         percentage: Number(p.percentage || 0),
         beneficiaries: Number(p.beneficiariesCount ?? p.beneficiaries ?? 0),

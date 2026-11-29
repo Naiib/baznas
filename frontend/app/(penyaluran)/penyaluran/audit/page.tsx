@@ -3,7 +3,7 @@ import { ApprovalAuditWorkspace } from '@/components/penyaluran/audit/ApprovalAu
 
 export default function ApprovalAuditPage() {
   return (
-    <RequireAuth allowedRoles={['admin']}>
+    <RequireAuth allowedRoles={['admin', 'audit', 'pimpinan']}>
       <ApprovalAuditWorkspace />
     </RequireAuth>
   );

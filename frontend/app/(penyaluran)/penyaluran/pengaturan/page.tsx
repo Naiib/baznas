@@ -6,7 +6,7 @@ export const metadata = { title: 'Data Master | Penyaluran BAZNAS' };
 
 export default function PengaturanPage() {
   return (
-    <RequireAuth allowedRoles={['admin', 'penyaluran', 'surveyor']}>
+    <RequireAuth allowedRoles={['admin', 'penyaluran', 'surveyor', 'pimpinan']} allowedCapabilities={['*:system:manage', 'keuangan:system:manage']}>
       <PengaturanWorkspace />
     </RequireAuth>
   );

@@ -13,6 +13,8 @@ import {
 } from './seed_data.js';
 import { allowsDemoSeed, requiresPostgres } from './runtime-policy.js';
 import { runPendingMigrations, verifyP0Schema } from './penyaluran-p0/migration-runner.js';
+import { runMka194Migration } from './mka194-migration-runner.js';
+import { migrateRkatCoa, seedRkatCoa2027 } from './rkat-coa.js';
 
 const { Pool } = pg;
 
@@ -29,6 +31,26 @@ export const MUSTAHIK_COLUMNS = [
   { name: 'name', type: 'VARCHAR(255)' },
   { name: 'applicant_status', type: "VARCHAR(50) DEFAULT 'Perorangan'" },
   { name: 'beneficiary_name', type: 'VARCHAR(255)' },
+  { name: 'applicant_type', type: 'VARCHAR(20)' },
+  { name: 'applicant_name', type: 'VARCHAR(255)' },
+  { name: 'applicant_phone', type: 'VARCHAR(50)' },
+  { name: 'has_previous_application', type: 'BOOLEAN' },
+  { name: 'previous_application_year', type: 'INTEGER' },
+  { name: 'beneficiary_nik', type: 'VARCHAR(16)' },
+  { name: 'beneficiary_kk', type: 'VARCHAR(16)' },
+  { name: 'beneficiary_phone', type: 'VARCHAR(50)' },
+  { name: 'sub_program', type: 'VARCHAR(255)' },
+  { name: 'income_notes', type: 'TEXT' },
+  { name: 'economic_condition_description', type: 'TEXT' },
+  { name: 'debt_or_need_amount', type: 'NUMERIC' },
+  { name: 'electricity_power', type: 'VARCHAR(20)' },
+  { name: 'bank_recipient_type', type: 'VARCHAR(50)' },
+  { name: 'registration_code', type: 'VARCHAR(40) UNIQUE' },
+  { name: 'phone_verification_status', type: "VARCHAR(20) DEFAULT 'pending'" },
+  { name: 'phone_verified_at', type: 'TIMESTAMP' },
+  { name: 'field_assessment_status', type: "VARCHAR(20) DEFAULT 'pending'" },
+  { name: 'field_assessed_at', type: 'TIMESTAMP' },
+  { name: 'had_kifayah_status', type: "VARCHAR(20) DEFAULT 'pending'" },
   { name: 'nik', type: 'VARCHAR(50)' },
   { name: 'kk_number', type: 'VARCHAR(50)' },
   { name: 'phone', type: 'VARCHAR(50)' },
@@ -230,6 +252,60 @@ export function getPool() {
   return poolInstance;
 }
 
+/** Resolve an explicitly requested, isolated SQLite database for staging/QA. */
+export function resolveForcedSqlitePath(env = process.env) {
+  const forceValue = env.FORCE_SQLITE;
+  const pathValue = env.SQLITE_PATH;
+  const optedIn = forceValue === 'true' || (typeof pathValue === 'string' && pathValue.trim() !== '');
+  if (!optedIn) return null;
+  if (forceValue !== undefined && forceValue !== 'true') {
+    throw new Error('FORCE_SQLITE must be exactly "true" when set.');
+  }
+  if (env.NODE_ENV === 'production') throw new Error('Forced SQLite is disabled in production.');
+  if (typeof pathValue !== 'string' || !pathValue.trim()) {
+    throw new Error('SQLITE_PATH is required when FORCE_SQLITE=true.');
+  }
+  if (!path.isAbsolute(pathValue)) throw new Error('SQLITE_PATH must be an absolute path.');
+
+  const sqlitePath = path.resolve(pathValue);
+  const demoPath = path.resolve(__dirname, 'baznas_demo.db');
+  if (sqlitePath === demoPath) throw new Error('SQLITE_PATH cannot target server/baznas_demo.db.');
+  return sqlitePath;
+}
+
+export async function createSqliteAdapter(sqlitePath) {
+  await fs.promises.mkdir(path.dirname(sqlitePath), { recursive: true });
+  const sqliteDb = await open({ filename: sqlitePath, driver: sqlite3.Database });
+  return {
+    isPg: false,
+    pool: null,
+    sqliteDb,
+    async query(text, params = []) {
+      const { sql: adapted, params: newParams } = adaptSqlAndParamsForSqlite(text, params);
+      const rows = await sqliteDb.all(adapted, newParams);
+      return { rows, rowCount: rows.length };
+    },
+    async get(text, params = []) {
+      const { sql: adapted, params: newParams } = adaptSqlAndParamsForSqlite(text, params);
+      return sqliteDb.get(adapted, newParams);
+    },
+    async all(text, params = []) {
+      const { sql: adapted, params: newParams } = adaptSqlAndParamsForSqlite(text, params);
+      return sqliteDb.all(adapted, newParams);
+    },
+    async run(text, params = []) {
+      const { sql: adapted, params: newParams } = adaptSqlAndParamsForSqlite(text, params);
+      const res = await sqliteDb.run(adapted, newParams);
+      return { lastID: res.lastID, rowCount: res.changes, rows: [] };
+    },
+    async exec(sql) {
+      for (const stmt of sql.split(';').map((s) => s.trim()).filter(Boolean)) {
+        try { await sqliteDb.exec(adaptSqlForSqlite(stmt)); } catch { /* Keep existing compatibility behavior. */ }
+      }
+    },
+  };
+}
+
 /**
  * Helper to adapt PostgreSQL queries ($1, $2, RETURNING, ILIKE) for SQLite fallback
  */
@@ -266,12 +342,25 @@ function adaptSqlAndParamsForSqlite(sql, params = []) {
   return { sql: adapted, params: newParams };
 }
 
+export function resetDbWrapperForTest(newWrapper = null) {
+  const previous = dbWrapper;
+  dbWrapper = newWrapper;
+  return previous;
+}
+
 /**
  * Provides a database adapter with SQLite-compatible method ergonomics
  * (get, all, run, query, exec) powered by PostgreSQL Pool with resilient local fallback.
  */
 export async function getDb({ env = process.env, poolFactory = getPool } = {}) {
   if (dbWrapper) return dbWrapper;
+
+  const forcedSqlitePath = resolveForcedSqlitePath(env);
+  if (forcedSqlitePath) {
+    dbWrapper = await createSqliteAdapter(forcedSqlitePath);
+    console.log(`SQLite staging database selected: ${forcedSqlitePath}`);
+    return dbWrapper;
+  }
 
   const pool = poolFactory();
 
@@ -329,59 +418,7 @@ export async function getDb({ env = process.env, poolFactory = getPool } = {}) {
       throw error;
     }
     console.warn(`⚠️ PostgreSQL unavailable (${pgErr.message}), activating high-speed SQLite adapter engine...`);
-    const sqlitePath = path.resolve(__dirname, 'baznas_demo.db');
-    const sqliteDb = await open({
-      filename: sqlitePath,
-      driver: sqlite3.Database
-    });
-
-    dbWrapper = {
-      isPg: false,
-      pool: null,
-      sqliteDb,
-
-      async query(text, params = []) {
-        const { sql: adapted, params: newParams } = adaptSqlAndParamsForSqlite(text, params);
-        const rows = await sqliteDb.all(adapted, newParams);
-        return { rows, rowCount: rows.length };
-      },
-
-      async get(text, params = []) {
-        const { sql: adapted, params: newParams } = adaptSqlAndParamsForSqlite(text, params);
-        return sqliteDb.get(adapted, newParams);
-      },
-
-      async all(text, params = []) {
-        const { sql: adapted, params: newParams } = adaptSqlAndParamsForSqlite(text, params);
-        return sqliteDb.all(adapted, newParams);
-      },
-
-      async run(text, params = []) {
-        const { sql: adapted, params: newParams } = adaptSqlAndParamsForSqlite(text, params);
-        const res = await sqliteDb.run(adapted, newParams);
-        return {
-          lastID: res.lastID,
-          rowCount: res.changes,
-          rows: []
-        };
-      },
-
-      async exec(sql) {
-        const statements = sql
-          .split(';')
-          .map(s => s.trim())
-          .filter(Boolean);
-
-        for (const stmt of statements) {
-          const adapted = adaptSqlForSqlite(stmt);
-          try {
-            await sqliteDb.exec(adapted);
-          } catch (e) {
-            // Ignore index or column exists notices
-          }
-        }
-      }
-    };
+    dbWrapper = await createSqliteAdapter(path.resolve(__dirname, 'baznas_demo.db'));
   }
 
   return dbWrapper;
@@ -408,6 +445,7 @@ export async function initDb(options = {}) {
     legacyBootstrapRunner = null,
     compatibilityRunner = null,
     seedRunner = null,
+    mka194MigrationRunner = null,
     migrationsDir: configuredMigrationsDir = null,
   } = options;
   if (Object.keys(options).length > 0 && process.env.NODE_ENV !== 'test') {
@@ -604,11 +642,18 @@ export async function initDb(options = {}) {
         role VARCHAR(50) NOT NULL DEFAULT 'penyaluran',
         division VARCHAR(100) DEFAULT 'Divisi Penyaluran',
         level VARCHAR(20) NOT NULL DEFAULT 'staff',
+        capabilities TEXT NOT NULL DEFAULT '[]',
         avatar VARCHAR(255),
         is_active BOOLEAN DEFAULT TRUE,
         last_login TIMESTAMP,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      ALTER TABLE users ADD COLUMN capabilities TEXT NOT NULL DEFAULT '[]';
+      CREATE TABLE IF NOT EXISTS mustahik_change_events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, mustahik_id INTEGER NOT NULL, field_name TEXT NOT NULL,
+        old_value TEXT, new_value TEXT, actor_id INTEGER, actor_level TEXT, actor_division TEXT,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
       );
 
       CREATE TABLE IF NOT EXISTS program_initiatives (
@@ -750,6 +795,8 @@ export async function initDb(options = {}) {
         await migrationRunner({ pool: db.pool, migrationsDir });
         await p0SchemaVerifier(db);
       }
+      if (mka194MigrationRunner) await mka194MigrationRunner({ pool: db.pool });
+      else if (migrationRunner === runPendingMigrations) await runMka194Migration({ pool: db.pool });
     }
 
     if (compatibilityRunner) {
@@ -779,7 +826,7 @@ export async function initDb(options = {}) {
         if (!existingCols.includes(col.name.toLowerCase())) {
           let colDef = col.type;
           if (!db.isPg) {
-            colDef = adaptSqlForSqlite(colDef);
+            colDef = adaptSqlForSqlite(colDef).replace(/\bUNIQUE\b/gi, '').trim();
           }
           try {
             await db.exec(`ALTER TABLE mustahik ADD COLUMN ${col.name} ${colDef}`);
@@ -919,6 +966,8 @@ export async function initDb(options = {}) {
       console.warn('Column sync notice:', colErr.message);
     }
 
+    if (typeof db.exec === 'function' && typeof db.run === 'function') await migrateRkatCoa(db);
+
     if (seedRunner) {
       await seedRunner(db);
     } else if (allowsDemoSeed()) {
@@ -926,6 +975,7 @@ export async function initDb(options = {}) {
       await seedMasterData(db);
       await seedDefaultUsers(db);
       await seedPenerimaanData(db);
+      await seedRkatCoa2027(db);
     } else {
       console.log('Production mode: demo data and default-user seeding are disabled.');
     }
@@ -941,11 +991,11 @@ async function seedMasterData(db) {
   if (parseInt(count?.total || 0, 10) > 0) return;
 
   const records = [
-    ['program', 'tangerang-cerdas', 'Tangerang Cerdas', 'Pendidikan dan penguatan kapasitas belajar.', 1],
-    ['program', 'tangerang-sehat', 'Tangerang Sehat', 'Bantuan pengobatan dan layanan kesehatan.', 2],
-    ['program', 'tangerang-makmur', 'Tangerang Makmur', 'Pemberdayaan usaha dan ekonomi keluarga.', 3],
-    ['program', 'tangerang-peduli', 'Tangerang Peduli', 'Respons sosial, darurat, dan kemanusiaan.', 4],
-    ['program', 'tangerang-taqwa', 'Tangerang Taqwa', 'Dakwah, advokasi, dan pembinaan umat.', 5],
+    ['program', 'tangerang-cerdas', 'Cerdas', 'Pendidikan dan penguatan kapasitas belajar.', 1],
+    ['program', 'tangerang-sehat', 'Sehat', 'Bantuan pengobatan dan layanan kesehatan.', 2],
+    ['program', 'tangerang-makmur', 'Makmur', 'Pemberdayaan usaha dan ekonomi keluarga.', 3],
+    ['program', 'tangerang-peduli', 'Peduli', 'Respons sosial, darurat, dan kemanusiaan.', 4],
+    ['program', 'tangerang-taqwa', 'Takwa', 'Dakwah, advokasi, dan pembinaan umat.', 5],
     ['asnaf', 'fakir', 'Fakir', 'Tidak memiliki sumber penghidupan yang mencukupi.', 1],
     ['asnaf', 'miskin', 'Miskin', 'Penghasilan belum memenuhi kebutuhan dasar.', 2],
     ['asnaf', 'gharimin', 'Gharimin', 'Memiliki utang untuk kebutuhan yang dibenarkan.', 3],
@@ -955,6 +1005,13 @@ async function seedMasterData(db) {
     ['dokumen', 'sktm', 'SKTM / surat keterangan', 'Dokumen pendukung kondisi ekonomi bila diperlukan.', 3],
     ['pencairan', 'transfer', 'Transfer bank', 'Pencairan melalui rekening terverifikasi.', 1],
     ['pencairan', 'tunai', 'Tunai', 'Penyaluran langsung dengan bukti serah terima.', 2],
+    ['layanan', 'bantuan-kesehatan', 'Bantuan Kesehatan', 'Biaya medis, pengobatan, alat kesehatan, tunggakan BPJS. PIC: AZHARI', 1],
+    ['layanan', 'bantuan-pendidikan', 'Bantuan Pendidikan', 'SPP sekolah SD/SMP/SMA, tebus ijazah, perkuliahan S1. PIC: AIDA', 2],
+    ['layanan', 'bantuan-biaya-hidup', 'Bantuan Biaya Hidup', 'Kebutuhan dasar pangan lansia dan dhuafa ekstrem. PIC: WELLY', 3],
+    ['layanan', 'bantuan-modal-usaha', 'Bantuan Modal Usaha', 'Modal kerja usaha mikro bebas riba/bank keliling. PIC: HAIDAR', 4],
+    ['layanan', 'bantuan-bedah-rumah', 'Bantuan Bedah Rumah', 'Rehabilitasi RTLH rekomendasi Dinas Perkim dan RAB. PIC: WELLY', 5],
+    ['layanan', 'bantuan-kemanusiaan', 'Bantuan Kemanusiaan', 'Respon darurat bencana, kebakaran, dan evakuasi musibah.', 6],
+    ['layanan', 'bantuan-hutang-piutang', 'Bantuan Hutang Piutang', 'Tunggakan kontrakan dan air PDAM asnaf gharimin non-riba.', 7],
   ];
 
   for (const [category, recordKey, label, description, sortOrder] of records) {
@@ -1158,62 +1215,127 @@ async function seedDataIfEmpty(db) {
   }
 }
 
+export const DEFAULT_BAZNAS_ACCOUNTS = Object.freeze([
+  {
+    name: 'KH. M. Aslie Elhusyairy, S.Ag. (Ketua & Administrator BAZNAS)',
+    email: 'admin@baznas.go.id',
+    password: 'admin123',
+    role: 'admin',
+    level: 'super_admin',
+    division: 'Pimpinan & Tata Kelola Sistem',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    capabilities: ['*:system:manage'],
+  },
+  {
+    name: 'KH. M. Aslie Elhusyairy, S.Ag. (Ketua BAZNAS)',
+    email: 'pimpinan@baznas.go.id',
+    password: 'pimpinan123',
+    role: 'pimpinan',
+    level: 'pimpinan',
+    division: 'Pimpinan BAZNAS Kota Tangerang',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    capabilities: [],
+  },
+  {
+    name: 'Nurul Hidayati, SE., Ak. (Auditor SPI)',
+    email: 'audit@baznas.go.id',
+    password: 'audit123',
+    role: 'audit',
+    level: 'audit',
+    division: 'Satuan Pengawas Internal (SPI)',
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+    capabilities: [],
+  },
+  {
+    name: 'H. Romli (Pelaksana Pendistribusian)',
+    email: 'surveyor@baznas.go.id',
+    password: 'surveyor123',
+    role: 'surveyor',
+    level: 'pelaksana',
+    division: 'Tim Asesmen & Survey Lapangan',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+    capabilities: [],
+  },
+  {
+    name: 'Drs. Danni Budianto Saragih, MCL. (Waka II Penyaluran)',
+    email: 'penyaluran@baznas.go.id',
+    password: 'penyaluran123',
+    role: 'penyaluran',
+    level: 'manager',
+    division: 'Bidang Pendistribusian & Pendayagunaan',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    capabilities: [],
+  },
+  {
+    name: 'Subur Amin Mubarok, S.Pd.I. (Waka III Keuangan)',
+    email: 'keuangan@baznas.go.id',
+    password: 'keuangan123',
+    role: 'keuangan',
+    level: 'manager',
+    division: 'Divisi Keuangan & Pelaporan',
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+    capabilities: ['keuangan:system:manage'],
+  },
+  {
+    name: 'Siti Rahmah, M.E. (PIC Penyaluran)',
+    email: 'pic@baznas.go.id',
+    password: 'pic123',
+    role: 'penyaluran',
+    level: 'pic',
+    division: 'Bidang Pendistribusian & Pendayagunaan',
+    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80',
+    capabilities: [],
+  },
+  {
+    name: 'Ahmad Fauzi (Staff Penyaluran)',
+    email: 'staff@baznas.go.id',
+    password: 'staff123',
+    role: 'penyaluran',
+    level: 'staff',
+    division: 'Bidang Pendistribusian & Pendayagunaan',
+    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
+    capabilities: [],
+  },
+  {
+    name: 'H. Sobrun Jamili, S.Pd.I. (Waka I Pengumpulan)',
+    email: 'penerimaan@baznas.go.id',
+    password: 'penerimaan123',
+    role: 'penerimaan',
+    level: 'staff',
+    division: 'Bidang Pengumpulan & ZIS',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80',
+    capabilities: [],
+  },
+]);
+
 export async function seedDefaultUsers(db) {
   try {
-    const userCount = await db.get('SELECT COUNT(*) as cnt FROM users');
-    const cnt = userCount ? parseInt(userCount.cnt || userCount.count || 0, 10) : 0;
-    if (cnt > 0) return;
-
-    console.log('Seeding default BAZNAS role accounts...');
-    const defaultAccounts = [
-      {
-        name: 'Ahmad Naufal, S.E.I',
-        email: 'admin@baznas.go.id',
-        password: 'admin123',
-        role: 'admin',
-        level: 'admin',
-        division: 'Pimpinan & Super Admin',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-      },
-      {
-        name: 'H. Rahmat Hidayat (Kabid Penyaluran)',
-        email: 'penyaluran@baznas.go.id',
-        password: 'penyaluran123',
-        role: 'penyaluran',
-        level: 'leader',
-        division: 'Bidang Pendistribusian & Pendayagunaan',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-      },
-      {
-        name: 'Siti Rahmah, M.E (Kabid Penerimaan)',
-        email: 'penerimaan@baznas.go.id',
-        password: 'penerimaan123',
-        role: 'penerimaan',
-        level: 'staff',
-        division: 'Bidang Pengumpulan & ZIS',
-        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80',
-      },
-      {
-        name: 'Bambang Irawan (Surveyor BAZNAS)',
-        email: 'surveyor@baznas.go.id',
-        password: 'surveyor123',
-        role: 'surveyor',
-        level: 'staff',
-        division: 'Tim Asesmen & Survey Lapangan',
-        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
-      },
-    ];
-
-    for (const acc of defaultAccounts) {
-      const passwordHash = await bcrypt.hash(acc.password, 10);
-      await db.run(
-        `INSERT INTO users (name, email, password_hash, role, level, division, avatar, is_active)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, TRUE)`,
-        [acc.name, acc.email, passwordHash, acc.role, acc.level || 'staff', acc.division, acc.avatar]
-      );
+    for (const acc of DEFAULT_BAZNAS_ACCOUNTS) {
+      const existing = await db.get('SELECT id, level, role, division, password_hash FROM users WHERE LOWER(email) = LOWER($1)', [acc.email]);
+      if (!existing) {
+        const passwordHash = await bcrypt.hash(acc.password, 10);
+        const caps = JSON.stringify(acc.capabilities || []);
+        try {
+          await db.run(
+            `INSERT INTO users (name, email, password_hash, role, level, division, capabilities, avatar, is_active)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, TRUE)`,
+            [acc.name, acc.email, passwordHash, acc.role, acc.level || 'staff', acc.division, caps, acc.avatar]
+          );
+        } catch {
+          await db.run(
+            `INSERT INTO users (name, email, password_hash, role, level, division, avatar, is_active)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, TRUE)`,
+            [acc.name, acc.email, passwordHash, acc.role, acc.level || 'staff', acc.division, acc.avatar]
+          );
+        }
+      } else {
+        await db.run(
+          `UPDATE users SET name = $1, role = $2, level = $3, division = $4 WHERE id = $5`,
+          [acc.name, acc.role, acc.level || 'staff', acc.division, existing.id]
+        );
+      }
     }
-    console.log('Default BAZNAS role accounts successfully seeded.');
-    await db.run(`UPDATE users SET level = 'leader' WHERE email = 'penyaluran@baznas.go.id' AND (level IS NULL OR level = 'staff')`);
+    console.log('Default BAZNAS 6-level role accounts successfully seeded/aligned.');
   } catch (err) {
     console.warn('User seeding notice (non-fatal):', err.message);
   }
@@ -1566,5 +1688,4 @@ export async function withTransaction(dbOverride = null, callback) {
     }
   }
 }
-
 

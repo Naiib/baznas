@@ -103,6 +103,7 @@ function disabledResponse(res) {
  */
 export function registerPenyaluranP0Routes(app, {
   authenticateToken,
+  requireCapability,
   services = {},
   isEnabled = () => process.env.PENYALURAN_P0_ENABLED === 'true',
   artifactRoot = process.env.PENYALURAN_ARTIFACT_DIR || path.join(process.cwd(), '.private-artifacts'),
@@ -112,6 +113,15 @@ export function registerPenyaluranP0Routes(app, {
 } = {}) {
   if (!app || typeof app.post !== 'function') throw new TypeError('An Express app is required.');
   if (typeof authenticateToken !== 'function') throw new TypeError('authenticateToken is required.');
+  const scopedAuthenticate = (req, res, next) => authenticateToken(req, res, () => {
+    if (typeof requireCapability !== 'function') return next();
+    const routePath = String(req.route?.path || req.path || '');
+    const method = String(req.method || 'GET').toUpperCase();
+    const action = method === 'GET' || method === 'HEAD' ? 'read'
+      : /payment|complete|recipient-confirmation/.test(routePath) ? 'execute'
+        : /review|approval|reconcile/.test(routePath) ? 'review' : 'update';
+    return requireCapability(`penyaluran:${action}`)(req, res, next);
+  });
   const registrationKey = Symbol.for('baznas.penyaluranP0RoutesRegistered');
   if (app[registrationKey]) return app;
   app[registrationKey] = true;
@@ -123,7 +133,7 @@ export function registerPenyaluranP0Routes(app, {
     if (typeof getDbDependency === 'function') return getDbDependency(req);
     return defaultGetDb();
   };
-  app.post('/api/penyaluran/mustahik', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik', scopedAuthenticate, async (req, res) => {
     // This guard is deliberately before body inspection, validation, or SQL.
     if (!flagEnabled(isEnabled, req)) {
       return res.status(503).json(new P0Error('P0_WORKFLOW_DISABLED', 'Workflow P0 sedang dinonaktifkan.', { status: 503 }).toJSON());
@@ -147,7 +157,7 @@ export function registerPenyaluranP0Routes(app, {
 
   const service = (name, fallback) => services[name] || fallback;
   const workspaceService = services.getP0CaseWorkspace || getP0CaseWorkspace;
-  app.get('/api/penyaluran/mustahik/:id/workspace', authenticateToken, async (req, res) => {
+  app.get('/api/penyaluran/mustahik/:id/workspace', scopedAuthenticate, async (req, res) => {
     try {
       const mustahikId = routeId(req.params.id, 'mustahik_id');
       const requestDb = await resolveDb(req);
@@ -156,34 +166,34 @@ export function registerPenyaluranP0Routes(app, {
     } catch (error) { return errorResponse(res, error); }
   });
 
-  app.get('/api/penyaluran/mustahik/:id/assessment', authenticateToken, async (req, res) => {
+  app.get('/api/penyaluran/mustahik/:id/assessment', scopedAuthenticate, async (req, res) => {
     try {
       const result = await service('getAssessmentCase', getAssessmentCase)({ actor: req.user, db: await resolveDb(req) }, routeId(req.params.id, 'mustahik_id'), commandMeta(req));
       return res.status(200).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/assessment/drafts', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/assessment/drafts', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('createAssessmentDraft', createAssessmentDraft)({ actor: req.user, db: await resolveDb(req) }, routeId(req.params.id, 'mustahik_id'), commandBody(req), commandMeta(req));
       return res.status(result?.replayed ? 200 : 201).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.put('/api/penyaluran/mustahik/:id/assessment/:assessmentId', authenticateToken, async (req, res) => {
+  app.put('/api/penyaluran/mustahik/:id/assessment/:assessmentId', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('saveAssessmentDraft', saveAssessmentDraft)({ actor: req.user, db: await resolveDb(req), mustahik_id: routeId(req.params.id, 'mustahik_id') }, routeId(req.params.assessmentId, 'assessment_id'), commandBody(req), commandMeta(req));
       return res.status(200).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/assessment/:assessmentId/submit', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/assessment/:assessmentId/submit', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('submitAssessment', submitAssessment)({ actor: req.user, db: await resolveDb(req), mustahik_id: routeId(req.params.id, 'mustahik_id') }, routeId(req.params.assessmentId, 'assessment_id'), commandBody(req), commandMeta(req));
       return res.status(200).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/assessment/:assessmentId/review', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/assessment/:assessmentId/review', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('reviewAssessment', reviewAssessment)({ actor: req.user, db: await resolveDb(req), mustahik_id: routeId(req.params.id, 'mustahik_id') }, routeId(req.params.assessmentId, 'assessment_id'), commandBody(req), commandMeta(req));
@@ -191,34 +201,34 @@ export function registerPenyaluranP0Routes(app, {
     } catch (error) { return errorResponse(res, error); }
   });
 
-  app.get('/api/penyaluran/mustahik/:id/mpzis', authenticateToken, async (req, res) => {
+  app.get('/api/penyaluran/mustahik/:id/mpzis', scopedAuthenticate, async (req, res) => {
     try {
       const result = await service('getMpzisCase', getMpzisCase)({ actor: req.user, db: await resolveDb(req) }, routeId(req.params.id, 'mustahik_id'), commandMeta(req));
       return res.status(200).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/mpzis/drafts', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/mpzis/drafts', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('createMpzisDraft', createMpzisDraft)({ actor: req.user, db: await resolveDb(req) }, routeId(req.params.id, 'mustahik_id'), commandBody(req), commandMeta(req));
       return res.status(result?.replayed ? 200 : 201).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.put('/api/penyaluran/mustahik/:id/mpzis/:mpzisId', authenticateToken, async (req, res) => {
+  app.put('/api/penyaluran/mustahik/:id/mpzis/:mpzisId', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('saveMpzisDraft', saveMpzisDraft)({ actor: req.user, db: await resolveDb(req), mustahik_id: routeId(req.params.id, 'mustahik_id') }, routeId(req.params.mpzisId, 'mpzis_id'), commandBody(req), commandMeta(req));
       return res.status(200).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/mpzis/:mpzisId/submit', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/mpzis/:mpzisId/submit', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('submitMpzis', submitMpzis)({ actor: req.user, db: await resolveDb(req), mustahik_id: routeId(req.params.id, 'mustahik_id') }, routeId(req.params.mpzisId, 'mpzis_id'), commandBody(req), commandMeta(req));
       return res.status(200).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/mpzis/:mpzisId/approvals/:step', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/mpzis/:mpzisId/approvals/:step', scopedAuthenticate, async (req, res) => {
     try {
       if (!MPZIS_STEPS.includes(req.params.step)) throw new P0Error('FIELD_INVALID', 'Langkah MPZIS tidak valid.', { status: 422, field_errors: { step: 'ENUM' } });
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
@@ -227,27 +237,27 @@ export function registerPenyaluranP0Routes(app, {
     } catch (error) { return errorResponse(res, error); }
   });
 
-  app.get('/api/penyaluran/mustahik/:id/ppd', authenticateToken, async (req, res) => {
+  app.get('/api/penyaluran/mustahik/:id/ppd', scopedAuthenticate, async (req, res) => {
     try {
       const result = await service('getPpdCase', getPpdCase)({ actor: req.user, db: await resolveDb(req) }, routeId(req.params.id, 'mustahik_id'), commandMeta(req));
       return res.status(200).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/ppd/drafts', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/ppd/drafts', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('createPpdDraft', createPpdDraft)({ actor: req.user, db: await resolveDb(req) }, routeId(req.params.id, 'mustahik_id'), commandBody(req), commandMeta(req));
       return res.status(result?.replayed ? 200 : 201).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.put('/api/penyaluran/mustahik/:id/ppd/:ppdId', authenticateToken, async (req, res) => {
+  app.put('/api/penyaluran/mustahik/:id/ppd/:ppdId', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('savePpdDraft', savePpdDraft)({ actor: req.user, db: await resolveDb(req), mustahik_id: routeId(req.params.id, 'mustahik_id') }, routeId(req.params.ppdId, 'ppd_id'), commandBody(req), commandMeta(req));
       return res.status(200).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/submit', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/submit', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service('submitPpd', submitPpd)({ actor: req.user, db: await resolveDb(req), mustahik_id: routeId(req.params.id, 'mustahik_id') }, routeId(req.params.ppdId, 'ppd_id'), commandBody(req), commandMeta(req));
@@ -257,7 +267,7 @@ export function registerPenyaluranP0Routes(app, {
   for (const [path, name, fallback] of [
     ['finance-check', 'financeCheckPpd', financeCheckPpd],
     ['finance-approve', 'financeApprovePpd', financeApprovePpd],
-  ]) app.post(`/api/penyaluran/mustahik/:id/ppd/:ppdId/${path}`, authenticateToken, async (req, res) => {
+  ]) app.post(`/api/penyaluran/mustahik/:id/ppd/:ppdId/${path}`, scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await service(name, fallback)({ actor: req.user, db: await resolveDb(req), mustahik_id: routeId(req.params.id, 'mustahik_id') }, routeId(req.params.ppdId, 'ppd_id'), commandBody(req), commandMeta(req));
@@ -276,7 +286,7 @@ export function registerPenyaluranP0Routes(app, {
   const recipientConfirm = services.recordRecipientConfirmation || recordRecipientConfirmation;
   const complete = services.completeDistribution || completeDistribution;
   const p0CommandContext = async (req) => ({ actor: req.user, db: await resolveDb(req), mustahik_id: routeId(req.params.id, 'mustahik_id'), artifactRoot });
-  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/payment', authenticateToken, uploadField('proof'), async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/payment', scopedAuthenticate, uploadField('proof'), async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const body = { ...commandBody(req), file: req.file ? { buffer: req.file.buffer, originalname: req.file.originalname, mimetype: req.file.mimetype, size: req.file.size } : undefined };
@@ -284,14 +294,14 @@ export function registerPenyaluranP0Routes(app, {
       return res.status(result?.replayed ? 200 : 201).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/payment/verify', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/payment/verify', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const result = await paymentVerify(await p0CommandContext(req), routeId(req.params.ppdId, 'ppd_id'), commandBody(req), commandMeta(req));
       return res.status(200).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/recipient-confirmation', authenticateToken, uploadField('evidence'), async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/recipient-confirmation', scopedAuthenticate, uploadField('evidence'), async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const body = { ...commandBody(req), evidence_file: req.file ? { buffer: req.file.buffer, originalname: req.file.originalname, mimetype: req.file.mimetype, size: req.file.size } : undefined };
@@ -299,7 +309,7 @@ export function registerPenyaluranP0Routes(app, {
       return res.status(result?.replayed ? 200 : 201).json(result);
     } catch (error) { return errorResponse(res, error); }
   });
-  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/complete', authenticateToken, async (req, res) => {
+  app.post('/api/penyaluran/mustahik/:id/ppd/:ppdId/complete', scopedAuthenticate, async (req, res) => {
     try {
       if (!flagEnabled(isEnabled, req)) return disabledResponse(res);
       const context = await p0CommandContext(req);
@@ -342,7 +352,7 @@ export function registerPenyaluranP0Routes(app, {
       return errorResponse(res, error);
     }
   };
-  app.get('/api/penyaluran/mustahik/:id/documents/:documentId', authenticateToken, async (req, res) => {
+  app.get('/api/penyaluran/mustahik/:id/documents/:documentId', scopedAuthenticate, async (req, res) => {
     try {
       const mustahikId = routeId(req.params.id, 'mustahik_id');
       const documentId = routeId(req.params.documentId, 'document_id');
@@ -370,9 +380,9 @@ export function registerPenyaluranP0Routes(app, {
       });
     } catch (error) { return errorResponse(res, error); }
   });
-  app.get('/api/penyaluran/mustahik/:id/artifacts/:fileId', authenticateToken, artifactRead(false));
-  app.get('/api/penyaluran/mustahik/:id/artifacts/:fileId/receipt', authenticateToken, artifactRead(true));
-  app.get('/api/penyaluran/mustahik/:id/ppd/:ppdId/receipt', authenticateToken, async (req, res) => {
+  app.get('/api/penyaluran/mustahik/:id/artifacts/:fileId', scopedAuthenticate, artifactRead(false));
+  app.get('/api/penyaluran/mustahik/:id/artifacts/:fileId/receipt', scopedAuthenticate, artifactRead(true));
+  app.get('/api/penyaluran/mustahik/:id/ppd/:ppdId/receipt', scopedAuthenticate, async (req, res) => {
     let opened;
     try {
       const mustahikId = routeId(req.params.id, 'mustahik_id');
@@ -408,7 +418,7 @@ export function registerPenyaluranP0Routes(app, {
   });
 
   // Admin Legacy Reconciliation & Recovery Routes
-  app.post('/api/admin/penyaluran/mustahik/:id/reconcile/start', authenticateToken, async (req, res) => {
+  app.post('/api/admin/penyaluran/mustahik/:id/reconcile/start', scopedAuthenticate, async (req, res) => {
     try {
       const mustahikId = routeId(req.params.id, 'mustahik_id');
       const requestDb = await resolveDb(req);
@@ -419,7 +429,7 @@ export function registerPenyaluranP0Routes(app, {
     }
   });
 
-  app.post('/api/admin/penyaluran/mustahik/:id/reconcile/complete', authenticateToken, async (req, res) => {
+  app.post('/api/admin/penyaluran/mustahik/:id/reconcile/complete', scopedAuthenticate, async (req, res) => {
     try {
       const mustahikId = routeId(req.params.id, 'mustahik_id');
       const requestDb = await resolveDb(req);
@@ -430,7 +440,7 @@ export function registerPenyaluranP0Routes(app, {
     }
   });
 
-  app.post('/api/admin/penyaluran/recovery/artifacts/:artifactType/:artifactId/:revision/steps/:step', authenticateToken, async (req, res) => {
+  app.post('/api/admin/penyaluran/recovery/artifacts/:artifactType/:artifactId/:revision/steps/:step', scopedAuthenticate, async (req, res) => {
     try {
       const { artifactType, step } = req.params;
       const artifactId = routeId(req.params.artifactId, 'artifact_id');

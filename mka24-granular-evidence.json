@@ -1,0 +1,1744 @@
+{
+  "generated_at": "2026-11-09T06:16:25.141Z",
+  "test_suite": "server/penyaluran-p0-e2e.test.js",
+  "database": "pg-mem",
+  "baseline": {
+    "row_counts": {
+      "activity_logs": 0,
+      "applications": 0,
+      "approval_decisions": 0,
+      "artifact_access_events": 0,
+      "artifact_approvals": 0,
+      "artifact_files": 0,
+      "assessments": 0,
+      "documents": 0,
+      "mpzis": 0,
+      "mustahik": 1,
+      "mustahik_case_assignments": 0,
+      "mustahik_change_events": 0,
+      "p0_idempotency_keys": 0,
+      "ppd": 0,
+      "ppd_payments": 0,
+      "ppd_rab_lines": 0,
+      "recipient_confirmations": 0,
+      "users": 1,
+      "wa_logs": 0
+    },
+    "sha256": "591bfa5595aaed2a52bc69c64a4970538b3ffce6d65fa6ba7aac1da37a902c38"
+  },
+  "transitions_count": 29,
+  "transitions": [
+    {
+      "step": "intake",
+      "case_status_before": null,
+      "case_status_after": "Diajukan",
+      "before": {
+        "row_counts": {
+          "activity_logs": 0,
+          "applications": 0,
+          "approval_decisions": 0,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 1,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 0,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 0
+        },
+        "sha256": "591bfa5595aaed2a52bc69c64a4970538b3ffce6d65fa6ba7aac1da37a902c38"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 1,
+          "applications": 1,
+          "approval_decisions": 0,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 0
+        },
+        "sha256": "a6c6a4944ab28d01985544cc3aa7739cf4351fbda4bd3359419b5eaf31b31f89"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "applications": 1,
+        "mustahik": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "intake_replay",
+      "case_status_before": "Diajukan",
+      "case_status_after": "Diajukan",
+      "before": {
+        "row_counts": {
+          "activity_logs": 1,
+          "applications": 1,
+          "approval_decisions": 0,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 0
+        },
+        "sha256": "a6c6a4944ab28d01985544cc3aa7739cf4351fbda4bd3359419b5eaf31b31f89"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 1,
+          "applications": 1,
+          "approval_decisions": 0,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 0
+        },
+        "sha256": "a6c6a4944ab28d01985544cc3aa7739cf4351fbda4bd3359419b5eaf31b31f89"
+      },
+      "row_deltas": {}
+    },
+    {
+      "step": "intake_mismatch",
+      "case_status_before": "Diajukan",
+      "case_status_after": "Diajukan",
+      "before": {
+        "row_counts": {
+          "activity_logs": 1,
+          "applications": 1,
+          "approval_decisions": 0,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 0
+        },
+        "sha256": "a6c6a4944ab28d01985544cc3aa7739cf4351fbda4bd3359419b5eaf31b31f89"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 1,
+          "applications": 1,
+          "approval_decisions": 0,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 0
+        },
+        "sha256": "a6c6a4944ab28d01985544cc3aa7739cf4351fbda4bd3359419b5eaf31b31f89"
+      },
+      "row_deltas": {}
+    },
+    {
+      "step": "admin_verification_approved",
+      "case_status_before": "Diajukan",
+      "case_status_after": "Verifikasi Administrasi",
+      "before": {
+        "row_counts": {
+          "activity_logs": 1,
+          "applications": 1,
+          "approval_decisions": 0,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 0
+        },
+        "sha256": "a6c6a4944ab28d01985544cc3aa7739cf4351fbda4bd3359419b5eaf31b31f89"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 2,
+          "applications": 1,
+          "approval_decisions": 1,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 1
+        },
+        "sha256": "7940fb5439239af11dbcacef626b70798b48fbd8cb8a4eccc392a5bc9fe9554a"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "wa_logs": 1
+      }
+    },
+    {
+      "step": "survey_approved",
+      "case_status_before": "Verifikasi Administrasi",
+      "case_status_after": "Survey",
+      "before": {
+        "row_counts": {
+          "activity_logs": 2,
+          "applications": 1,
+          "approval_decisions": 1,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 1
+        },
+        "sha256": "7940fb5439239af11dbcacef626b70798b48fbd8cb8a4eccc392a5bc9fe9554a"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 3,
+          "applications": 1,
+          "approval_decisions": 2,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "af1e28dff96b62ebe410670ab83fbf7ced71271fd04bda8d667c7a185af558c8"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "wa_logs": 1
+      }
+    },
+    {
+      "step": "assessment_draft_created",
+      "case_status_before": "Survey",
+      "case_status_after": "Survey",
+      "before": {
+        "row_counts": {
+          "activity_logs": 3,
+          "applications": 1,
+          "approval_decisions": 2,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 0,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 1,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "af1e28dff96b62ebe410670ab83fbf7ced71271fd04bda8d667c7a185af558c8"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 4,
+          "applications": 1,
+          "approval_decisions": 2,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 2,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "f1de5004594a4febd71d4c5b4ada2c37dd9519bf04e4058fdb6b9dfff1dd949a"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "assessments": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "assessment_draft_saved",
+      "case_status_before": "Survey",
+      "case_status_after": "Survey",
+      "before": {
+        "row_counts": {
+          "activity_logs": 4,
+          "applications": 1,
+          "approval_decisions": 2,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 2,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "f1de5004594a4febd71d4c5b4ada2c37dd9519bf04e4058fdb6b9dfff1dd949a"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 5,
+          "applications": 1,
+          "approval_decisions": 2,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 3,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "1b269c75bca395008b39fa006e8b2e3329c3faabf525b9013436d0bbbad6edf2"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "assessment_submitted",
+      "case_status_before": "Survey",
+      "case_status_after": "Survey",
+      "before": {
+        "row_counts": {
+          "activity_logs": 5,
+          "applications": 1,
+          "approval_decisions": 2,
+          "artifact_access_events": 0,
+          "artifact_approvals": 0,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 3,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "1b269c75bca395008b39fa006e8b2e3329c3faabf525b9013436d0bbbad6edf2"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 6,
+          "applications": 1,
+          "approval_decisions": 3,
+          "artifact_access_events": 0,
+          "artifact_approvals": 1,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 4,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "2e6348bfda93e5496e513bcd0bbdc9d7ba6cca2221b801a55a1769e072c0c105"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "assessment_accepted",
+      "case_status_before": "Survey",
+      "case_status_after": "Persetujuan MPZIS",
+      "before": {
+        "row_counts": {
+          "activity_logs": 6,
+          "applications": 1,
+          "approval_decisions": 3,
+          "artifact_access_events": 0,
+          "artifact_approvals": 1,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 4,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "2e6348bfda93e5496e513bcd0bbdc9d7ba6cca2221b801a55a1769e072c0c105"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 7,
+          "applications": 1,
+          "approval_decisions": 4,
+          "artifact_access_events": 0,
+          "artifact_approvals": 2,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 5,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "c6c4a285f68b5b9fa1679981c1be6e303d6700f5169ce82d48e3dc2aecead934"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "mpzis_draft_created",
+      "case_status_before": "Persetujuan MPZIS",
+      "case_status_after": "Persetujuan MPZIS",
+      "before": {
+        "row_counts": {
+          "activity_logs": 7,
+          "applications": 1,
+          "approval_decisions": 4,
+          "artifact_access_events": 0,
+          "artifact_approvals": 2,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 0,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 5,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "c6c4a285f68b5b9fa1679981c1be6e303d6700f5169ce82d48e3dc2aecead934"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 8,
+          "applications": 1,
+          "approval_decisions": 4,
+          "artifact_access_events": 0,
+          "artifact_approvals": 2,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 6,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "3758ad76d81b810caddfe1dbcaa1de0c7b91aa348990e46c0fbb0e395d2b9fe6"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "mpzis": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "mpzis_draft_saved",
+      "case_status_before": "Persetujuan MPZIS",
+      "case_status_after": "Persetujuan MPZIS",
+      "before": {
+        "row_counts": {
+          "activity_logs": 8,
+          "applications": 1,
+          "approval_decisions": 4,
+          "artifact_access_events": 0,
+          "artifact_approvals": 2,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 6,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "3758ad76d81b810caddfe1dbcaa1de0c7b91aa348990e46c0fbb0e395d2b9fe6"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 9,
+          "applications": 1,
+          "approval_decisions": 4,
+          "artifact_access_events": 0,
+          "artifact_approvals": 2,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 7,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "c9d687bc829608a018286de29d3df24f792373565f22d1e2dbcf31f6bd98ae61"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "mpzis_submitted",
+      "case_status_before": "Persetujuan MPZIS",
+      "case_status_after": "Persetujuan MPZIS",
+      "before": {
+        "row_counts": {
+          "activity_logs": 9,
+          "applications": 1,
+          "approval_decisions": 4,
+          "artifact_access_events": 0,
+          "artifact_approvals": 2,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 7,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "c9d687bc829608a018286de29d3df24f792373565f22d1e2dbcf31f6bd98ae61"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 10,
+          "applications": 1,
+          "approval_decisions": 5,
+          "artifact_access_events": 0,
+          "artifact_approvals": 3,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 8,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "476e4c38db63dd4076abf20c7d85ac58fca1addda76ed0ddc6ce4657ebdae86e"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "mpzis_approval_proposed",
+      "case_status_before": "Persetujuan MPZIS",
+      "case_status_after": "Persetujuan MPZIS",
+      "before": {
+        "row_counts": {
+          "activity_logs": 10,
+          "applications": 1,
+          "approval_decisions": 5,
+          "artifact_access_events": 0,
+          "artifact_approvals": 3,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 8,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "476e4c38db63dd4076abf20c7d85ac58fca1addda76ed0ddc6ce4657ebdae86e"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 11,
+          "applications": 1,
+          "approval_decisions": 6,
+          "artifact_access_events": 0,
+          "artifact_approvals": 4,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 9,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "be7ee62d37934d0ce465bd70143356d372da6830d0db6767c93e563fc46d5d4b"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "mpzis_approval_examined",
+      "case_status_before": "Persetujuan MPZIS",
+      "case_status_after": "Persetujuan MPZIS",
+      "before": {
+        "row_counts": {
+          "activity_logs": 11,
+          "applications": 1,
+          "approval_decisions": 6,
+          "artifact_access_events": 0,
+          "artifact_approvals": 4,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 9,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "be7ee62d37934d0ce465bd70143356d372da6830d0db6767c93e563fc46d5d4b"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 12,
+          "applications": 1,
+          "approval_decisions": 7,
+          "artifact_access_events": 0,
+          "artifact_approvals": 5,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 10,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "c9c89659ad1fa7dce35da3a274a87a3158b390ce8b77055833bd237954910ba0"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "mpzis_approval_ashnaf_verified",
+      "case_status_before": "Persetujuan MPZIS",
+      "case_status_after": "Persetujuan MPZIS",
+      "before": {
+        "row_counts": {
+          "activity_logs": 12,
+          "applications": 1,
+          "approval_decisions": 7,
+          "artifact_access_events": 0,
+          "artifact_approvals": 5,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 10,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "c9c89659ad1fa7dce35da3a274a87a3158b390ce8b77055833bd237954910ba0"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 13,
+          "applications": 1,
+          "approval_decisions": 8,
+          "artifact_access_events": 0,
+          "artifact_approvals": 6,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 11,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "7986623fdf058122b7a723f5b66610ad655b3252c998812fb5416df7c8c35e81"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "mpzis_approval_responsible_acknowledged",
+      "case_status_before": "Persetujuan MPZIS",
+      "case_status_after": "Persetujuan MPZIS",
+      "before": {
+        "row_counts": {
+          "activity_logs": 13,
+          "applications": 1,
+          "approval_decisions": 8,
+          "artifact_access_events": 0,
+          "artifact_approvals": 6,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 11,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "7986623fdf058122b7a723f5b66610ad655b3252c998812fb5416df7c8c35e81"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 14,
+          "applications": 1,
+          "approval_decisions": 9,
+          "artifact_access_events": 0,
+          "artifact_approvals": 7,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 12,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "8e547b6c53e0e7d9092d688250fb48d09da73e7df7e9f14884b6651a12281046"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "mpzis_approval_approved",
+      "case_status_before": "Persetujuan MPZIS",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 14,
+          "applications": 1,
+          "approval_decisions": 9,
+          "artifact_access_events": 0,
+          "artifact_approvals": 7,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 12,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "8e547b6c53e0e7d9092d688250fb48d09da73e7df7e9f14884b6651a12281046"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 15,
+          "applications": 1,
+          "approval_decisions": 10,
+          "artifact_access_events": 0,
+          "artifact_approvals": 8,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 13,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "549e79ff57678bd917aaed2b7b3dd4ebcb0478b581c0299eb0bcdcea982ffbf2"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "ppd_draft_created",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 15,
+          "applications": 1,
+          "approval_decisions": 10,
+          "artifact_access_events": 0,
+          "artifact_approvals": 8,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 13,
+          "ppd": 0,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "549e79ff57678bd917aaed2b7b3dd4ebcb0478b581c0299eb0bcdcea982ffbf2"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 16,
+          "applications": 1,
+          "approval_decisions": 10,
+          "artifact_access_events": 0,
+          "artifact_approvals": 8,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 14,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "62eda5ee16f22b8d224548df5ae69b4a97029c6992f7d0fda9f1172ae2cf32c4"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "p0_idempotency_keys": 1,
+        "ppd": 1
+      }
+    },
+    {
+      "step": "ppd_supporting_doc_attached",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 16,
+          "applications": 1,
+          "approval_decisions": 10,
+          "artifact_access_events": 0,
+          "artifact_approvals": 8,
+          "artifact_files": 0,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 14,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "62eda5ee16f22b8d224548df5ae69b4a97029c6992f7d0fda9f1172ae2cf32c4"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 16,
+          "applications": 1,
+          "approval_decisions": 10,
+          "artifact_access_events": 0,
+          "artifact_approvals": 8,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 14,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "b4d97272b54c635751c6062b4edf96c1ad3d787f8a9b19e875068fefd2340520"
+      },
+      "row_deltas": {
+        "artifact_files": 1
+      }
+    },
+    {
+      "step": "ppd_draft_saved",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 16,
+          "applications": 1,
+          "approval_decisions": 10,
+          "artifact_access_events": 0,
+          "artifact_approvals": 8,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 14,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 0,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "b4d97272b54c635751c6062b4edf96c1ad3d787f8a9b19e875068fefd2340520"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 17,
+          "applications": 1,
+          "approval_decisions": 10,
+          "artifact_access_events": 0,
+          "artifact_approvals": 8,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 15,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "e79096336b5dc07160ba070b0c40c8a7b0316f05c5d721685707bdba50111abf"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "p0_idempotency_keys": 1,
+        "ppd_rab_lines": 3
+      }
+    },
+    {
+      "step": "ppd_submitted",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 17,
+          "applications": 1,
+          "approval_decisions": 10,
+          "artifact_access_events": 0,
+          "artifact_approvals": 8,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 15,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "e79096336b5dc07160ba070b0c40c8a7b0316f05c5d721685707bdba50111abf"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 18,
+          "applications": 1,
+          "approval_decisions": 11,
+          "artifact_access_events": 0,
+          "artifact_approvals": 9,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 16,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "e047f4e28727beb0d4eb8d402d1d393739cdf6ea10788a8f849a65363af4ac5b"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "ppd_finance_checked",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 18,
+          "applications": 1,
+          "approval_decisions": 11,
+          "artifact_access_events": 0,
+          "artifact_approvals": 9,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 16,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "e047f4e28727beb0d4eb8d402d1d393739cdf6ea10788a8f849a65363af4ac5b"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 19,
+          "applications": 1,
+          "approval_decisions": 12,
+          "artifact_access_events": 0,
+          "artifact_approvals": 10,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 17,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "c3d598759f2f0338b37fd42fc85578aa639244684f66e0aaba08b79b305af167"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "ppd_finance_approved",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 19,
+          "applications": 1,
+          "approval_decisions": 12,
+          "artifact_access_events": 0,
+          "artifact_approvals": 10,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 17,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "c3d598759f2f0338b37fd42fc85578aa639244684f66e0aaba08b79b305af167"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 20,
+          "applications": 1,
+          "approval_decisions": 13,
+          "artifact_access_events": 0,
+          "artifact_approvals": 11,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 18,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "685e20249ce9bc7820f52b2111376566348e27961df7f94e934694ce75bf79c8"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "ppd_payment_recorded",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 20,
+          "applications": 1,
+          "approval_decisions": 13,
+          "artifact_access_events": 0,
+          "artifact_approvals": 11,
+          "artifact_files": 1,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 18,
+          "ppd": 1,
+          "ppd_payments": 0,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "685e20249ce9bc7820f52b2111376566348e27961df7f94e934694ce75bf79c8"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 21,
+          "applications": 1,
+          "approval_decisions": 14,
+          "artifact_access_events": 0,
+          "artifact_approvals": 12,
+          "artifact_files": 2,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 19,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "735ff89afec7f14bf743d8d39643af7f050a67031291753cfae3462bee167079"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "artifact_files": 1,
+        "p0_idempotency_keys": 1,
+        "ppd_payments": 1
+      }
+    },
+    {
+      "step": "ppd_payment_verified",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 21,
+          "applications": 1,
+          "approval_decisions": 14,
+          "artifact_access_events": 0,
+          "artifact_approvals": 12,
+          "artifact_files": 2,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 19,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "735ff89afec7f14bf743d8d39643af7f050a67031291753cfae3462bee167079"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 22,
+          "applications": 1,
+          "approval_decisions": 15,
+          "artifact_access_events": 0,
+          "artifact_approvals": 13,
+          "artifact_files": 2,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 20,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "6b205b9fd17eb25dccf77f18292fa54af56603a6de7df95f5c014a1065616377"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "ppd_recipient_confirmed",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Pengajuan Dana (FPD)",
+      "before": {
+        "row_counts": {
+          "activity_logs": 22,
+          "applications": 1,
+          "approval_decisions": 15,
+          "artifact_access_events": 0,
+          "artifact_approvals": 13,
+          "artifact_files": 2,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 20,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 0,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "6b205b9fd17eb25dccf77f18292fa54af56603a6de7df95f5c014a1065616377"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 23,
+          "applications": 1,
+          "approval_decisions": 16,
+          "artifact_access_events": 0,
+          "artifact_approvals": 14,
+          "artifact_files": 3,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 21,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 1,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "6f5fd98d657e411bed6856449a89a404d621096989ebbc7e4077c7db1d6b1b52"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "artifact_files": 1,
+        "p0_idempotency_keys": 1,
+        "recipient_confirmations": 1
+      }
+    },
+    {
+      "step": "ppd_completed",
+      "case_status_before": "Pengajuan Dana (FPD)",
+      "case_status_after": "Penyaluran Selesai",
+      "before": {
+        "row_counts": {
+          "activity_logs": 23,
+          "applications": 1,
+          "approval_decisions": 16,
+          "artifact_access_events": 0,
+          "artifact_approvals": 14,
+          "artifact_files": 3,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 21,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 1,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "6f5fd98d657e411bed6856449a89a404d621096989ebbc7e4077c7db1d6b1b52"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 24,
+          "applications": 1,
+          "approval_decisions": 17,
+          "artifact_access_events": 0,
+          "artifact_approvals": 15,
+          "artifact_files": 3,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 22,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 1,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "b8a911b5cfeee96831e78a52ba0d94aeefac54ef515c59b3e66ff1d38bcd3897"
+      },
+      "row_deltas": {
+        "activity_logs": 1,
+        "approval_decisions": 1,
+        "artifact_approvals": 1,
+        "p0_idempotency_keys": 1
+      }
+    },
+    {
+      "step": "receipt_job_processed",
+      "case_status_before": "Penyaluran Selesai",
+      "case_status_after": "Penyaluran Selesai",
+      "before": {
+        "row_counts": {
+          "activity_logs": 24,
+          "applications": 1,
+          "approval_decisions": 17,
+          "artifact_access_events": 0,
+          "artifact_approvals": 15,
+          "artifact_files": 3,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 0,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 22,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 1,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "b8a911b5cfeee96831e78a52ba0d94aeefac54ef515c59b3e66ff1d38bcd3897"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 24,
+          "applications": 1,
+          "approval_decisions": 17,
+          "artifact_access_events": 0,
+          "artifact_approvals": 16,
+          "artifact_files": 4,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 1,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 22,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 1,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "95c74897f3c95a945cf523ed90b08067bcbd953db643dd1c096f3fac79433cf3"
+      },
+      "row_deltas": {
+        "artifact_approvals": 1,
+        "artifact_files": 1,
+        "mustahik_case_assignments": 1
+      }
+    },
+    {
+      "step": "receipt_retrieved",
+      "case_status_before": "Penyaluran Selesai",
+      "case_status_after": "Penyaluran Selesai",
+      "before": {
+        "row_counts": {
+          "activity_logs": 24,
+          "applications": 1,
+          "approval_decisions": 17,
+          "artifact_access_events": 0,
+          "artifact_approvals": 16,
+          "artifact_files": 4,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 1,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 22,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 1,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "95c74897f3c95a945cf523ed90b08067bcbd953db643dd1c096f3fac79433cf3"
+      },
+      "after": {
+        "row_counts": {
+          "activity_logs": 24,
+          "applications": 1,
+          "approval_decisions": 17,
+          "artifact_access_events": 1,
+          "artifact_approvals": 16,
+          "artifact_files": 4,
+          "assessments": 1,
+          "documents": 0,
+          "mpzis": 1,
+          "mustahik": 2,
+          "mustahik_case_assignments": 1,
+          "mustahik_change_events": 0,
+          "p0_idempotency_keys": 22,
+          "ppd": 1,
+          "ppd_payments": 1,
+          "ppd_rab_lines": 3,
+          "recipient_confirmations": 1,
+          "users": 1,
+          "wa_logs": 2
+        },
+        "sha256": "0a8ec69659d79c1a5a4aa759b02a82a5b1bcaa49cf29a2f10256dc9976e63590"
+      },
+      "row_deltas": {
+        "artifact_access_events": 1
+      }
+    }
+  ],
+  "final_state": {
+    "row_counts": {
+      "activity_logs": 24,
+      "applications": 1,
+      "approval_decisions": 17,
+      "artifact_access_events": 1,
+      "artifact_approvals": 16,
+      "artifact_files": 4,
+      "assessments": 1,
+      "documents": 0,
+      "mpzis": 1,
+      "mustahik": 2,
+      "mustahik_case_assignments": 1,
+      "mustahik_change_events": 0,
+      "p0_idempotency_keys": 22,
+      "ppd": 1,
+      "ppd_payments": 1,
+      "ppd_rab_lines": 3,
+      "recipient_confirmations": 1,
+      "users": 1,
+      "wa_logs": 2
+    },
+    "sha256": "0a8ec69659d79c1a5a4aa759b02a82a5b1bcaa49cf29a2f10256dc9976e63590"
+  }
+}

@@ -105,7 +105,7 @@ describe('AssessmentForm & Review Experience (Task 16)', () => {
         screen.getByLabelText(/Permohonan Bantuan yang Diajukan/i)
       ).toHaveValue('Bantuan biaya sewa rumah dan modal dagang');
       expect(screen.getByText('Pernah Mengajukan ke BAZNAS Sebelumnya')).toBeInTheDocument();
-      expect(screen.getByLabelText(/Tahun Pengajuan Sebelumnya/i)).toHaveValue(2023);
+      expect(screen.getByLabelText(/Tahun Pengajuan Sebelumnya/i)).toHaveValue('2023');
     });
   });
 

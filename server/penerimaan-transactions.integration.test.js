@@ -61,8 +61,8 @@ test('GET /api/penerimaan/transaksi: returns cursor-paginated list for authorize
     await db.run(`
       INSERT INTO penerimaan_transactions (
         transaction_number, receipt_number, channel, channel_category,
-        muzakki_name, fund_type, amount, fee_amount, net_amount, status, created_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, 0, $8, $9, $10)
+        muzakki_name, fund_type, amount, fee_amount, net_amount, status, created_at, created_by_id
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, 0, $8, $9, $10, 10)
     `, [
       `TRX-TXTEST-${i}`, `RCP-TXTEST-${i}`, 'bank_transfer', 'digital',
       `Muzakki Isolasi ${i}`, 'zakat_maal', 1000000 * i, 1000000 * i,
@@ -99,6 +99,30 @@ test('GET /api/penerimaan/transaksi: filters by search, status, and channel', as
   const searchBody = await searchRes.json();
   assert.equal(searchBody.data.items.length, 1);
   assert.equal(searchBody.data.items[0].transaction_number, 'TRX-TXTEST-2');
+});
+
+test('GET /api/penerimaan/transaksi: staff can only list their own transactions and cannot forge the owner filter', async () => {
+  const db = await getDb();
+  const marker = `STAFF-SCOPE-${Date.now()}`;
+  await db.run('DELETE FROM penerimaan_transactions WHERE transaction_number LIKE $1', [`TRX-${marker}-%`]);
+  try {
+    for (const [suffix, ownerId] of [['OWN', 10], ['OTHER', 11]]) {
+      await db.run(`INSERT INTO penerimaan_transactions (
+        transaction_number, channel, channel_category, muzakki_name, fund_type,
+        amount, fee_amount, net_amount, status, created_at, created_by_id
+      ) VALUES ($1, 'bank_transfer', 'digital', $2, 'zakat_maal', 1000, 0, 1000, 'Tervalidasi', $3, $4)`, [
+        `TRX-${marker}-${suffix}`, `Synthetic ${suffix}`, new Date().toISOString(), ownerId,
+      ]);
+    }
+    const token = tokenFor({ id: 10, role: 'penerimaan', level: 'staff' });
+    const res = await request(`/api/penerimaan/transaksi?search=${marker}&created_by_id=11`, { token });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.data.items.length, 1);
+    assert.equal(body.data.items[0].transaction_number, `TRX-${marker}-OWN`);
+  } finally {
+    await db.run('DELETE FROM penerimaan_transactions WHERE transaction_number LIKE $1', [`TRX-${marker}-%`]);
+  }
 });
 
 test('GET /api/penerimaan/transaksi/:id: returns full transaction detail', async () => {

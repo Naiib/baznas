@@ -484,6 +484,8 @@ export interface ArtifactFile {
 export interface P0CaseHeader {
   id: number;
   nomor_registrasi: string;
+  registration_code?: string;
+  rejection_reason?: string | null;
   file_no: string;
   status: string;
   p0_version: number;
@@ -504,6 +506,7 @@ export interface P0MustahikProfile {
   id: number;
   nama: string;
   name: string;
+  rejection_reason?: string | null;
   nik_masked: string | null;
   phone_masked: string | null;
   applicant_status: string;

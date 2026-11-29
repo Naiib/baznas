@@ -689,9 +689,11 @@ export async function getP0CaseWorkspace(context = {}, mustahikId, meta = {}) {
     success: true,
     case: {
       id: caseRow.id,
-      nomor_registrasi: caseRow.file_no || null,
-      file_no: caseRow.file_no || null,
+      nomor_registrasi: caseRow.registration_code || caseRow.file_no || null,
+      registration_code: caseRow.registration_code || caseRow.file_no || null,
+      file_no: caseRow.registration_code || caseRow.file_no || null,
       status: displayStatus,
+      rejection_reason: caseRow.rejection_reason || null,
       p0_version: Number(caseRow.workflow_version || 0),
       workflow_version: Number(caseRow.workflow_version || 0),
       workflow_mode: caseRow.workflow_mode || (caseRow.workflow_version === 0 ? 'legacy' : 'p0'),
@@ -709,6 +711,10 @@ export async function getP0CaseWorkspace(context = {}, mustahikId, meta = {}) {
       id: caseRow.id,
       nama: (caseRow.name || caseRow.nama) ?? null,
       name: (caseRow.name || caseRow.nama) ?? null,
+      nomor_registrasi: caseRow.registration_code || caseRow.file_no || null,
+      registration_code: caseRow.registration_code || caseRow.file_no || null,
+      file_no: caseRow.registration_code || caseRow.file_no || null,
+      rejection_reason: caseRow.rejection_reason || null,
       nik_masked: maskNik(caseRow.nik),
       phone_masked: maskPhone(caseRow.phone),
       applicant_status: caseRow.applicant_status ?? null,
@@ -730,7 +736,7 @@ export async function getP0CaseWorkspace(context = {}, mustahikId, meta = {}) {
       if (caseRow.archived_at) {
         blockingReasons.push('Kasus telah diarsipkan');
       } else if (caseRow.status === 'Ditolak') {
-        blockingReasons.push('Kasus telah ditolak');
+        blockingReasons.push(caseRow.rejection_reason ? `Kasus telah ditolak: ${caseRow.rejection_reason}` : 'Kasus telah ditolak');
       } else if (currentStage === 'intake') {
         requiredAction = 'Lakukan survey dan buat assessment';
       } else if (currentStage === 'assessment') {
